@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowPilot — Web Automation Builder</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --panel:#ffffff; --ink:#17203a; --muted:#68738f;
+    --line:#e2e7f2; --brand:#4f46e5; --brand-dark:#3b34c4; --brand-soft:#eef0ff;
+    --ok:#0e9f6e; --warn:#d97706; --err:#dc2626; --radius:14px;
+    --shadow:0 6px 24px rgba(23,32,58,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+  button{font-family:inherit;cursor:pointer;border:none}
+  input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%;outline:none;transition:border-color .15s, box-shadow .15s}
+  input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+  textarea{resize:vertical;min-height:74px;font-family:Consolas,"Courier New",monospace;font-size:13px;line-height:1.5}
+  label{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+
+  /* ---------- Header ---------- */
+  header{background:linear-gradient(120deg,#1e1b4b,#4f46e5 60%,#7c3aed);color:#fff;padding:18px 26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+  header h1{font-size:21px;font-weight:700;letter-spacing:.01em}
+  header p{font-size:13px;opacity:.85;margin-top:2px}
+  .header-actions{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:10px 17px;border-radius:10px;font-size:14px;font-weight:600;transition:background .15s,transform .1s}
+  .btn:active{transform:scale(.98)}
+  .btn-run{background:#10b981;color:#fff}
+  .btn-run:hover{background:#0e9f6e}
+  .btn-run:disabled{background:#9ca3af;cursor:not-allowed}
+  .btn-stop{background:#ef4444;color:#fff}
+  .btn-stop:hover{background:#dc2626}
+  .btn-stop:disabled{background:rgba(255,255,255,.25);cursor:not-allowed}
+  .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .btn-ghost:hover{background:rgba(255,255,255,.24)}
+
+  /* ---------- Layout ---------- */
+  main{display:grid;grid-template-columns:250px minmax(340px,1fr) minmax(340px,1.15fr);gap:18px;padding:20px 26px 30px;max-width:1680px;margin:0 auto;align-items:start}
+  @media(max-width:1180px){main{grid-template-columns:230px 1fr}.col-preview{grid-column:1/-1}}
+  @media(max-width:760px){main{grid-template-columns:1fr;padding:16px}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .panel h2{font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .panel h2 .count{background:var(--brand-soft);color:var(--brand);border-radius:20px;padding:1px 9px;font-size:12px;letter-spacing:0}
+
+  /* ---------- Palette ---------- */
+  .palette-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;transition:border-color .15s,background .15s,transform .1s}
+  .palette-btn:hover{border-color:var(--brand);background:var(--brand-soft)}
+  .palette-btn:active{transform:scale(.985)}
+  .palette-btn .icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+  .palette-btn b{display:block;font-size:14px}
+  .palette-btn span{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+  .palette-btn .plus{margin-left:auto;color:var(--brand);font-size:19px;font-weight:700}
+  .hint{font-size:12.5px;color:var(--muted);line-height:1.55;background:#f8f9fd;border:1px dashed var(--line);border-radius:10px;padding:11px 13px;margin-top:4px}
+  .hint b{color:var(--ink)}
+  .side-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+  .btn-soft{background:#f1f4fb;color:var(--ink);border:1px solid var(--line);padding:9px 10px;border-radius:10px;font-size:13px;font-weight:600}
+  .btn-soft:hover{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+  .btn-soft.danger:hover{background:#fef2f2;border-color:var(--err);color:var(--err)}
+
+  /* ---------- Steps ---------- */
+  #steps{display:flex;flex-direction:column}
+  .empty{text-align:center;color:var(--muted);padding:38px 18px;border:1.5px dashed var(--line);border-radius:12px;font-size:14px;line-height:1.6}
+  .empty .big{font-size:34px;display:block;margin-bottom:8px}
+  .step{border:1px solid var(--line);border-radius:12px;padding:14px 15px;background:#fcfcff;position:relative;transition:border-color .2s,box-shadow .2s,opacity .2s}
+  .step.disabled{opacity:.45}
+  .step.running{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+  .step.done{border-color:#a7e8cd}
+  .step.failed{border-color:#f5b5b5}
+  .connector{width:2px;height:16px;background:var(--line);margin:0 auto}
+  .step-head{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+  .step-num{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+  .step.done .step-num{background:var(--ok)}
+  .step.failed .step-num{background:var(--err)}
+  .step-title{font-weight:700;font-size:14.5px}
+  .step-status{font-size:11.5px;font-weight:600;color:var(--muted);margin-left:2px}
+  .step.running .step-status{color:var(--brand)}
+  .step.done .step-status{color:var(--ok)}
+  .step.failed .step-status{color:var(--err)}
+  .step-tools{margin-left:auto;display:flex;gap:3px}
+  .tool{width:29px;height:29px;border-radius:8px;background:transparent;color:var(--muted);font-size:14px;display:flex;align-items:center;justify-content:center}
+  .tool:hover{background:#eef0ff;color:var(--brand)}
+  .tool.del:hover{background:#fef2f2;color:var(--err)}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .fields .full{grid-column:1/-1}
+  @media(max-width:520px){.fields{grid-template-columns:1fr}}
+  .check{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink);margin:0;cursor:pointer}
+  .check input{width:17px;height:17px;accent-color:var(--brand);cursor:pointer}
+
+  .runbar{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .runbar .spacer{flex:1}
+  .delay-wrap{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .delay-wrap input{width:74px;padding:7px 9px}
+  .progress{height:8px;background:#e8ecf6;border-radius:20px;overflow:hidden;margin-top:14px;display:none}
+  .progress.show{display:block}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),#10b981);border-radius:20px;transition:width .35s}
+
+  /* ---------- Preview + log ---------- */
+  .browser-bar{display:flex;align-items:center;gap:8px;background:#eef1f8;border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;padding:9px 13px}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .addr{flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:12.5px;color:var(--muted);padding:6px 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #preview{width:100%;height:430px;border:1px solid var(--line);border-radius:0 0 12px 12px;background:#fff;display:block}
+  .preview-note{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:11px}
+  .preview-note b{color:var(--warn)}
+  #log{background:#12172b;color:#c9d4f2;border-radius:12px;padding:14px 16px;height:190px;overflow-y:auto;font-family:Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.75;margin-top:16px}
+  #log .t{color:#5b6b96}
+  #log .ok{color:#4ade80}
+  #log .warn{color:#fbbf24}
+  #log .err{color:#f87171}
+  #log .info{color:#93c5fd}
+  .log-head{display:flex;align-items:center;margin-top:18px}
+  .log-head h2{margin:0}
+  .log-head button{margin-left:auto;background:none;color:var(--muted);font-size:12.5px;font-weight:600}
+  .log-head button:hover{color:var(--brand)}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding:0 20px 26px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#17203a;color:#fff;padding:12px 22px;border-radius:11px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .3s;z-index:50}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⚙️</div>
+  <div>
+    <h1>FlowPilot</h1>
+    <p>Web Automation Builder — build a sequence of steps, then run it in one click.</p>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-ghost" id="btnSample">✨ Sample flow</button>
+    <button class="btn btn-stop" id="btnStop" disabled>■ Stop</button>
+    <button class="btn btn-run" id="btnRun">▶ Run flow</button>
+  </div>
+</header>
+
+<main>
+  <!-- Palette -->
+  <section class="panel">
+    <h2>Add a step</h2>
+    <button class="palette-btn" data-add="open">
+      <span class="icon" style="background:#eef0ff">🌐</span>
+      <span><b>Open Website</b><span>Load a URL in the preview</span></span><span class="plus">+</span>
+    </button>
+    <button class="palette-btn" data-add="wait">
+      <span class="icon" style="background:#fef6e0">⏱️</span>
+      <span><b>Wait</b><span>Pause for a few seconds</span></span><span class="plus">+</span>
+    </button>
+    <button class="palette-btn" data-add="scroll">
+      <span class="icon" style="background:#e6f7f0">🖱️</span>
+      <span><b>Scroll</b><span>Scroll the page up or down</span></span><span class="plus">+</span>
+    </button>
+    <button class="palette-btn" data-add="click">
+      <span class="icon" style="background:#fdeef4">👆</span>
+      <span><b>Click Element</b><span>Click by CSS selector or text</span></span><span class="plus">+</span>
+    </button>
+    <button class="palette-btn" data-add="js">
+      <span class="icon" style="background:#eef6ff">💻</span>
+      <span><b>Run JavaScript</b><span>Execute custom code</span></span><span class="plus">+</span>
+    </button>
+
+    <div class="hint">
+      <b>How it works:</b> add steps, fill in the details, then press <b>Run flow</b>.
+      Steps run top to bottom in the preview pane. Your flow is saved automatically in this browser.
+    </div>
+
+    <div class="side-actions">
+      <button class="btn-soft" id="btnExport">⬇ Export JSON</button>
+      <button class="btn-soft" id="btnImport">⬆ Import JSON</button>
+      <button class="btn-soft" id="btnDuplicateAll">⧉ Duplicate flow</button>
+      <button class="btn-soft danger" id="btnClear">🗑 Clear all</button>
+    </div>
+    <input type="file" id="fileImport" accept=".json,application/json" hidden>
+  </section>
+
+  <!-- Steps -->
+  <section class="panel">
+    <h2>Your flow <span class="count" id="stepCount">0 steps</span></h2>
+    <div id="steps"></div>
+    <div class="progress" id="progress"><i></i></div>
+    <div class="runbar">
+      <div class="delay-wrap">
+        <span>Delay between steps</span>
+        <input type="number" id="stepDelay" value="0.6" min="0" max="30" step="0.1">
+        <span>sec</span>
+      </div>
+      <div class="spacer"></div>
+      <label class="check"><input type="checkbox" id="stopOnError" checked> Stop on error</label>
+    </div>
+  </section>
+
+  <!-- Preview + log -->
+  <section class="panel col-preview">
+    <h2>Live preview</h2>
+    <div class="browser-bar">
+      <span class="dot" style="background:#f87171"></span>
+      <span class="dot" style="background:#fbbf24"></span>
+      <span class="dot" style="background:#34d399"></span>
+      <span class="addr" id="addrBar">about:blank — no page loaded yet</span>
+    </div>
+    <iframe id="preview" title="Automation preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+    <p class="preview-note">
+      <b>Browser security note:</b> opening, waiting and scrolling work on most sites.
+      Click and JavaScript steps can only control pages on the <b>same origin</b> as this tool
+      (your own pages, local files served together, or pages you build here) — browsers block
+      scripts from reaching inside other websites. Some sites also refuse to load in a frame;
+      use “Open in new tab” for those.
+    </p>
+
+    <div class="log-head">
+      <h2>Run log</h2>
+      <button id="btnClearLog">Clear log</button>
+    </div>
+    <div id="log"></div>
+  </section>
+</main>
+
+<footer>FlowPilot runs entirely in your browser — no data leaves this page. Only automate sites you own or have permission to test.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============================== State ============================== */
+const STEP_DEFS = {
+  open:  { title:"Open Website",    icon:"🌐" },
+  wait:  { title:"Wait",            icon:"⏱️" },
+  scroll:{ title:"Scroll",          icon:"🖱️" },
+  click: { title:"Click Element",   icon:"👆" },
+  js:    { title:"Run JavaScript",  icon:"💻" }
+};
+const DEFAULTS = {
+  open:  () => ({ url:"https://example.com", target:"preview", waitLoad:true }),
+  wait:  () => ({ seconds:2 }),
+  scroll:() => ({ direction:"down", pixels:600, smooth:true }),
+  click: () => ({ selector:"", text:"" }),
+  js:    () => ({ code:"// Runs inside the preview page (same-origin only)\ndocument.title;" })
+};
+let steps = load() || [];
+let running = false, stopFlag = false, uid = Date.now();
+
+const $ = s => document.querySelector(s);
+const stepsEl = $("#steps"), logEl = $("#log"), frame = $("#preview");
+
+function save(){ try{ localStorage.setItem("flowpilot-steps", JSON.stringify(steps)); }catch(e){} }
+function load(){ try{ const s = JSON.parse(localStorage.getItem("flowpilot-steps")); return Array.isArray(s) ? s : null; }catch(e){ return null; } }
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* ============================== Rendering ============================== */
+function fieldsHTML(step){
+  const d = step.data;
+  switch(step.type){
+    case "open": return `
+      <div class="fields">
+        <div class="full"><label>Website URL</label>
+          <input data-k="url" value="${esc(d.url)}" placeholder="https://example.com"></div>
+        <div><label>Open in</label>
+          <select data-k="target">
+            <option value="preview" ${d.target==="preview"?"selected":""}>Preview pane</option>
+            <option value="tab" ${d.target==="tab"?"selected":""}>New browser tab</option>
+          </select></div>
+        <div><label>&nbsp;</label>
+          <label class="check"><input type="checkbox" data-k="waitLoad" ${d.waitLoad?"checked":""}> Wait for page load</label></div>
+      </div>`;
+    case "wait": return `
+      <div class="fields">
+        <div><label>Wait (seconds)</label>
+          <input type="number" data-k="seconds" value="${esc(d.seconds)}" min="0" max="600" step="0.5"></div>
+      </div>`;
+    case "scroll": return `
+      <div class="fields">
+        <div><label>Direction</label>
+          <select data-k="direction">
+            <option value="down" ${d.direction==="down"?"selected":""}>Down ↓</option>
+            <option value="up" ${d.direction==="up"?"selected":""}>Up ↑</option>
+            <option value="top" ${d.direction==="top"?"selected":""}>Back to top</option>
+            <option value="bottom" ${d.direction==="bottom"?"selected":""}>To bottom</option>
+          </select></div>
+        <div><label>Distance (pixels)</label>
+          <input type="number" data-k="pixels" value="${esc(d.pixels)}" min="0" max="100000" step="50"></div>
+        <div><label>&nbsp;</label>
+          <label class="check"><input type="checkbox" data-k="smooth" ${d.smooth?"checked":""}> Smooth scrolling</label></div>
+      </div>`;
+    case "click": return `
+      <div class="fields">
+        <div><label>CSS selector</label>
+          <input data-k="selector" value="${esc(d.selector)}" placeholder="button.submit, #login, a[href='/next']"></div>
+        <div><label>…or visible text</label>
+          <input data-k="text" value="${esc(d.text)}" placeholder="Sign in"></div>
+      </div>`;
+    case "js": return `
+      <div class="fields">
+        <div class="full"><label>JavaScript code</label>
+          <textarea data-k="code" spellcheck="false">${esc(d.code)}</textarea></div>
+      </div>`;
+  }
+  return "";
+}
+
+function render(){
+  $("#stepCount").textContent = steps.length + (steps.length === 1 ? " step" : " steps");
+  if(!steps.length){
+    stepsEl.innerHTML = `<div class="empty"><span class="big">🧩</span>
+      No steps yet.<br>Add your first step from the left panel,<br>or load the sample flow.</div>`;
+    save(); return;
+  }
+  stepsEl.innerHTML = steps.map((step,i) => `
+    ${i ? '<div class="connector"></div>' : ""}
+    <div class="step ${step.enabled===false?"disabled":""}" data-id="${step.id}">
+      <div class="step-head">
+        <span class="step-num">${i+1}</span>
+        <span class="step-title">${STEP_DEFS[step.type].icon} ${STEP_DEFS[step.type].title}</span>
+        <span class="step-status"></span>
+        <span class="step-tools">
+          <button class="tool" data-act="up" title="Move up" ${i===0?"disabled style='opacity:.3'":""}>↑</button>
+          <button class="tool" data-act="down" title="Move down" ${i===steps.length-1?"disabled style='opacity:.3'":""}>↓</button>
+          <button class="tool" data-act="dup" title="Duplicate">⧉</button>
+          <button class="tool" data-act="toggle" title="Enable / disable">${step.enabled===false?"○":"●"}</button>
+          <button class="tool del" data-act="del" title="Delete">✕</button>
+        </span>
+      </div>
+      ${fieldsHTML(step)}
+    </div>`).join("");
+  save();
+}
+
+/* Step editing (event delegation) */
+stepsEl.addEventListener("input", e => {
+  const card = e.target.closest(".step"); if(!card) return;
+  const step = steps.find(s => s.id == card.dataset.id); if(!step) return;
+  const k = e.target.dataset.k; if(!k) return;
+  step.data[k] = e.target.type === "checkbox" ? e.target.checked
+               : e.target.type === "number"   ? parseFloat(e.target.value)
+               : e.target.value;
+  save();
+});
+stepsEl.addEventListener("click", e => {
+  const btn = e.target.closest("[data-act]"); if(!btn || running) return;
+  const card = btn.closest(".step");
+  const i = steps.findIndex(s => s.id == card.dataset.id); if(i < 0) return;
+  const act = btn.dataset.act;
+  if(act === "del") steps.splice(i,1);
+  else if(act === "dup") steps.splice(i+1,0,JSON.parse(JSON.stringify({...steps[i], id:++uid})));
+  else if(act === "toggle") steps[i].enabled = steps[i].enabled === false ? true : false;
+  else if(act === "up" && i > 0) [steps[i-1],steps[i]] = [steps[i],steps[i-1]];
+  else if(act === "down" && i < steps.length-1) [steps[i+1],steps[i]] = [steps[i],steps[i+1]];
+  render();
+});
+document.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => {
+  const type = b.dataset.add;
+  steps.push({ id:++uid, type, enabled:true, data:DEFAULTS[type]() });
+  render();
+  stepsEl.lastElementChild?.scrollIntoView({behavior:"smooth", block:"nearest"});
+  toast(STEP_DEFS[type].title + " step added");
+}));
+
+/* ============================== Log / toast ============================== */
+function log(msg, cls=""){
+  const t = new Date().toLocaleTimeString("en-GB");
+  logEl.innerHTML += `<div><span class="t">[${t}]</span> <span class="${cls}">${esc(msg)}</span></div>`;
+  logEl.scrollTop = logEl.scrollHeight;
+}
+let toastTimer;
+function toast(msg){
+  const el = $("#toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+$("#btnClearLog").addEventListener("click", () => logEl.innerHTML = "");
+
+/* ============================== Execution ============================== */
+const sleep = ms => new Promise(res => {
+  const end = Date.now() + ms;
+  (function tick(){ if(stopFlag || Date.now() >= end) res(); else setTimeout(tick, Math.min(100, end - Date.now())); })();
+});
+function normalizeURL(u){
+  u = String(u || "").trim();
+  if(!u) throw new Error("URL is empty");
+  if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(u)) u = "https://" + u;
+  return new URL(u).href;
+}
+function frameDoc(){
+  try{
+    const doc = frame.contentDocument;
+    if(!doc) throw new Error("no document");
+    void doc.body; // throws on cross-origin in some browsers
+    return doc;
+  }catch(e){
+    throw new Error("Blocked by browser security — this page is on another website (cross-origin), so click/JavaScript cannot reach inside it.");
+  }
+}
+
+async function execStep(step){
+  const d = step.data;
+  switch(step.type){
+    case "open": {
+      const url = normalizeURL(d.url);
+      if(d.target === "tab"){
+        window.open(url, "_blank");
+        log("Opened in new tab: " + url, "info");
+        return;
+      }
+      $("#addrBar").textContent = url;
+      log("Opening " + url + " …", "info");
+      const loaded = new Promise(res => {
+        const done = () => { frame.removeEventListener("load", done); res(true); };
+        frame.addEventListener("load", done);
+        setTimeout(() => { frame.removeEventListener("load", done); res(false); }, 15000);
+      });
+      frame.src = url;
+      if(d.waitLoad){
+        const ok = await loaded;
+        log(ok ? "Page loaded." : "Load wait timed out (15s) — continuing anyway.", ok ? "ok" : "warn");
+      }
+      return;
+    }
+    case "wait": {
+      const s = Math.max(0, parseFloat(d.seconds) || 0);
+      log("Waiting " + s + "s …");
+      await sleep(s * 1000);
+      return;
+    }
+    case "scroll": {
+      const px = Math.max(0, parseFloat(d.pixels) || 0);
+      const behavior = d.smooth ? "smooth" : "auto";
+      let win = null;
+      try{ win = frame.contentWindow; }catch(e){}
+      let scrolled = false;
+      if(win){
+        try{
+          if(d.direction === "down")   win.scrollBy({top: px, behavior});
+          else if(d.direction === "up") win.scrollBy({top:-px, behavior});
+          else if(d.direction === "top") win.scrollTo({top:0, behavior});
+          else win.scrollTo({top: 1e9, behavior});
+          scrolled = true;
+        }catch(e){ /* cross-origin: fall through */ }
+      }
+      if(scrolled) log("Scrolled " + d.direction + (d.direction==="down"||d.direction==="up" ? " " + px + "px" : "") + ".", "ok");
+      else{
+        frame.scrollIntoView({behavior:"smooth", block:"center"});
+        log("Preview page would not accept scroll (cross-origin) — scrolled the tool page to the preview instead.", "warn");
+      }
+      await sleep(d.smooth ? 650 : 150);
+      return;
+    }
+    case "click": {
+      const doc = frameDoc();
+      let el = null;
+      if(d.selector && d.selector.trim()){
+        el = doc.querySelector(d.selector.trim());
+        if(!el) throw new Error("No element matches selector: " + d.selector);
+      }else if(d.text && d.text.trim()){
+        const want = d.text.trim().toLowerCase();
+        el = [...doc.querySelectorAll("a,button,input,[role='button']")]
+          .find(n => (n.innerText || n.value || "").trim().toLowerCase().includes(want));
+        if(!el) throw new Error('No clickable element with text: "' + d.text + '"');
+      }else throw new Error("Enter a CSS selector or visible text first.");
+      el.scrollIntoView({behavior:"smooth", block:"center"});
+      await sleep(350);
+      el.click();
+      log("Clicked <" + el.tagName.toLowerCase() + "> " + (el.innerText || el.value || "").trim().slice(0,60), "ok");
+      return;
+    }
+    case "js": {
+      const code = String(d.code || "").trim();
+      if(!code) throw new Error("JavaScript code is empty");
+      const doc = frameDoc(); // ensures same-origin access
+      const result = frame.contentWindow.eval(code);
+      log("JavaScript ran" + (result !== undefined ? " → returned: " + String(result).slice(0,120) : "."), "ok");
+      return;
+    }
+  }
+}
+
+function setStatus(i, state, text){
+  document.querySelectorAll(".step").forEach(c => {
+    if(c.dataset.id == steps[i].id){
+      c.classList.remove("running","done","failed");
+      if(state) c.classList.add(state);
+      c.querySelector(".step-status").textContent = text || "";
+      if(state === "running") c.scrollIntoView({behavior:"smooth", block:"nearest"});
+    }
+  });
+}
+
+async function runFlow(){
+  if(running) return;
+  const active = steps.filter(s => s.enabled !== false);
+  if(!active.length){ toast("Add at least one step first"); return; }
+  running = true; stopFlag = false;
+  $("#btnRun").disabled = true; $("#btnStop").disabled = false;
+  document.querySelectorAll(".step").forEach(c => { c.classList.remove("running","done","failed"); c.querySelector(".step-status").textContent = ""; });
+  const bar = $("#progress"); bar.classList.add("show");
+  const fill = bar.querySelector("i"); fill.style.width = "0%";
+  const delayMs = Math.max(0, parseFloat($("#stepDelay").value) || 0) * 1000;
+  log("▶ Flow started — " + active.length + " step(s).", "info");
+  let doneCount = 0, failed = 0;
+
+  for(let i = 0; i < steps.length; i++){
+    if(stopFlag){ log("■ Stopped by user.", "warn"); break; }
+    const step = steps[i];
+    if(step.enabled === false){ setStatus(i, "", "skipped"); continue; }
+    setStatus(i, "running", "running…");
+    try{
+      await execStep(step);
+      if(stopFlag){ setStatus(i, "", "stopped"); log("■ Stopped by user.", "warn"); break; }
+      setStatus(i, "done", "✓ done");
+    }catch(err){
+      failed++;
+      setStatus(i, "failed", "✕ failed");
+      log("Step " + (i+1) + " (" + STEP_DEFS[step.type].title + ") failed: " + err.message, "err");
+      if($("#stopOnError").checked){ log("Flow stopped because of the error above.", "warn"); break; }
+    }
+    doneCount++;
+    fill.style.width = Math.round(doneCount / active.length * 100) + "%";
+    if(delayMs && i < steps.length - 1) await sleep(delayMs);
+  }
+  log(failed ? "Flow finished with " + failed + " failed step(s)." : "✓ Flow finished successfully.", failed ? "warn" : "ok");
+  running = false;
+  $("#btnRun").disabled = false; $("#btnStop").disabled = true;
+  setTimeout(() => bar.classList.remove("show"), 1200);
+}
+$("#btnRun").addEventListener("click", runFlow);
+$("#btnStop").addEventListener("click", () => { stopFlag = true; log("Stop requested…", "warn"); });
+
+/* ============================== Toolbar actions ============================== */
+$("#btnSample").addEventListener("click", () => {
+  steps = [
+    { id:++uid, type:"open",   enabled:true, data:{ url:"https://example.com", target:"preview", waitLoad:true } },
+    { id:++uid, type:"wait",   enabled:true, data:{ seconds:2 } },
+    { id:++uid, type:"scroll", enabled:true, data:{ direction:"down", pixels:500, smooth:true } },
+    { id:++uid, type:"wait",   enabled:true, data:{ seconds:1 } },
+    { id:++uid, type:"scroll", enabled:true, data:{ direction:"top", pixels:0, smooth:true } }
+  ];
+  render(); toast("Sample flow loaded — press Run flow");
+  log("Sample flow loaded (open → wait → scroll → wait → back to top).", "info");
+});
+$("#btnClear").addEventListener("click", () => {
+  if(running) return;
+  if(steps.length && !confirm("Delete all steps in this flow?")) return;
+  steps = []; render(); toast("Flow cleared");
+});
+$("#btnDuplicateAll").addEventListener("click", () => {
+  if(!steps.length){ toast("Nothing to duplicate"); return; }
+  steps = steps.concat(steps.map(s => JSON.parse(JSON.stringify({...s, id:++uid}))));
+  render(); toast("Flow duplicated");
+});
+$("#btnExport").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({ app:"FlowPilot", version:1, steps }, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "flowpilot-flow.json"; a.click();
+  URL.revokeObjectURL(a.href); toast("Flow exported");
+});
+$("#btnImport").addEventListener("click", () => $("#fileImport").click());
+$("#fileImport").addEventListener("change", e => {
+  const file = e.target.files[0]; if(!file) return;
+  file.text().then(txt => {
+    const parsed = JSON.parse(txt);
+    const list = Array.isArray(parsed) ? parsed : parsed.steps;
+    if(!Array.isArray(list) || !list.every(s => STEP_DEFS[s.type])) throw new Error("bad format");
+    steps = list.map(s => ({ id:++uid, type:s.type, enabled:s.enabled !== false,
+                             data:Object.assign(DEFAULTS[s.type](), s.data || {}) }));
+    render(); toast("Flow imported — " + steps.length + " steps");
+  }).catch(() => toast("Could not import that file"));
+  e.target.value = "";
+});
+
+/* ============================== Init ============================== */
+render();
+log("FlowPilot ready. Add steps on the left, then press ▶ Run flow.", "info");
+if(!steps.length) log("Tip: click “Sample flow” to see how it works.", "info");
+</script>
+</body>
+</html>
