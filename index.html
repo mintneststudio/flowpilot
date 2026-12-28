@@ -12,6 +12,7 @@
     --shadow:0 6px 24px rgba(23,32,58,.07);
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
   body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
   button{font-family:inherit;cursor:pointer;border:none}
   input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%;outline:none;transition:border-color .15s, box-shadow .15s}
@@ -43,9 +44,62 @@
   .btn-ghost:hover{background:rgba(255,255,255,.24)}
 
   /* ---------- Layout ---------- */
-  main{display:grid;grid-template-columns:250px minmax(340px,1fr) minmax(340px,1.15fr);gap:18px;padding:20px 26px 30px;max-width:1680px;margin:0 auto;align-items:start}
+  main{display:grid;grid-template-columns:250px minmax(0,1fr) minmax(0,1.15fr);gap:18px;padding:20px 26px 30px;width:100%;max-width:1680px;margin:0 auto;align-items:start}
+  main>*{min-width:0}
   @media(max-width:1180px){main{grid-template-columns:230px 1fr}.col-preview{grid-column:1/-1}}
-  @media(max-width:760px){main{grid-template-columns:1fr;padding:16px}}
+  /* ---------- Mobile: full width, no side gaps, easy taps ---------- */
+  @media(max-width:760px){
+    header{padding:14px 12px;gap:10px}
+    .logo{width:40px;height:40px}
+    header .logo+div{flex:1;min-width:0}
+    header h1{font-size:20px}
+    header p{font-size:12.5px;line-height:1.45}
+    .header-actions{margin-left:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .ip-pill{grid-column:1/-1;justify-content:center;white-space:normal;text-align:center;line-height:1.45;padding:10px 12px;font-size:13px}
+    .ip-pill button{min-width:36px;min-height:36px;font-size:17px}
+    #btnSample{grid-column:1/-1}
+    .btn{min-height:48px;justify-content:center;padding:12px 14px;font-size:15px}
+    main{grid-template-columns:minmax(0,1fr);gap:12px;padding:10px 8px 22px}
+    .panel{padding:14px 12px;border-radius:12px}
+    .panel h2{font-size:13.5px;margin-bottom:12px}
+    .palette-btn{min-height:60px;padding:13px 12px;gap:11px}
+    .palette-btn b{font-size:15px}
+    .palette-btn span{font-size:12.5px;line-height:1.4}
+    .palette-btn .icon{width:42px;height:42px}
+    .hint{font-size:13px;padding:12px}
+    .side-actions{gap:8px}
+    .btn-soft{min-height:48px;padding:11px 8px;font-size:13.5px}
+    .step{padding:13px 11px}
+    .step-head{flex-wrap:wrap;gap:8px}
+    .step-title{font-size:15px}
+    .step-tools{margin-left:auto;gap:2px}
+    .tool{width:40px;height:40px;font-size:16px}
+    .fields{grid-template-columns:minmax(0,1fr)}
+    input,select,textarea{font-size:16px;padding:12px;min-height:48px}
+    textarea{min-height:96px;font-size:14px}
+    label{font-size:12px}
+    .check{min-height:44px;font-size:14px}
+    .check input{width:21px;height:21px;min-height:0;flex:none}
+    .runbar{gap:10px}
+    .delay-wrap{width:100%;font-size:14px}
+    .delay-wrap input{width:88px;flex:none}
+    .source-box{padding:13px 11px}
+    .source-fields{grid-template-columns:minmax(0,1fr)}
+    .source-box p,.preview-note{font-size:13px}
+    .browser-bar{padding:8px 10px}
+    .addr{font-size:12.5px;padding:8px 10px;min-width:0}
+    #preview{height:min(62vh,520px);min-height:360px}
+    #reloadCountdown{top:8px;right:8px;font-size:13.5px;padding:9px 13px;max-width:calc(100% - 16px)}
+    #log{height:220px;padding:12px;font-size:12.5px;overflow-x:auto;overflow-wrap:anywhere}
+    .log-head button{min-height:44px;padding:8px 4px;font-size:13.5px}
+    footer{padding:0 12px 22px;font-size:12.5px;line-height:1.55}
+    .toast{width:calc(100% - 24px);text-align:center;bottom:14px}
+  }
+  @media(max-width:400px){
+    main{padding-left:6px;padding-right:6px}
+    .panel{padding-left:10px;padding-right:10px}
+    header{padding-left:10px;padding-right:10px}
+  }
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
   .panel h2{font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:8px}
   .panel h2 .count{background:var(--brand-soft);color:var(--brand);border-radius:20px;padding:1px 9px;font-size:12px;letter-spacing:0}
