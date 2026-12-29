@@ -87,6 +87,68 @@
   .profile-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
   .profile-buttons .btn-soft{min-height:42px;padding:8px 5px}
   .profiles-note{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:11px}
+  /* Running profile: impossible to miss */
+  .profile-card{position:relative;transition:border-color .2s,box-shadow .2s,background .2s}
+  .profile-card.is-running{border:3px solid var(--ok);background:linear-gradient(180deg,#ecfdf5,#f0fdf9);box-shadow:0 0 0 5px rgba(16,185,129,.18),0 14px 34px rgba(14,159,110,.22);animation:profileRunPulse 1.1s ease-in-out infinite}
+  @keyframes profileRunPulse{0%,100%{box-shadow:0 0 0 4px rgba(16,185,129,.16),0 14px 34px rgba(14,159,110,.18)}50%{box-shadow:0 0 0 9px rgba(16,185,129,.28),0 14px 38px rgba(14,159,110,.30)}}
+  .profile-card.is-done{border-color:#6ee7b7;background:#f0fdf9}
+  .profile-card.is-failed{border-color:#fca5a5;background:#fef2f2}
+  .profile-card.is-waiting{border-style:dashed;border-color:#fbbf24;background:#fffbeb}
+  .profile-status.running{background:var(--ok);color:#fff;font-size:13px;padding:6px 13px;animation:badgeBlink 1s ease-in-out infinite}
+  @keyframes badgeBlink{50%{filter:brightness(1.35);transform:scale(1.07)}}
+  .profile-status.waiting{background:#f59e0b;color:#fff}
+  .run-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;margin-right:6px;animation:badgeBlink .7s ease-in-out infinite;vertical-align:1px}
+  .chain-num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .profile-card.is-running .chain-num{background:var(--ok);transform:scale(1.15)}
+  .profile-next{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;border-radius:10px;padding:9px 11px;margin-bottom:10px;overflow-wrap:anywhere}
+  .profile-next.linked{background:#eef0ff;border:1.5px solid #a5b4fc;color:#312e81}
+  .profile-next.unlinked{background:#f8f9fd;border:1.5px dashed var(--line);color:var(--muted);font-weight:600}
+  .profile-next .arrow{font-size:19px;color:var(--brand);flex:none}
+  .profile-page{font-size:12.5px;color:var(--muted);margin:-3px 0 10px;overflow-wrap:anywhere}
+  .profile-page b{color:var(--ink)}
+  .profile-progress{display:none;margin:0 0 11px}
+  .profile-card.is-running .profile-progress,.profile-card.show-progress .profile-progress{display:block}
+  .profile-progress-bar{height:11px;background:#d1fae5;border-radius:20px;overflow:hidden}
+  .profile-progress-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#10b981,#4f46e5);border-radius:20px;transition:width .15s linear}
+  .profile-run-line{font-size:13px;font-weight:800;color:#065f46;margin-top:6px;overflow-wrap:anywhere}
+  /* Chain strip: 1 A -> 2 B -> 3 C, always visible */
+  .chain-strip{background:#f8f9fd;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-bottom:13px}
+  .chain-strip.running{border-color:var(--ok);background:#ecfdf5}
+  .chain-strip-title{font-size:14.5px;font-weight:800;margin-bottom:9px;overflow-wrap:anywhere}
+  .chain-flow{display:flex;align-items:stretch;gap:6px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .chain-box{flex:1 0 118px;min-width:118px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:11px;padding:9px 10px;font-size:13px}
+  .chain-box b{display:block;font-size:13.5px;overflow-wrap:anywhere;margin-top:3px}
+  .chain-box .chain-state{font-size:11.5px;font-weight:800;color:var(--muted)}
+  .chain-box .chain-num{width:24px;height:24px;font-size:13px}
+  .chain-box.state-running{border-color:var(--ok);background:#d1fae5;box-shadow:0 0 0 4px rgba(16,185,129,.22);animation:profileRunPulse 1.1s ease-in-out infinite}
+  .chain-box.state-running .chain-state{color:#065f46}
+  .chain-box.state-done{border-color:#6ee7b7;background:#f0fdf9}
+  .chain-box.state-done .chain-state{color:var(--ok)}
+  .chain-box.state-waiting{border-style:dashed;border-color:#fbbf24;background:#fffbeb}
+  .chain-box.state-waiting .chain-state{color:#92400e}
+  .chain-box.state-failed,.chain-box.state-stopped{border-color:#fca5a5;background:#fef2f2}
+  .chain-box.state-failed .chain-state,.chain-box.state-stopped .chain-state{color:var(--err)}
+  .chain-arrow{align-self:center;font-size:22px;font-weight:800;color:var(--brand);flex:none}
+  .chain-hint{font-size:13px;color:var(--muted);line-height:1.55}
+  .chain-overall{height:9px;background:#e2e7f2;border-radius:20px;overflow:hidden;margin-top:9px;display:none}
+  .chain-strip.running .chain-overall,.chain-strip.finished .chain-overall{display:block}
+  .chain-overall i{display:block;height:100%;width:0;background:linear-gradient(90deg,#10b981,#4f46e5);transition:width .2s}
+  /* Preview owner bar + sticky run banner */
+  .preview-owner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:800;background:#eef0ff;border:1.5px solid #a5b4fc;color:#312e81;border-radius:11px;padding:10px 12px;margin-bottom:11px;overflow-wrap:anywhere}
+  .preview-owner.running{background:#065f46;border-color:#065f46;color:#fff;animation:badgeBlink 1.4s ease-in-out infinite}
+  .preview-owner small{font-weight:600;opacity:.85;overflow-wrap:anywhere}
+  .run-banner{position:fixed;left:10px;right:10px;bottom:10px;z-index:70;background:#17203a;color:#fff;border-radius:14px;padding:11px 13px;box-shadow:0 16px 40px rgba(0,0,0,.35);display:none}
+  .run-banner.show{display:block}
+  .run-banner.running{background:#065f46}
+  #btnDockRun{background:#10b981}
+  #btnDockRun:disabled,#btnBannerStop:disabled{background:rgba(255,255,255,.25);cursor:not-allowed}
+  .run-banner-top{display:flex;align-items:center;gap:10px}
+  .run-banner-text{flex:1;min-width:0;font-size:14.5px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+  .run-banner button{flex:none;background:#ef4444;color:#fff;font-weight:800;font-size:14px;border-radius:10px;padding:11px 16px;min-height:46px}
+  .run-banner-bar{height:8px;background:rgba(255,255,255,.28);border-radius:20px;overflow:hidden;margin-top:8px}
+  .run-banner-bar i{display:block;height:100%;width:0;background:#fff;transition:width .15s linear}
+  body.has-run-banner{padding-bottom:118px}
+  .toast{bottom:128px}
 
   /* ---------- Layout ---------- */
   main{display:grid;grid-template-columns:250px minmax(0,1fr) minmax(0,1.15fr);gap:18px;padding:20px 26px 30px;width:100%;max-width:1680px;margin:0 auto;align-items:start}
@@ -150,6 +212,13 @@
     .profile-list{grid-template-columns:minmax(0,1fr)}
     .profile-card{padding:12px 10px}
     .profile-buttons .btn-soft{min-height:46px;font-size:13px}
+    .chain-box{flex:1 1 0;min-width:78px;padding:8px}
+    .chain-arrow{font-size:17px}
+    .run-banner-text{font-size:13.5px}
+    .run-banner button{padding:11px 13px}
+    .profile-next{font-size:13.5px}
+    .preview-owner{font-size:13.5px}
+    .run-banner{left:6px;right:6px;bottom:6px}
     .palette-btn>span{min-width:0;overflow-wrap:anywhere}
     .step-title{min-width:0;overflow-wrap:anywhere}
     .step-status{white-space:normal;text-align:center;overflow-wrap:anywhere}
@@ -349,8 +418,9 @@
         <button class="btn-soft" id="btnRunAllProfiles">▶ Run all profiles</button>
       </div>
     </div>
+    <div class="chain-strip" id="chainStrip" aria-live="polite"></div>
     <div class="profile-list" id="profileList"></div>
-    <p class="profiles-note">Each profile saves its own flow, traffic source and run settings automatically. Use <b>Then run</b> on a profile to link it to the next profile, then press <b>Run linked chain</b>. <b>Run all profiles</b> runs every profile one after another in list order. Each card shows that profile’s own status.</p>
+    <p class="profiles-note">Each profile saves its own flow, traffic source, run settings <b>and its own preview page</b> automatically — open a profile and its page comes back. The strip above always shows the chain order <b>1 → 2 → 3</b>: green pulsing = running now, ✓ = done, ⏳ = waiting. Use <b>Then run</b> on a profile to link it to the next profile, then press <b>Run linked chain</b>.</p>
   </section>
 
   <!-- Palette -->
@@ -478,6 +548,7 @@
         the website’s analytics (for example Google Analytics) and server logs.
       </p>
     </div>
+    <div class="preview-owner" id="previewOwner" aria-live="polite">👁 Preview page</div>
     <div class="browser-bar">
       <span class="dot" style="background:#f87171"></span>
       <span class="dot" style="background:#fbbf24"></span>
@@ -534,6 +605,14 @@
   FlowPilot runs in your browser and your flows stay on this device. The IP shown above is looked up from a free IP service. Only automate sites you own or have permission to test.
   <div class="footer-links"><a href="blog/">📝 Blog</a></div>
 </footer>
+<div class="run-banner" id="runBanner" aria-live="polite">
+  <div class="run-banner-top">
+    <div class="run-banner-text" id="runBannerText">👤 Ready</div>
+    <button id="btnDockRun" type="button">▶ Run</button>
+    <button id="btnBannerStop" type="button" disabled>■ Stop</button>
+  </div>
+  <div class="run-banner-bar"><i id="runBannerFill"></i></div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -672,6 +751,11 @@ function saveTrafficSourceSettings(){
    The editor globals (steps / trafficSourceSettings) always mirror the
    active profile, so every existing editor action saves into it. */
 let profiles = [], activeProfileId = null, sequenceRunning = false;
+/* Live run visibility: which profile is running right now, the queue
+   being run (chain / run-all) and the latest progress, so the card,
+   chain strip, preview bar and sticky banner always agree. */
+let runningProfileId = null, sequenceState = null;
+let lastRunPct = 0, lastRunLabel = "";
 const cloneJSON = v => JSON.parse(JSON.stringify(v));
 function profileSettingsFromUI(){
   const delay = document.querySelector("#stepDelay"), stop = document.querySelector("#stopOnError");
@@ -690,6 +774,7 @@ function makeProfile(name, source){
     settings:source ? cloneJSON(source.settings || { stepDelay:0.6, stopOnError:true })
                     : { stepDelay:0.6, stopOnError:true },
     nextProfileId:source ? (source.nextProfileId || "") : "",
+    previewURL:source ? String(source.previewURL || "") : "",
     status:"Ready"
   };
 }
@@ -703,6 +788,8 @@ function syncActiveProfile(renderList = true){
   p.steps = cloneJSON(steps);
   p.trafficSource = cloneJSON(trafficSourceSettings);
   p.settings = profileSettingsFromUI();
+  /* The page open in the preview belongs to this profile. */
+  p.previewURL = currentBaseURL || "";
   saveProfiles();
   if(renderList && typeof renderProfiles === "function") renderProfiles();
 }
@@ -717,7 +804,8 @@ function loadProfiles(){
           ? p.trafficSource : { source:"direct", custom:"", campaign:"flowpilot", viaSource:true, viaDelay:2 },
         settings:p.settings || { stepDelay:0.6, stopOnError:true },
         nextProfileId:String(p.nextProfileId || ""),
-        status:p.status === "Running" ? "Ready" : String(p.status || "Ready")
+        previewURL:String(p.previewURL || ""),
+        status:(p.status === "Running" || p.status === "Waiting") ? "Ready" : String(p.status || "Ready")
       }));
       activeProfileId = profiles.some(p => p.id === saved.activeProfileId)
         ? saved.activeProfileId : profiles[0].id;
@@ -738,16 +826,29 @@ function applyProfile(p){
   const delay = document.querySelector("#stepDelay"), stop = document.querySelector("#stopOnError");
   if(delay) delay.value = p.settings?.stepDelay ?? 0.6;
   if(stop) stop.checked = p.settings?.stopOnError !== false;
-  currentURL = ""; currentBaseURL = "";
+  /* Each profile has its OWN preview page: bring back the page this
+     profile last opened, or a clean blank if it never opened one. */
+  currentBaseURL = String(p.previewURL || "");
+  currentURL = currentBaseURL ? applyTrafficSource(currentBaseURL) : "";
+  const frameEl = document.querySelector("#preview");
+  const addrEl = document.querySelector("#addrBar");
+  if(frameEl) frameEl.src = currentURL || "about:blank";
+  if(addrEl) addrEl.textContent = currentURL ||
+    ("about:blank — " + p.name + " has not opened a page yet");
   saveProfiles();
+  if(typeof updatePreviewOwner === "function") updatePreviewOwner();
 }
 function switchProfile(id, announce = true){
   if(running || sequenceRunning) { toast("Stop the current run first"); return false; }
   const p = profiles.find(x => x.id === id); if(!p) return false;
   syncActiveProfile(false);
+  if(sequenceState && sequenceState.finished) sequenceState = null;
   applyProfile(p);
   render(); renderTrafficSource(); renderProfiles();
-  if(announce){ toast("Profile opened: " + p.name); log("👤 Profile opened: " + p.name + " (" + steps.length + " step(s)).", "info"); }
+  if(announce){ toast("Profile opened: " + p.name);
+    log("👤 Profile opened: " + p.name + " (" + steps.length + " step(s))" +
+        (currentBaseURL ? " — its page is back in the preview: " + currentBaseURL
+                        : " — preview is blank, this profile has no page yet") + ".", "info"); }
   return true;
 }
 function uniqueProfileName(base){
@@ -777,6 +878,163 @@ function profileSourceLabel(p){
   if(s.source === "custom") return s.custom || "Custom";
   return (SOURCE_DEFS[s.source] || SOURCE_DEFS.direct).label;
 }
+/* ---- Chain order + live run visibility helpers ---- */
+function profileStateOf(p){
+  if(p.id === runningProfileId) return "running";
+  if(sequenceState && sequenceState.states[p.id]) return sequenceState.states[p.id];
+  return String(p.status || "Ready").toLowerCase();
+}
+function stateIcon(state){
+  return { running:"▶ RUNNING", done:"✓ Done", waiting:"⏳ Waiting",
+           failed:"✕ Failed", stopped:"■ Stopped", skipped:"⏭ Skipped",
+           ready:"○ Ready" }[state] || state;
+}
+function chainOrderMap(){
+  /* id -> {num,total}. During a run: the queue order. Otherwise: every
+     linked chain in link order (1 -> 2 -> 3). */
+  const map = new Map();
+  if(sequenceState){
+    sequenceState.ids.forEach((id,i) =>
+      map.set(id, { num:i+1, total:sequenceState.ids.length }));
+    return map;
+  }
+  const targets = new Set(profiles.map(p => p.nextProfileId).filter(Boolean));
+  const seen = new Set();
+  const walk = start => {
+    const chain = []; let p = start;
+    while(p && !seen.has(p.id)){ chain.push(p); seen.add(p.id);
+      p = profiles.find(x => x.id === p.nextProfileId) || null; }
+    if(chain.length > 1) chain.forEach((x,i) =>
+      map.set(x.id, { num:i+1, total:chain.length }));
+  };
+  profiles.filter(p => !targets.has(p.id)).forEach(walk);
+  profiles.forEach(p => { if(!seen.has(p.id)) walk(p); }); // loops
+  return map;
+}
+function activeChain(){
+  /* The whole chain the active profile belongs to — walk back to the
+     start first, so opening the LAST profile still shows 1 -> 2 -> 3. */
+  let root = activeProfile(); const backSeen = new Set();
+  while(root && !backSeen.has(root.id)){
+    backSeen.add(root.id);
+    const prev = profiles.find(x => x.nextProfileId === root.id);
+    if(!prev) break;
+    root = prev;
+  }
+  const ids = [], seen = new Set(); let p = root;
+  while(p && !seen.has(p.id)){ ids.push(p.id); seen.add(p.id);
+    p = profiles.find(x => x.id === p.nextProfileId) || null; }
+  return ids;
+}
+function renderChainStrip(){
+  const strip = document.querySelector("#chainStrip"); if(!strip) return;
+  const busy = running || sequenceRunning;
+  let ids, title, cls = "";
+  if(sequenceState){
+    ids = sequenceState.ids;
+    const doneCount = ids.filter(id =>
+      ["done","failed","stopped","skipped"].includes(sequenceState.states[id])).length;
+    if(sequenceState.finished){
+      cls = "finished";
+      title = "🔗 " + sequenceState.label + " finished — " + doneCount +
+              " of " + ids.length + " profile(s) ran";
+    }else{
+      cls = "running";
+      const cur = profiles.find(p => p.id === runningProfileId);
+      title = "🔗 " + sequenceState.label + " running — profile " +
+              (sequenceState.index + 1) + " of " + ids.length +
+              (cur ? ": " + cur.name : "");
+    }
+    strip.className = "chain-strip " + cls;
+    strip.innerHTML = '<div class="chain-strip-title">' + esc(title) + "</div>" +
+      '<div class="chain-flow">' + ids.map((id,i) => {
+        const p = profiles.find(x => x.id === id); if(!p) return "";
+        const st = profileStateOf(p);
+        return (i ? '<span class="chain-arrow">➜</span>' : "") +
+          '<button type="button" class="chain-box state-' + st + '" data-chain-open="' +
+          esc(p.id) + '" ' + (busy ? "disabled" : "") + ">" +
+          '<span class="chain-num">' + (i+1) + "</span><b>" + esc(p.name) + "</b>" +
+          '<span class="chain-state">' + stateIcon(st) + "</span></button>";
+      }).join("") + "</div>" +
+      '<div class="chain-overall"><i style="width:' +
+        (ids.length ? Math.round(doneCount / ids.length * 100) : 0) + '%"></i></div>';
+    return;
+  }
+  ids = activeChain();
+  strip.className = "chain-strip";
+  if(ids.length > 1){
+    title = "🔗 Chain order — Run linked chain will run these one after another:";
+    strip.innerHTML = '<div class="chain-strip-title">' + esc(title) + "</div>" +
+      '<div class="chain-flow">' + ids.map((id,i) => {
+        const p = profiles.find(x => x.id === id); if(!p) return "";
+        const st = profileStateOf(p);
+        return (i ? '<span class="chain-arrow">➜</span>' : "") +
+          '<button type="button" class="chain-box state-' + st + '" data-chain-open="' +
+          esc(p.id) + '" ' + (busy ? "disabled" : "") + ">" +
+          '<span class="chain-num">' + (i+1) + "</span><b>" + esc(p.name) + "</b>" +
+          '<span class="chain-state">' + (p.id === activeProfileId ? "● Open now" : stateIcon(st)) +
+          "</span></button>";
+      }).join("") + "</div>";
+  }else{
+    strip.innerHTML = '<div class="chain-strip-title">🔗 No chain yet</div>' +
+      '<div class="chain-hint">Profiles are not connected. On a profile card choose ' +
+      "<b>Then run → next profile</b> to connect them; the order 1 ➜ 2 ➜ 3 will " +
+      "appear here, and <b>Run linked chain</b> will run them in that order.</div>";
+  }
+}
+function updatePreviewOwner(){
+  const el = document.querySelector("#previewOwner"); if(!el) return;
+  const p = activeProfile(); if(!p) return;
+  const isRunning = p.id === runningProfileId;
+  el.className = "preview-owner" + (isRunning ? " running" : "");
+  el.innerHTML = (isRunning
+      ? "▶ RUNNING NOW: " + esc(p.name)
+      : "👁 Preview page of: " + esc(p.name)) +
+    "<small>" + (currentBaseURL ? esc(currentBaseURL)
+                                 : "no page opened yet in this profile") + "</small>";
+}
+function updateRunUI(){
+  /* Fixed bottom dock: Run / Stop always on screen, scroll or no scroll. */
+  const banner = document.querySelector("#runBanner"); if(!banner) return;
+  const text = document.querySelector("#runBannerText");
+  const fill = document.querySelector("#runBannerFill");
+  const runBtn = document.querySelector("#btnDockRun");
+  const stopBtn = document.querySelector("#btnBannerStop");
+  const busy = running || sequenceRunning;
+  banner.classList.add("show");
+  banner.classList.toggle("running", busy);
+  document.body.classList.add("has-run-banner");
+  if(runBtn) runBtn.disabled = busy;
+  if(stopBtn) stopBtn.disabled = !busy;
+  if(busy){
+    const p = profiles.find(x => x.id === runningProfileId) || activeProfile();
+    const where = sequenceState && !sequenceState.finished
+      ? " (" + (sequenceState.index + 1) + " of " + sequenceState.ids.length + ")" : "";
+    const shortLabel = String(lastRunLabel || "").replace(/ • elapsed .*$/, "");
+    if(text) text.textContent = "▶ Running: " + (p ? p.name : "") + where +
+      (shortLabel ? " — " + shortLabel : "") + " • " + lastRunPct + "%";
+    if(fill) fill.style.width = lastRunPct + "%";
+  }else{
+    const p = activeProfile();
+    const chain = activeChain();
+    if(text) text.textContent = "👤 " + (p ? p.name : "No profile") + " ready" +
+      (chain.length > 1 ? " • chain of " + chain.length : "");
+    if(fill) fill.style.width = "0%";
+  }
+  /* Running card progress, updated in place (no re-render, no scroll). */
+  if(runningProfileId){
+    const card = document.querySelector(
+      '[data-profile-id="' + runningProfileId + '"]');
+    if(card){
+      const bar = card.querySelector(".profile-progress-bar i");
+      const line = card.querySelector(".profile-run-line");
+      if(bar) bar.style.width = lastRunPct + "%";
+      if(line) line.textContent = "▶ " + (lastRunLabel || "Running…") +
+                                  " • " + lastRunPct + "%";
+    }
+  }
+  updatePreviewOwner();
+}
 function renderProfiles(){
   const list = document.querySelector("#profileList"); if(!list) return;
   const count = document.querySelector("#profileCount");
@@ -784,13 +1042,30 @@ function renderProfiles(){
   const busy = running || sequenceRunning;
   ["#btnNewProfile","#btnDuplicateProfile","#btnBulkDuplicate","#btnRunChain","#btnRunAllProfiles","#bulkCopies"]
     .forEach(sel => { const el = document.querySelector(sel); if(el) el.disabled = busy; });
-  list.innerHTML = profiles.map((p,i) => `
-    <article class="profile-card ${p.id === activeProfileId ? "active" : ""}" data-profile-id="${esc(p.id)}">
+  const order = chainOrderMap();
+  list.innerHTML = profiles.map((p,i) => {
+    const state = profileStateOf(p);
+    const ord = order.get(p.id);
+    const next = profiles.find(x => x.id === p.nextProfileId);
+    const prevs = profiles.filter(x => x.nextProfileId === p.id);
+    const page = p.id === activeProfileId ? (currentBaseURL || p.previewURL || "")
+                                          : (p.previewURL || "");
+    return `
+    <article class="profile-card ${p.id === activeProfileId ? "active" : ""} is-${state} ${state === "done" && sequenceState ? "show-progress" : ""}" data-profile-id="${esc(p.id)}">
       <div class="profile-top">
+        ${ord ? `<span class="chain-num" title="Chain position ${ord.num} of ${ord.total}">${ord.num}</span>` : ""}
         <input class="profile-name" data-profile-name value="${esc(p.name)}" aria-label="Profile name" ${busy ? "disabled" : ""}>
-        <span class="profile-status ${esc(String(p.status || "Ready").toLowerCase())}">${esc(p.status || "Ready")}</span>
+        <span class="profile-status ${state}">${state === "running" ? '<span class="run-dot"></span>' : ""}${esc(stateIcon(state))}</span>
       </div>
-      <div class="profile-meta">${p.id === activeProfileId ? "● Active profile • " : ""}${(p.steps || []).length} step(s) • Source: ${esc(profileSourceLabel(p))}</div>
+      <div class="profile-meta">${p.id === activeProfileId ? "● Open now • " : ""}${ord ? "Chain " + ord.num + " of " + ord.total + " • " : ""}${(p.steps || []).length} step(s) • Source: ${esc(profileSourceLabel(p))}</div>
+      <div class="profile-progress">
+        <div class="profile-progress-bar"><i style="width:${state === "running" ? lastRunPct : state === "done" ? 100 : 0}%"></i></div>
+        <div class="profile-run-line">${state === "running" ? "▶ " + esc(lastRunLabel || "Running…") + " • " + lastRunPct + "%" : state === "done" ? "✓ Finished" : ""}</div>
+      </div>
+      <div class="profile-page">👁 Own page: ${page ? "<b>" + esc(page) + "</b>" : "none opened yet"}</div>
+      ${next
+        ? `<div class="profile-next linked"><span class="arrow">➜</span><span>Next after this: ${esc(next.name)}${ord ? " (chain " + (ord.num + 1) + ")" : ""}</span></div>`
+        : `<div class="profile-next unlinked"><span class="arrow">■</span><span>Not connected — end of chain${prevs.length ? " • runs after " + esc(prevs.map(x => x.name).join(", ")) : ""}</span></div>`}
       <div class="profile-link">
         <label>Then run</label>
         <select data-profile-next aria-label="Run this profile next" ${busy ? "disabled" : ""}>
@@ -804,7 +1079,10 @@ function renderProfiles(){
         <button class="btn-soft" data-profile-act="dup" ${busy ? "disabled" : ""}>Duplicate</button>
         <button class="btn-soft danger" data-profile-act="del" ${busy ? "disabled" : ""}>Delete</button>
       </div>
-    </article>`).join("");
+    </article>`;
+  }).join("");
+  renderChainStrip();
+  updateRunUI();
 }
 function utmValue(value){
   return String(value || "").trim().toLowerCase()
@@ -1282,6 +1560,15 @@ async function loadPreview(url, wait = true, bust = false, options = {}){
   currentBaseURL = url;
   currentURL = taggedURL;
   $("#addrBar").textContent = currentURL;
+  /* This page now belongs to the active profile — save it on the profile
+     so switching away and back brings this exact page back. */
+  const owner = activeProfile();
+  if(owner){ owner.previewURL = url; saveProfiles();
+    const pageLine = document.querySelector(
+      '[data-profile-id="' + owner.id + '"] .profile-page');
+    if(pageLine) pageLine.innerHTML = "👁 Own page: <b>" + esc(url) + "</b>";
+  }
+  updatePreviewOwner();
   const src = bust ? bustCache(currentURL) : currentURL;
   if(!route && frame.getAttribute("src") === src){
     /* Same URL again (e.g. Wait + Open loop, or a reload): go via
@@ -1318,6 +1605,10 @@ function setProgress(fractionWithinStep, label){
   fill.style.width = pct + "%";
   lab.textContent = label || ("Progress: " + runCompleted + " of " + total + " steps done • " + pct + "%" +
     (runStartedAt ? " • elapsed " + fmtSecs(Date.now() - runStartedAt) : ""));
+  /* Mirror progress onto the running profile card + fixed dock. */
+  lastRunPct = pct;
+  lastRunLabel = label || (runCompleted + " of " + total + " steps done");
+  updateRunUI();
 }
 async function countdownSleep(seconds, i, label, preserveStatus = false){
   const end = Date.now() + seconds * 1000;
@@ -1524,10 +1815,17 @@ async function execStep(step, stepIndex = -1){
 function setStatus(i, state, text){
   document.querySelectorAll(".step").forEach(c => {
     if(c.dataset.id == steps[i].id){
+      /* Scroll ONLY when a step first starts running. Status text updates
+         many times a second (countdowns) — scrolling on every update
+         fought the user's own scrolling and made the page feel locked,
+         so Stop could never be reached. Now the page scrolls freely
+         during a run, and Run/Stop also live in the fixed bottom dock. */
+      const wasRunning = c.classList.contains("running");
       c.classList.remove("running","done","failed");
       if(state) c.classList.add(state);
       c.querySelector(".step-status").textContent = text || "";
-      if(state === "running") c.scrollIntoView({behavior:"smooth", block:"center"});
+      if(state === "running" && !wasRunning)
+        c.scrollIntoView({behavior:"smooth", block:"nearest"});
     }
   });
 }
@@ -1538,7 +1836,11 @@ async function runFlow(){
   if(!active.length){ toast("Add at least one step first"); return { failed:0, stopped:false, completed:0, skipped:true }; }
   running = true; stopFlag = false;
   const runProfile = activeProfile();
+  runningProfileId = runProfile ? runProfile.id : null;
+  lastRunPct = 0; lastRunLabel = "Starting…";
+  if(sequenceState) sequenceState.states[runningProfileId] = "running";
   if(runProfile) setProfileStatus(runProfile, "Running");
+  updateRunUI();
   document.body.classList.add("is-running");
   $("#btnRun").disabled = true; $("#btnStop").disabled = false;
   document.querySelectorAll(".step").forEach(c => {
@@ -1613,33 +1915,56 @@ async function runFlow(){
     " — " + runCompleted + " of " + active.length + " steps • total " + totalDur);
   if(!stopped && !failed) $("#progress").querySelector("i").style.width = "100%";
   if(runProfile) setProfileStatus(runProfile, stopped ? "Stopped" : failed ? "Failed" : "Done");
-  running = false;
+  if(sequenceState && runProfile)
+    sequenceState.states[runProfile.id] = stopped ? "stopped" : failed ? "failed" : "done";
+  running = false; runningProfileId = null;
   document.body.classList.remove("is-running");
   $("#btnRun").disabled = false; $("#btnStop").disabled = true;
-  renderProfiles();
+  renderProfiles(); updateRunUI();
   setTimeout(() => { if(!running){ $("#progress").classList.remove("show"); $("#progressLabel").classList.remove("show"); } }, 4000);
   return { failed, stopped, completed:runCompleted, total:active.length };
 }
 $("#btnRun").addEventListener("click", runFlow);
 $("#btnStop").addEventListener("click", () => { stopFlag = true; log("Stop requested…", "warn"); });
+/* Fixed bottom dock: same Run/Stop, always reachable without scrolling. */
+$("#btnDockRun")?.addEventListener("click", () => { if(!running && !sequenceRunning) runFlow(); });
+$("#btnBannerStop")?.addEventListener("click", () => { stopFlag = true; log("Stop requested…", "warn"); });
+$("#chainStrip")?.addEventListener("click", e => {
+  const box = e.target.closest("[data-chain-open]");
+  if(box && !running && !sequenceRunning) switchProfile(box.dataset.chainOpen);
+});
 
 /* ============================== Profile controls ============================== */
 async function runProfileSequence(ids, label){
   if(running || sequenceRunning) return;
   const queue = ids.map(id => profiles.find(p => p.id === id)).filter(Boolean);
   if(!queue.length){ toast("No profile to run"); return; }
-  sequenceRunning = true; renderProfiles();
+  sequenceRunning = true;
+  sequenceState = { ids:queue.map(p => p.id), label, index:0,
+                    states:{}, finished:false };
+  queue.forEach(p => { sequenceState.states[p.id] = "waiting";
+                       p.status = "Waiting"; });
+  saveProfiles(); renderProfiles(); updateRunUI();
   log("👤 " + label + " started — " + queue.length + " profile(s): " +
-      queue.map(p => p.name).join(" → ") + ".", "info");
+      queue.map((p,i) => (i+1) + ". " + p.name).join(" → ") + ".", "info");
   let done = 0;
-  for(const p of queue){
-    /* Switch without the busy guard: the sequence itself owns the run. */
+  for(let qi = 0; qi < queue.length; qi++){
+    const p = queue[qi];
+    sequenceState.index = qi;
+    /* Switch without the busy guard: the sequence itself owns the run.
+       applyProfile brings THIS profile's own page into the preview. */
     syncActiveProfile(false);
     applyProfile(p);
     render(); renderTrafficSource(); renderProfiles();
-    log("👤 Running profile: " + p.name + ".", "info");
+    /* Bring this profile's page in front once; after that the user can
+       scroll freely — nothing auto-scrolls again during the run. */
+    document.querySelector("#previewOwner")
+      ?.scrollIntoView({behavior:"smooth", block:"nearest"});
+    log("👤 Running profile " + (qi+1) + " of " + queue.length + ": " + p.name +
+        (currentBaseURL ? " — its page: " + currentBaseURL : "") + ".", "info");
     const result = await runFlow();
     if(result.skipped){
+      sequenceState.states[p.id] = "skipped";
       setProfileStatus(p, "Failed");
       log("👤 Profile skipped (no active steps): " + p.name + ".", "warn");
       continue;
@@ -1650,18 +1975,21 @@ async function runProfileSequence(ids, label){
       break;
     }
   }
-  sequenceRunning = false; renderProfiles();
+  /* Profiles that never got their turn go back to Ready. */
+  queue.forEach(p => { if(sequenceState.states[p.id] === "waiting"){
+    sequenceState.states[p.id] = "ready"; p.status = "Ready"; } });
+  sequenceState.finished = true;
+  sequenceRunning = false; saveProfiles(); renderProfiles(); updateRunUI();
   log("👤 " + label + " finished — " + done + " of " + queue.length + " profile(s) ran.", "ok");
   toast(label + " finished");
 }
 function linkedChainIds(){
-  const ids = [], seen = new Set();
-  let p = activeProfile();
-  while(p && !seen.has(p.id)){
-    ids.push(p.id); seen.add(p.id);
-    p = profiles.find(x => x.id === p.nextProfileId) || null;
-  }
-  if(p) log("🔗 Link loop detected at “" + p.name + "” — chain stops before repeating it.", "warn");
+  /* Whole chain from its start (same order the strip shows), even if a
+     middle/last profile is open. Loops stop before repeating. */
+  const ids = activeChain();
+  const last = profiles.find(p => p.id === ids[ids.length - 1]);
+  if(last && last.nextProfileId && ids.includes(last.nextProfileId))
+    log("🔗 Link loop detected at “" + last.name + "” — chain stops before repeating it.", "warn");
   return ids;
 }
 $("#btnNewProfile").addEventListener("click", () => {
@@ -1732,6 +2060,7 @@ $("#profileList").addEventListener("change", e => {
     e.target.value = p.name; saveProfiles(); renderProfiles();
   }else if(e.target.matches("[data-profile-next]")){
     p.nextProfileId = e.target.value;
+    if(sequenceState && sequenceState.finished) sequenceState = null;
     saveProfiles(); renderProfiles();
     const next = profiles.find(x => x.id === p.nextProfileId);
     log(next ? "🔗 Linked: " + p.name + " → " + next.name + "."
@@ -1800,7 +2129,8 @@ $("#fileImport").addEventListener("change", e => {
         trafficSource:p.trafficSource && SOURCE_DEFS[p.trafficSource.source]
           ? p.trafficSource : { source:"direct", custom:"", campaign:"flowpilot", viaSource:true, viaDelay:2 },
         settings:p.settings || { stepDelay:0.6, stopOnError:true },
-        nextProfileId:String(p.nextProfileId || ""), status:"Ready"
+        nextProfileId:String(p.nextProfileId || ""),
+        previewURL:String(p.previewURL || ""), status:"Ready"
       }));
       const chosen = profiles.find(p => p.id === parsed.activeProfileId) || profiles[0];
       applyProfile(chosen);
