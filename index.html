@@ -412,6 +412,73 @@
     .panel{padding-left:10px;padding-right:10px}
     header{padding-left:10px;padding-right:10px}
   }
+
+  /* ---------- Web-app screens + bottom tabs ---------- */
+  body{padding-bottom:104px}
+  body.has-run-banner{padding-bottom:104px}
+  main{display:block;max-width:1180px;padding:20px 22px 26px}
+  .app-screen{width:100%;animation:screenIn .22s ease both}
+  .app-screen[hidden]{display:none!important}
+  @keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .screen-intro{font-size:13.5px;color:var(--muted);line-height:1.6;margin:-4px 0 15px}
+  .screen-intro b{color:var(--ink)}
+  .app-tabs{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:80;width:min(760px,calc(100% - 28px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 18px 44px rgba(23,32,58,.22);backdrop-filter:blur(14px)}
+  .app-tab{position:relative;min-height:58px;border-radius:16px;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:800;line-height:1.1;padding:7px 3px;transition:background .15s,color .15s,transform .1s}
+  .app-tab .tab-icon{font-size:21px;line-height:1}
+  .app-tab:hover{background:#f1f4fb;color:var(--brand-dark)}
+  .app-tab:active{transform:scale(.97)}
+  .app-tab.active{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(79,70,229,.28)}
+  .app-tab:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+  .tab-badge{position:absolute;top:5px;right:calc(50% - 27px);min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#eef0ff;color:var(--brand);border:1px solid #c7ccff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .app-tab.active .tab-badge{background:#fff;color:var(--brand)}
+  .tab-badge[hidden]{display:none}
+  .tab-badge.running{background:var(--ok);border-color:var(--ok);color:#fff;animation:badgeBlink 1s ease-in-out infinite}
+  .run-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+  .run-stat{background:#f8f9fd;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+  .run-stat span{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .run-stat b{display:block;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
+  .run-chain-summary{background:#eef0ff;border:1.5px solid #a5b4fc;color:#312e81;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.6;margin-bottom:14px;overflow-wrap:anywhere}
+  .run-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .run-controls .btn,.run-controls .btn-soft{min-height:54px;justify-content:center;font-size:15px;font-weight:800;border-radius:12px}
+  .run-controls #btnStop{background:#ef4444;color:#fff}
+  .run-controls #btnStop:disabled{background:#e5e7eb;color:#9ca3af;cursor:not-allowed}
+  .run-controls #btnOpenView{grid-column:1/-1;background:#17203a;color:#fff;border-color:#17203a}
+  .run-controls #btnOpenView:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+  .run-panel .progress-label{margin-top:16px}
+  .run-panel #log{height:230px}
+  .view-panel .preview-wrap{height:min(68vh,620px);min-height:430px}
+  .run-banner{bottom:92px;z-index:75}
+  body .toast{bottom:154px;z-index:85;width:auto;max-width:calc(100% - 24px);text-align:center;overflow-wrap:anywhere;opacity:0;visibility:hidden;transition:transform .3s,opacity .25s,visibility .25s}
+  body .toast.show{opacity:1;visibility:visible}
+  .settings-overlay{z-index:90}
+  footer{padding-bottom:18px}
+  @media(max-width:760px){
+    body{padding-bottom:96px}
+    body.has-run-banner{padding-bottom:96px}
+    main{padding:10px 8px 18px}
+    header{padding:10px;gap:8px}
+    .logo{width:36px;height:36px;font-size:19px}
+    header h1{font-size:19px}
+    header p{display:none}
+    .header-actions{gap:6px}
+    .ip-pill{padding:7px 44px 7px 10px;font-size:12.5px;line-height:1.35}
+    .data-pill{padding:4px 6px 4px 12px;font-size:12.5px}
+    .data-pill button{min-height:38px;padding:6px 14px}
+    header .btn{min-height:42px;padding:9px 12px;font-size:14px}
+    .app-tabs{left:0;right:0;bottom:0;transform:none;width:100%;border-radius:20px 20px 0 0;border-left:none;border-right:none;border-bottom:none;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:3px}
+    .app-tab{min-height:62px;border-radius:15px;font-size:12px}
+    .app-tab .tab-icon{font-size:22px}
+    .tab-badge{right:calc(50% - 28px)}
+    .run-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .run-stat{padding:10px}
+    .run-controls{gap:8px}
+    .run-controls .btn,.run-controls .btn-soft{min-height:56px;font-size:14.5px;padding:11px 8px}
+    .view-panel .preview-wrap{height:min(64dvh,560px);min-height:380px}
+    .run-banner{right:8px;bottom:86px}
+    body .toast{bottom:146px}
+  }
+  @media(max-width:400px){main{padding-left:6px;padding-right:6px}}
+  @media(prefers-reduced-motion:reduce){.app-screen{animation:none}.app-tab{transition:none}}
 </style>
 </head>
 <body>
@@ -420,23 +487,21 @@
   <div class="logo">⚙️</div>
   <div>
     <h1>FlowPilot</h1>
-    <p>Web Automation Builder — build a sequence of steps, then run it in one click.</p>
+    <p>Profiles • Setups • Run • View Panel</p>
   </div>
   <div class="header-actions">
     <span class="ip-pill" id="ipInfo" title="Your public IP address and country, as websites see it">🌍 Detecting your IP…</span>
     <span class="data-pill" id="dataUsage" title="Data used by pages loaded inside FlowPilot. Browser-measured where the site allows it; cross-origin pages that hide their size are counted as an estimate (≈)."><span id="dataUsageText">📶 Data used: 0.00 MB</span><button id="btnResetData" title="Reset the data counter for all profiles" aria-label="Reset data counter">Reset</button></span>
     <button class="btn btn-ghost" id="btnSample">✨ Sample flow</button>
     <button class="btn btn-ghost" id="btnSettings" aria-label="Open settings" title="Settings">⚙️ Settings</button>
-    <button class="btn btn-stop" id="btnStop" disabled>■ Stop</button>
-    <button class="btn btn-run" id="btnRun">▶ Run flow</button>
   </div>
 </header>
 
 <main>
-  <!-- Step 1: Profiles -->
-  <section class="panel profiles-panel" id="profilesPanel" aria-label="Profiles">
+  <!-- App screen: Profiles -->
+  <section class="panel profiles-panel app-screen" id="profilesPanel" data-screen="profiles" aria-label="Profiles">
     <div class="profiles-head">
-      <h2><span class="step-badge">1</span> Profiles <span class="count" id="profileCount">1 profile</span></h2>
+      <h2>👤 Profiles <span class="count" id="profileCount">1 profile</span></h2>
     </div>
     <div class="create-row">
       <div class="create-field">
@@ -450,8 +515,6 @@
       <button class="btn-soft" id="btnNewProfile">＋ New profile</button>
       <button class="btn-soft" id="btnDuplicateProfile">⧉ Duplicate profile</button>
       <button class="btn-soft" id="btnAutoConnect">🔗 Auto-connect all</button>
-      <button class="btn-soft" id="btnRunChain">🔗 Run linked chain</button>
-      <button class="btn-soft" id="btnRunAllProfiles">▶ Run all profiles</button>
       <button class="btn-soft danger" id="btnDeleteAllProfiles">🗑 Delete all profiles</button>
     </div>
     <div class="chain-strip" id="chainStrip" aria-live="polite"></div>
@@ -460,12 +523,13 @@
       <button class="btn-soft" id="btnToggleProfiles" type="button">View all</button>
       <span class="showing-text" id="profilesShowing"></span>
     </div>
-    <p class="profiles-note">Each profile saves its own setup, traffic source, run settings <b>and its own preview page</b> automatically — open a profile and its page comes back. The strip above always shows the chain order <b>1 → 2 → 3</b>: green pulsing = running now, ✓ = done, ⏳ = waiting. Then press <b>Run linked chain</b> or <b>Run all profiles</b>. <b>Delete all profiles</b> removes every profile except the one open now.</p>
+    <p class="profiles-note">Each profile saves its own setup, traffic source, run settings <b>and its own preview page</b> automatically — open a profile and its page comes back. The strip above always shows the chain order <b>1 → 2 → 3</b>: green pulsing = running now, ✓ = done, ⏳ = waiting. Then open the <b>▶ Run</b> tab to run the linked chain or all profiles. <b>Delete all profiles</b> removes every profile except the one open now.</p>
   </section>
 
-  <!-- Step 2: Add setup -->
-  <section class="panel" id="setupPanel">
-    <h2><span class="step-badge">2</span> Add setup <span class="count" id="stepCount">0 steps</span></h2>
+  <!-- App screen: Setups -->
+  <section class="panel app-screen" id="setupPanel" data-screen="setups" aria-label="Setups" hidden>
+    <h2>🧩 Setups <span class="count" id="stepCount">0 steps</span></h2>
+    <p class="screen-intro">Build the setup for the <b>open profile</b>. Add one setup, then the next under it — they run top to bottom from the <b>▶ Run</b> tab.</p>
     <label for="setupSelect">Choose a setup to add</label>
     <select id="setupSelect" class="setup-select">
       <option value="">＋ Add a setup…</option>
@@ -477,39 +541,6 @@
       <option value="reload">🔄 Auto Reload Page — reload every X seconds, any website</option>
     </select>
     <p class="setup-hint">Pick a setup from the dropdown — it appears below. Pick the next one the same way: the second and third connect under it in order <b>1 → 2 → 3</b> and run top to bottom for the open profile. Your setup is saved automatically in this browser.</p>
-    <div id="steps"></div>
-    <div class="progress-label" id="progressLabel"></div>
-    <div class="progress" id="progress"><i></i></div>
-    <div class="runbar">
-      <div class="delay-wrap">
-        <span>Delay between steps</span>
-        <input type="number" id="stepDelay" value="0.6" min="0" max="30" step="0.1">
-        <span>sec</span>
-      </div>
-      <div class="spacer"></div>
-      <label class="check"><input type="checkbox" id="stopOnError" checked> Stop on error</label>
-    </div>
-    <div class="side-actions">
-      <button class="btn-soft" id="btnCopySetupAll">📋 Copy this setup to all profiles</button>
-      <button class="btn-soft" id="btnExport">⬇ Export JSON</button>
-      <button class="btn-soft" id="btnImport">⬆ Import JSON</button>
-      <button class="btn-soft" id="btnDuplicateAll">⧉ Duplicate flow</button>
-      <button class="btn-soft danger" id="btnClear">🗑 Clear all</button>
-    </div>
-    <input type="file" id="fileImport" accept=".json,application/json" hidden>
-  </section>
-
-  <!-- Step 3: Preview + log -->
-  <section class="panel col-preview">
-    <h2><span class="step-badge">3</span> Live preview</h2>
-    <div class="ip-history-box">
-      <details id="ipHistoryDetails">
-        <summary>🌐 IP history <span class="count" id="ipHistoryCount">0</span></summary>
-        <p>Your IP is saved in this browser every time the tool opens. If it is the same IP as last time, a <b>Same IP</b> warning shows at the top. New IPs are saved automatically.</p>
-        <div id="ipHistoryList"></div>
-        <button class="btn-soft" id="btnClearIPHistory" type="button">Clear IP history</button>
-      </details>
-    </div>
     <div class="source-box">
       <h3>📣 Traffic source</h3>
       <p>Choose the traffic source. FlowPilot can open the source website first, then go to the target website, and it also adds UTM tags automatically on every open and reload.</p>
@@ -559,6 +590,60 @@
         the website’s analytics (for example Google Analytics) and server logs.
       </p>
     </div>
+    <div id="steps"></div>
+    <div class="side-actions">
+      <button class="btn-soft" id="btnCopySetupAll">📋 Copy this setup to all profiles</button>
+      <button class="btn-soft" id="btnExport">⬇ Export JSON</button>
+      <button class="btn-soft" id="btnImport">⬆ Import JSON</button>
+      <button class="btn-soft" id="btnDuplicateAll">⧉ Duplicate flow</button>
+      <button class="btn-soft danger" id="btnClear">🗑 Clear all</button>
+    </div>
+    <input type="file" id="fileImport" accept=".json,application/json" hidden>
+  </section>
+
+  <!-- App screen: Run -->
+  <section class="panel run-panel app-screen" id="runPanel" data-screen="run" aria-label="Run" hidden>
+    <h2>▶ Run <span class="count" id="runStateBadge">Ready</span></h2>
+    <p class="screen-intro">Run the <b>open profile</b>, its <b>linked chain</b>, or <b>all profiles</b>. Progress and the run log stay here; the page itself is in the <b>👁 View Panel</b>.</p>
+    <div class="run-summary" id="runSummary" aria-live="polite"></div>
+    <div class="run-chain-summary" id="runChainSummary" aria-live="polite"></div>
+    <div class="run-controls">
+      <button class="btn btn-run" id="btnRun">▶ Run current profile</button>
+      <button class="btn btn-stop" id="btnStop" disabled>■ Stop</button>
+      <button class="btn-soft" id="btnRunChain">🔗 Run linked chain</button>
+      <button class="btn-soft" id="btnRunAllProfiles">▶ Run all profiles</button>
+      <button class="btn-soft" id="btnOpenView" type="button">👁 Open View Panel</button>
+    </div>
+    <div class="progress-label" id="progressLabel"></div>
+    <div class="progress" id="progress"><i></i></div>
+    <div class="runbar">
+      <div class="delay-wrap">
+        <span>Delay between steps</span>
+        <input type="number" id="stepDelay" value="0.6" min="0" max="30" step="0.1">
+        <span>sec</span>
+      </div>
+      <div class="spacer"></div>
+      <label class="check"><input type="checkbox" id="stopOnError" checked> Stop on error</label>
+    </div>
+    <div class="log-head">
+      <h2>Run log</h2>
+      <button id="btnClearLog">Clear log</button>
+    </div>
+    <div id="log"></div>
+  </section>
+
+  <!-- App screen: View Panel -->
+  <section class="panel col-preview view-panel app-screen" id="viewPanel" data-screen="view" aria-label="View Panel" hidden>
+    <h2>👁 View Panel</h2>
+    <p class="screen-intro">This is the <b>open profile’s own page</b>. Start or stop the run from the <b>▶ Run</b> tab, then come here to watch the page.</p>
+    <div class="ip-history-box">
+      <details id="ipHistoryDetails">
+        <summary>🌐 IP history <span class="count" id="ipHistoryCount">0</span></summary>
+        <p>Your IP is saved in this browser every time the tool opens. If it is the same IP as last time, a <b>Same IP</b> warning shows at the top. New IPs are saved automatically.</p>
+        <div id="ipHistoryList"></div>
+        <button class="btn-soft" id="btnClearIPHistory" type="button">Clear IP history</button>
+      </details>
+    </div>
     <div class="preview-owner" id="previewOwner" aria-live="polite">👁 Preview page</div>
     <div class="browser-bar">
       <span class="dot" style="background:#f87171"></span>
@@ -588,11 +673,6 @@
       Each profile card shows its own data use.
     </p>
 
-    <div class="log-head">
-      <h2>Run log</h2>
-      <button id="btnClearLog">Clear log</button>
-    </div>
-    <div id="log"></div>
   </section>
 </main>
 
@@ -622,6 +702,12 @@
   FlowPilot runs in your browser and your flows stay on this device. The IP shown above is looked up from a free IP service. Only automate sites you own or have permission to test.
   <div class="footer-links"><a href="blog/">📝 Blog</a></div>
 </footer>
+<nav class="app-tabs" aria-label="FlowPilot screens">
+  <button class="app-tab active" type="button" data-tab="profiles" aria-controls="profilesPanel" aria-selected="true"><span class="tab-badge" id="tabProfilesBadge">1</span><span class="tab-icon">👤</span><span>Profiles</span></button>
+  <button class="app-tab" type="button" data-tab="setups" aria-controls="setupPanel" aria-selected="false"><span class="tab-badge" id="tabSetupsBadge">0</span><span class="tab-icon">🧩</span><span>Setups</span></button>
+  <button class="app-tab" type="button" data-tab="run" aria-controls="runPanel" aria-selected="false"><span class="tab-badge" id="tabRunBadge" hidden>▶</span><span class="tab-icon">▶️</span><span>Run</span></button>
+  <button class="app-tab" type="button" data-tab="view" aria-controls="viewPanel" aria-selected="false"><span class="tab-badge" id="tabViewBadge" hidden>●</span><span class="tab-icon">👁</span><span>View Panel</span></button>
+</nav>
 <div class="run-banner" id="runBanner" aria-live="polite">
   <div class="run-banner-top">
     <div class="run-banner-text" id="runBannerText">👤 Ready</div>
@@ -963,7 +1049,7 @@ function renderChainStrip(){
       '<div class="chain-hint">Profiles are not connected. Press ' +
       "<b>🔗 Auto-connect all</b> above to link them in order 1 ➜ 2 ➜ 3 with one " +
       "click (new and bulk-duplicated profiles connect automatically), then " +
-      "<b>Run linked chain</b> will run them in that order.</div>";
+      "open the <b>▶ Run</b> tab and press <b>Run linked chain</b>.</div>";
   }
 }
 function updatePreviewOwner(){
@@ -977,6 +1063,76 @@ function updatePreviewOwner(){
     "<small>" + (currentBaseURL ? esc(currentBaseURL)
                                  : "no page opened yet in this profile") + "</small>";
 }
+
+/* ============================== App screens ==============================
+   One screen at a time, like a mobile app:
+   Profiles -> Setups -> Run -> View Panel. Switching only shows/hides
+   sections; every control keeps its ID and behaviour. */
+const APP_SCREENS = ["profiles", "setups", "run", "view"];
+let activeScreen = "profiles";
+function showScreen(name, options = {}){
+  if(!APP_SCREENS.includes(name)) name = "profiles";
+  activeScreen = name;
+  document.querySelectorAll(".app-screen[data-screen]").forEach(section => {
+    section.hidden = section.dataset.screen !== name;
+  });
+  document.querySelectorAll("[data-tab]").forEach(tab => {
+    const selected = tab.dataset.tab === name;
+    tab.classList.toggle("active", selected);
+    tab.setAttribute("aria-selected", selected ? "true" : "false");
+  });
+  document.body.dataset.screen = name;
+  try{ localStorage.setItem("flowpilot-active-screen", name); }catch(e){}
+  if(options.updateHash !== false){
+    try{ history.replaceState(null, "", "#" + name); }catch(e){}
+  }
+  if(options.scroll !== false) window.scrollTo({ top:0, behavior:"auto" });
+  renderAppChrome();
+}
+function renderAppChrome(){
+  const profilesBadge = document.querySelector("#tabProfilesBadge");
+  const setupsBadge = document.querySelector("#tabSetupsBadge");
+  const runBadge = document.querySelector("#tabRunBadge");
+  const viewBadge = document.querySelector("#tabViewBadge");
+  if(profilesBadge) profilesBadge.textContent = profiles.length;
+  if(setupsBadge) setupsBadge.textContent = steps.length;
+  const busy = running || sequenceRunning;
+  if(runBadge){
+    runBadge.hidden = !busy;
+    runBadge.classList.toggle("running", busy);
+    runBadge.textContent = busy ? "▶" : "";
+  }
+  if(viewBadge) viewBadge.hidden = !currentBaseURL;
+  const summary = document.querySelector("#runSummary");
+  const chainSummary = document.querySelector("#runChainSummary");
+  const stateBadge = document.querySelector("#runStateBadge");
+  if(!summary || !chainSummary) return;
+  const open = activeProfile();
+  const current = profiles.find(p => p.id === runningProfileId) || open;
+  const enabled = steps.filter(step => step.enabled !== false).length;
+  const chainIds = sequenceState ? sequenceState.ids : activeChain();
+  const chainText = chainIds.map((id, i) => {
+    const p = profiles.find(x => x.id === id);
+    return p ? (i + 1) + " " + p.name + " (" + stateIcon(profileStateOf(p)) + ")" : "";
+  }).filter(Boolean).join(" ➜ ");
+  if(stateBadge) stateBadge.textContent = busy
+    ? "Running • " + lastRunPct + "%"
+    : (current ? String(current.status || "Ready") : "Ready");
+  summary.innerHTML =
+    '<div class="run-stat"><span>' + (busy ? "Running profile" : "Open profile") + '</span><b>' +
+      esc(current ? current.name : "No profile") + '</b></div>' +
+    '<div class="run-stat"><span>Setup steps</span><b>' + enabled + ' active / ' + steps.length + ' total</b></div>' +
+    '<div class="run-stat"><span>Traffic source</span><b>' +
+      esc(current ? profileSourceLabel(current) : "Direct") + '</b></div>' +
+    '<div class="run-stat"><span>Data used</span><b>' +
+      esc(current ? profileDataLabel(current) : "0.00 MB") + '</b></div>';
+  chainSummary.innerHTML = busy
+    ? "▶ <b>" + esc(lastRunLabel || "Running…") + "</b> • " + lastRunPct + "%" +
+      (chainText ? "<br>🔗 " + esc(chainText) : "")
+    : chainIds.length > 1
+      ? "🔗 Linked chain ready: <b>" + esc(chainText) + "</b>"
+      : "🔗 No linked chain yet — connect profiles in the <b>👤 Profiles</b> tab, or run the open profile here.";
+}
 function updateRunUI(){
   /* Compact sticky dock + header Run/Stop: pressing Run is impossible
      to miss — spinner, "Running…" text and a green glow on both Run
@@ -989,13 +1145,16 @@ function updateRunUI(){
   const headerRun = document.querySelector("#btnRun");
   const headerStop = document.querySelector("#btnStop");
   const busy = running || sequenceRunning;
-  banner.classList.add("show");
+  /* Bottom tabs already keep Run one tap away, so the dock only appears
+     while running — then Stop is reachable from every screen without
+     the dock sitting over the app when idle. */
+  banner.classList.toggle("show", busy);
   banner.classList.toggle("running", busy);
-  document.body.classList.add("has-run-banner");
+  document.body.classList.toggle("has-run-banner", busy);
   document.body.classList.toggle("is-running", busy);
   const runHTML = busy ? '<span class="spinner"></span>Running…' : null;
   if(runBtn){ runBtn.disabled = busy; runBtn.innerHTML = runHTML || "▶ Run"; }
-  if(headerRun){ headerRun.disabled = busy; headerRun.innerHTML = runHTML || "▶ Run flow"; }
+  if(headerRun){ headerRun.disabled = busy; headerRun.innerHTML = runHTML || "▶ Run current profile"; }
   const stopText = busy && stopFlag ? "Stopping…" : "■ Stop";
   if(stopBtn){ stopBtn.disabled = !busy || stopFlag; stopBtn.textContent = stopText; }
   if(headerStop){ headerStop.disabled = !busy || stopFlag; headerStop.textContent = stopText; }
@@ -1026,6 +1185,7 @@ function updateRunUI(){
     }
   }
   updatePreviewOwner();
+  renderAppChrome();
 }
 function renderProfiles(){
   const list = document.querySelector("#profileList"); if(!list) return;
@@ -1186,6 +1346,7 @@ function renderTrafficSource(){
   if(viaDelay && document.activeElement !== viaDelay) viaDelay.value = trafficSourceSettings.viaDelay;
   wrap.hidden = trafficSourceSettings.source !== "custom";
   $("#sourcePreview").textContent = trafficSourceText();
+  if(typeof renderAppChrome === "function") renderAppChrome();
 }
 let currentStepIndex = -1, currentStepStartedAt = 0, currentLiveDetail = "";
 let runStartedAt = 0, runActiveTotal = 0, runCompleted = 0, runTicker = null, countdownTickCallback = null;
@@ -1501,6 +1662,7 @@ function fieldsHTML(step){
 
 function render(){
   $("#stepCount").textContent = steps.length + (steps.length === 1 ? " step" : " steps");
+  if(typeof renderAppChrome === "function") renderAppChrome();
   if(!steps.length){
     stepsEl.innerHTML = `<div class="empty"><span class="big">🧩</span>
       No setup yet.<br>Choose a setup from the dropdown above —<br>it will appear here, then add the next one under it.</div>`;
@@ -2193,10 +2355,9 @@ async function runProfileSequence(ids, label){
     syncActiveProfile(false);
     applyProfile(p);
     render(); renderTrafficSource(); renderProfiles();
-    /* Bring this profile's page in front once; after that the user can
-       scroll freely — nothing auto-scrolls again during the run. */
-    document.querySelector("#previewOwner")
-      ?.scrollIntoView({behavior:"smooth", block:"nearest"});
+    /* The profile's own page loads in the View Panel. Do not yank the
+       user between tabs during a run — progress stays on Run, the page
+       is one tap away in View Panel, and Stop stays in the dock. */
     log("👤 Running profile " + (qi+1) + " of " + queue.length + ": " + p.name +
         (currentBaseURL ? " — its page: " + currentBaseURL : "") + ".", "info");
     const result = await runFlow();
@@ -2270,15 +2431,11 @@ $("#btnCreateProfiles").addEventListener("click", () => {
         ? " New profiles copied the setup of " + source.name + "."
         : " Now add a setup below, then Copy this setup to all profiles."), "ok");
   toast(profiles.length + " profiles ready");
-  document.querySelector("#setupPanel")
-    ?.scrollIntoView({behavior:"smooth", block:"start"});
+  showScreen("setups");
 });
 $("#btnToggleProfiles")?.addEventListener("click", () => {
   profilesExpanded = !profilesExpanded;
   renderProfiles();
-  if(!profilesExpanded)
-    document.querySelector("#profilesPanel")
-      ?.scrollIntoView({behavior:"smooth", block:"start"});
 });
 $("#btnCopySetupAll")?.addEventListener("click", () => {
   if(running || sequenceRunning) return;
@@ -2386,7 +2543,7 @@ $("#btnSample").addEventListener("click", () => {
     { id:++uid, type:"scroll", enabled:true, data:{ direction:"top", pixels:0, smooth:true } },
     { id:++uid, type:"reload", enabled:true, data:{ url:"", seconds:3, mode:"times", times:2 } }
   ];
-  render(); toast("Sample flow loaded — press Run flow");
+  render(); showScreen("setups"); toast("Sample flow loaded — open the Run tab");
   log("Sample flow loaded (open → wait → scroll → wait → back to top → auto reload ×2).", "info");
 });
 $("#btnClear").addEventListener("click", () => {
@@ -2607,6 +2764,14 @@ async function detectIP(){
 }
 
 /* ============================== Init ============================== */
+document.querySelectorAll("[data-tab]").forEach(tab =>
+  tab.addEventListener("click", () => showScreen(tab.dataset.tab)));
+document.querySelector("#btnOpenView")?.addEventListener("click", () => showScreen("view"));
+window.addEventListener("hashchange", () => {
+  const name = location.hash.replace("#", "");
+  if(APP_SCREENS.includes(name) && name !== activeScreen)
+    showScreen(name, { updateHash:false });
+});
 loadProfiles();
 applyProfile(activeProfile());
 renderTrafficSource();
@@ -2616,7 +2781,11 @@ updateDataUsageUI();
 applySettingsUI();
 renderIPHistory();
 detectIP();
-log("FlowPilot ready. Add steps on the left, then press ▶ Run flow.", "info");
+showScreen(APP_SCREENS.includes(location.hash.replace("#", ""))
+  ? location.hash.replace("#", "")
+  : (localStorage.getItem("flowpilot-active-screen") || "profiles"),
+  { scroll:false });
+log("FlowPilot ready. Profiles → Setups → Run → View Panel.", "info");
 if(!steps.length) log("Tip: click “Sample flow” to see how it works.", "info");
 </script>
 </body>
