@@ -414,13 +414,15 @@
           <input type="number" id="bulkCopies" value="5" min="1" max="50" step="1" aria-label="Number of copies">
           <button class="btn-soft" id="btnBulkDuplicate">Bulk duplicate</button>
         </span>
+        <button class="btn-soft" id="btnAutoConnect">🔗 Auto-connect all</button>
         <button class="btn-soft" id="btnRunChain">🔗 Run linked chain</button>
         <button class="btn-soft" id="btnRunAllProfiles">▶ Run all profiles</button>
+        <button class="btn-soft danger" id="btnDeleteAllProfiles">🗑 Delete all profiles</button>
       </div>
     </div>
     <div class="chain-strip" id="chainStrip" aria-live="polite"></div>
     <div class="profile-list" id="profileList"></div>
-    <p class="profiles-note">Each profile saves its own flow, traffic source, run settings <b>and its own preview page</b> automatically — open a profile and its page comes back. The strip above always shows the chain order <b>1 → 2 → 3</b>: green pulsing = running now, ✓ = done, ⏳ = waiting. Use <b>Then run</b> on a profile to link it to the next profile, then press <b>Run linked chain</b>.</p>
+    <p class="profiles-note">Each profile saves its own flow, traffic source, run settings <b>and its own preview page</b> automatically — open a profile and its page comes back. The strip above always shows the chain order <b>1 → 2 → 3</b>: green pulsing = running now, ✓ = done, ⏳ = waiting. New and bulk-duplicated profiles are <b>auto-connected in order 1 → 2 → 3</b> — no need to pick <b>Then run</b> one by one (you can still change it on any card, or press <b>Auto-connect all</b> to re-link everything in list order). Then press <b>Run linked chain</b>. <b>Delete all profiles</b> removes every profile except the one open now.</p>
   </section>
 
   <!-- Palette -->
@@ -858,14 +860,33 @@ function uniqueProfileName(base){
   while(names.has((base + " " + n).toLowerCase())) n++;
   return base + " " + n;
 }
+function autoConnectAllProfiles(announce = false){
+  /* One click / automatic: link every profile to the next one in list
+     order (1 -> 2 -> 3 ...), last profile ends the chain. */
+  profiles.forEach((p, i) => {
+    p.nextProfileId = profiles[i + 1] ? profiles[i + 1].id : "";
+  });
+  if(sequenceState && sequenceState.finished) sequenceState = null;
+  saveProfiles(); renderProfiles();
+  if(announce){
+    if(profiles.length > 1){
+      log("🔗 Auto-connected " + profiles.length + " profiles in order: " +
+          profiles.map((p, i) => (i + 1) + " " + p.name).join(" ➜ ") + ".", "ok");
+      toast("Chain connected: 1 ➜ 2 ➜ " + profiles.length);
+    }else{
+      toast("Only one profile — nothing to connect yet");
+    }
+  }
+}
 function duplicateProfile(source, switchToCopy = false){
   syncActiveProfile(false);
   const copy = makeProfile(uniqueProfileName(source.name + " copy"), source);
   copy.steps = cloneJSON(source.steps || []);
   const at = profiles.findIndex(p => p.id === source.id);
   profiles.splice(at + 1, 0, copy);
-  saveProfiles(); renderProfiles();
-  log("⧉ Profile duplicated: " + source.name + " → " + copy.name + ".", "ok");
+  autoConnectAllProfiles(false);
+  log("⧉ Profile duplicated: " + source.name + " → " + copy.name +
+      " — chain auto-connected in order.", "ok");
   toast("Profile copied: " + copy.name);
   if(switchToCopy) switchProfile(copy.id, false);
   return copy;
@@ -977,9 +998,10 @@ function renderChainStrip(){
       }).join("") + "</div>";
   }else{
     strip.innerHTML = '<div class="chain-strip-title">🔗 No chain yet</div>' +
-      '<div class="chain-hint">Profiles are not connected. On a profile card choose ' +
-      "<b>Then run → next profile</b> to connect them; the order 1 ➜ 2 ➜ 3 will " +
-      "appear here, and <b>Run linked chain</b> will run them in that order.</div>";
+      '<div class="chain-hint">Profiles are not connected. Press ' +
+      "<b>🔗 Auto-connect all</b> above to link them in order 1 ➜ 2 ➜ 3 with one " +
+      "click (new and bulk-duplicated profiles connect automatically), then " +
+      "<b>Run linked chain</b> will run them in that order.</div>";
   }
 }
 function updatePreviewOwner(){
@@ -1040,8 +1062,10 @@ function renderProfiles(){
   const count = document.querySelector("#profileCount");
   if(count) count.textContent = profiles.length + (profiles.length === 1 ? " profile" : " profiles");
   const busy = running || sequenceRunning;
-  ["#btnNewProfile","#btnDuplicateProfile","#btnBulkDuplicate","#btnRunChain","#btnRunAllProfiles","#bulkCopies"]
+  ["#btnNewProfile","#btnDuplicateProfile","#btnBulkDuplicate","#btnAutoConnect","#btnRunChain","#btnRunAllProfiles","#bulkCopies"]
     .forEach(sel => { const el = document.querySelector(sel); if(el) el.disabled = busy; });
+  const delAll = document.querySelector("#btnDeleteAllProfiles");
+  if(delAll) delAll.disabled = busy || profiles.length <= 1;
   const order = chainOrderMap();
   list.innerHTML = profiles.map((p,i) => {
     const state = profileStateOf(p);
@@ -1996,8 +2020,12 @@ $("#btnNewProfile").addEventListener("click", () => {
   if(running || sequenceRunning) return;
   syncActiveProfile(false);
   const p = makeProfile(uniqueProfileName("Profile " + (profiles.length + 1)));
-  profiles.push(p); saveProfiles();
+  profiles.push(p);
+  autoConnectAllProfiles(false);
   switchProfile(p.id);
+  if(profiles.length > 1)
+    log("🔗 Chain auto-connected in order: " +
+        profiles.map((x, i) => (i + 1) + " " + x.name).join(" ➜ ") + ".", "ok");
 });
 $("#btnDuplicateProfile").addEventListener("click", () => {
   if(running || sequenceRunning) return;
@@ -2013,14 +2041,36 @@ $("#btnBulkDuplicate").addEventListener("click", () => {
     copy.steps = cloneJSON(source.steps || []);
     profiles.push(copy); made.push(copy.name);
   }
-  saveProfiles(); renderProfiles();
+  autoConnectAllProfiles(false);
   log("⧉ Bulk duplicate: " + count + " cop" + (count === 1 ? "y" : "ies") +
-      " of “" + source.name + "” created.", "ok");
-  toast(count + " profile copies created");
+      " of “" + source.name + "” created — chain auto-connected in order: " +
+      profiles.map((x, i) => (i + 1) + " " + x.name).join(" ➜ ") + ".", "ok");
+  toast(count + " copies created + chain connected");
 });
 $("#btnRunChain").addEventListener("click", () => runProfileSequence(linkedChainIds(), "Linked chain"));
 $("#btnRunAllProfiles").addEventListener("click", () =>
   runProfileSequence(profiles.map(p => p.id), "Run all profiles"));
+$("#btnAutoConnect").addEventListener("click", () => {
+  if(running || sequenceRunning) return;
+  syncActiveProfile(false);
+  autoConnectAllProfiles(true);
+});
+$("#btnDeleteAllProfiles").addEventListener("click", () => {
+  if(running || sequenceRunning || profiles.length <= 1) return;
+  const keep = activeProfile();
+  const removeCount = profiles.length - 1;
+  if(!confirm("Delete all " + removeCount + " other profile(s)?\n\n" +
+              "Only the open profile “" + keep.name + "” will stay, " +
+              "so the tool is not left empty. This cannot be undone."))
+    return;
+  profiles = [keep];
+  keep.nextProfileId = "";
+  if(sequenceState && sequenceState.finished) sequenceState = null;
+  saveProfiles(); renderProfiles();
+  log("🗑 Deleted " + removeCount + " profile(s) — only “" + keep.name +
+      "” kept.", "warn");
+  toast(removeCount + " profile(s) deleted — " + keep.name + " kept");
+});
 $("#profileList").addEventListener("click", e => {
   const btn = e.target.closest("[data-profile-act]"); if(!btn || running || sequenceRunning) return;
   const card = btn.closest("[data-profile-id]");
