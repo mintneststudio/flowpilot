@@ -422,7 +422,10 @@
   @keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .screen-intro{font-size:13.5px;color:var(--muted);line-height:1.6;margin:-4px 0 15px}
   .screen-intro b{color:var(--ink)}
-  .app-tabs{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:80;width:min(760px,calc(100% - 28px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 18px 44px rgba(23,32,58,.22);backdrop-filter:blur(14px)}
+  #proxyPanel .ip-pill,#proxyPanel .data-pill{background:#eef0ff;border-color:#c7ccff;color:var(--ink);width:100%;justify-content:center;text-align:center}
+  #proxyPanel .ip-pill button{color:var(--brand);position:static;transform:none;width:auto;height:auto;min-width:44px;min-height:44px}
+  #proxyPanel .data-pill button{background:#fff;color:var(--brand);border-color:#c7ccff}
+  .app-tabs{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:80;width:min(760px,calc(100% - 28px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 18px 44px rgba(23,32,58,.22);backdrop-filter:blur(14px)}
   .app-tab{position:relative;min-height:58px;border-radius:16px;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:800;line-height:1.1;padding:7px 3px;transition:background .15s,color .15s,transform .1s}
   .app-tab .tab-icon{font-size:21px;line-height:1}
   .app-tab:hover{background:#f1f4fb;color:var(--brand-dark)}
@@ -487,13 +490,10 @@
   <div class="logo">⚙️</div>
   <div>
     <h1>FlowPilot</h1>
-    <p>Profiles • Setups • Run • View Panel</p>
+    <p>Profiles • Setups • Run • Proxy • View Panel</p>
   </div>
   <div class="header-actions">
-    <span class="ip-pill" id="ipInfo" title="Your public IP address and country, as websites see it">🌍 Detecting your IP…</span>
-    <span class="data-pill" id="dataUsage" title="Data used by pages loaded inside FlowPilot. Browser-measured where the site allows it; cross-origin pages that hide their size are counted as an estimate (≈)."><span id="dataUsageText">📶 Data used: 0.00 MB</span><button id="btnResetData" title="Reset the data counter for all profiles" aria-label="Reset data counter">Reset</button></span>
     <button class="btn btn-ghost" id="btnSample">✨ Sample flow</button>
-    <button class="btn btn-ghost" id="btnSettings" aria-label="Open settings" title="Settings">⚙️ Settings</button>
   </div>
 </header>
 
@@ -535,7 +535,7 @@
       <option value="">＋ Add a setup…</option>
       <option value="open">🌐 Open Website — load a URL in the preview</option>
       <option value="wait">⏱️ Wait — pause for a few seconds</option>
-      <option value="scroll">🖱️ Scroll — scroll the page up or down</option>
+      <option value="scroll">🖱️ Scroll — scroll to a % of the page</option>
       <option value="click">👆 Click Element — click by CSS selector or text</option>
       <option value="js">💻 Run JavaScript — execute custom code</option>
       <option value="reload">🔄 Auto Reload Page — reload every X seconds, any website</option>
@@ -632,18 +632,66 @@
     <div id="log"></div>
   </section>
 
+  <!-- App screen: Proxy -->
+  <section class="panel app-screen" id="proxyPanel" data-screen="proxy" aria-label="Proxy" hidden>
+    <h2>🌐 Proxy</h2>
+    <p class="screen-intro">Your <b>IP</b>, <b>data use (MB)</b> and <b>har profile ka proxy setup</b> — sab yahin hai.</p>
+    <div class="source-box">
+      <h3>🌐 Your IP</h3>
+      <p><span class="ip-pill" id="ipInfo" title="Your public IP address and country, as websites see it">🌍 Detecting your IP…</span></p>
+      <div class="setting-row">
+        <div class="setting-text">
+          <b>Save IP &amp; Same IP warning</b>
+          <span>When ON, your IP is saved in this browser, IP history is kept, and a warning shows if the same IP comes again. When OFF, your IP is only shown — it is not saved and no warning appears.</span>
+          <div class="setting-state on" id="settingIPState">● ON — IP will be saved</div>
+        </div>
+        <label class="switch" aria-label="Save IP and Same IP warning">
+          <input type="checkbox" id="settingIPSave" checked>
+          <i></i>
+        </label>
+      </div>
+      <div class="ip-history-box">
+        <details id="ipHistoryDetails">
+          <summary>🌐 IP history <span class="count" id="ipHistoryCount">0</span></summary>
+          <p>Your IP is saved in this browser every time the tool opens. If it is the same IP as last time, a <b>Same IP</b> warning shows above. New IPs are saved automatically.</p>
+          <div id="ipHistoryList"></div>
+          <button class="btn-soft" id="btnClearIPHistory" type="button">Clear IP history</button>
+        </details>
+      </div>
+    </div>
+    <div class="source-box">
+      <h3>📶 Data used</h3>
+      <p><span class="data-pill" id="dataUsage" title="Data used by pages loaded inside FlowPilot. Browser-measured where the site allows it; cross-origin pages that hide their size are counted as an estimate (≈)."><span id="dataUsageText">📶 Data used: 0.00 MB</span><button id="btnResetData" title="Reset the data counter for all profiles" aria-label="Reset data counter">Reset</button></span></p>
+      <div id="proxyDataList"></div>
+    </div>
+    <div class="source-box">
+      <h3>🛡️ Profile proxy setup</h3>
+      <p class="source-note"><b>Note:</b> website ke andar browser proxy apply karne ki ijazat nahi deta, is liye web version mein page aap ki apni IP par chalta hai. Ye setup har profile ke sath save hota hai — <b>FlowPilot app</b> mein yehi proxy asal mein chalega, har profile apni IP par.</p>
+      <div class="fields">
+        <div class="full"><label for="proxyProfileSel">Profile</label>
+          <select id="proxyProfileSel"></select></div>
+        <div><label for="proxyType">Type</label>
+          <select id="proxyType" data-proxy-f="type">
+            <option value="http">HTTP</option>
+            <option value="socks5">SOCKS5</option>
+          </select></div>
+        <div><label for="proxyPort">Port</label>
+          <input id="proxyPort" data-proxy-f="port" inputmode="numeric" placeholder="8080"></div>
+        <div class="full"><label for="proxyHost">Address</label>
+          <input id="proxyHost" data-proxy-f="host" placeholder="proxy.example.com" autocomplete="off"></div>
+        <div><label for="proxyUser">Username</label>
+          <input id="proxyUser" data-proxy-f="user" autocomplete="off"></div>
+        <div><label for="proxyPass">Password</label>
+          <input id="proxyPass" data-proxy-f="pass" type="password" autocomplete="off"></div>
+      </div>
+      <p class="hint" id="proxySummary">No proxy — own IP</p>
+    </div>
+  </section>
+
   <!-- App screen: View Panel -->
   <section class="panel col-preview view-panel app-screen" id="viewPanel" data-screen="view" aria-label="View Panel" hidden>
     <h2>👁 View Panel</h2>
     <p class="screen-intro">This is the <b>open profile’s own page</b>. Start or stop the run from the <b>▶ Run</b> tab, then come here to watch the page.</p>
-    <div class="ip-history-box">
-      <details id="ipHistoryDetails">
-        <summary>🌐 IP history <span class="count" id="ipHistoryCount">0</span></summary>
-        <p>Your IP is saved in this browser every time the tool opens. If it is the same IP as last time, a <b>Same IP</b> warning shows at the top. New IPs are saved automatically.</p>
-        <div id="ipHistoryList"></div>
-        <button class="btn-soft" id="btnClearIPHistory" type="button">Clear IP history</button>
-      </details>
-    </div>
     <div class="preview-owner" id="previewOwner" aria-live="polite">👁 Preview page</div>
     <div class="browser-bar">
       <span class="dot" style="background:#f87171"></span>
@@ -676,28 +724,6 @@
   </section>
 </main>
 
-<div class="settings-overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-  <div class="settings-card">
-    <div class="settings-head">
-      <h2 id="settingsTitle">⚙️ Settings</h2>
-      <button class="settings-close" id="btnSettingsClose" aria-label="Close settings">✕</button>
-    </div>
-    <p>Settings are saved in this browser and stay as you leave them.</p>
-    <div class="setting-row">
-      <div class="setting-text">
-        <b>Save IP &amp; Same IP warning</b>
-        <span>When ON, your IP is saved in this browser, IP history is kept, and a warning shows if the same IP comes again. When OFF, your IP is only shown — it is not saved and no warning appears.</span>
-        <div class="setting-state on" id="settingIPState">● ON — IP will be saved</div>
-      </div>
-      <label class="switch" aria-label="Save IP and Same IP warning">
-        <input type="checkbox" id="settingIPSave" checked>
-        <i></i>
-      </label>
-    </div>
-    <button class="btn btn-run settings-done" id="btnSettingsDone">Done</button>
-  </div>
-</div>
-
 <footer>
   FlowPilot runs in your browser and your flows stay on this device. The IP shown above is looked up from a free IP service. Only automate sites you own or have permission to test.
   <div class="footer-links"><a href="blog/">📝 Blog</a></div>
@@ -706,6 +732,7 @@
   <button class="app-tab active" type="button" data-tab="profiles" aria-controls="profilesPanel" aria-selected="true"><span class="tab-badge" id="tabProfilesBadge">1</span><span class="tab-icon">👤</span><span>Profiles</span></button>
   <button class="app-tab" type="button" data-tab="setups" aria-controls="setupPanel" aria-selected="false"><span class="tab-badge" id="tabSetupsBadge">0</span><span class="tab-icon">🧩</span><span>Setups</span></button>
   <button class="app-tab" type="button" data-tab="run" aria-controls="runPanel" aria-selected="false"><span class="tab-badge" id="tabRunBadge" hidden>▶</span><span class="tab-icon">▶️</span><span>Run</span></button>
+  <button class="app-tab" type="button" data-tab="proxy" aria-controls="proxyPanel" aria-selected="false"><span class="tab-icon">🌐</span><span>Proxy</span></button>
   <button class="app-tab" type="button" data-tab="view" aria-controls="viewPanel" aria-selected="false"><span class="tab-badge" id="tabViewBadge" hidden>●</span><span class="tab-icon">👁</span><span>View Panel</span></button>
 </nav>
 <div class="run-banner" id="runBanner" aria-live="polite">
@@ -732,7 +759,7 @@ const STEP_DEFS = {
 const DEFAULTS = {
   open:  () => ({ url:"https://example.com", target:"preview", waitLoad:true }),
   wait:  () => ({ seconds:2 }),
-  scroll:() => ({ direction:"down", pixels:600, smooth:true }),
+  scroll:() => ({ percent:50, smooth:true }),
   click: () => ({ selector:"", text:"" }),
   js:    () => ({ code:"// Runs inside the preview page (same-origin only)\ndocument.title;" }),
   reload:() => ({ url:"", seconds:5, mode:"until", times:10 })
@@ -754,6 +781,7 @@ let steps = load() || [];
 let running = false, stopFlag = false, uid = Date.now();
 let currentURL = ""; // last tagged URL loaded in the preview frame
 let currentBaseURL = ""; // same page without FlowPilot's UTM tags (for reload steps)
+let pendingScrollPercent = null; /* scroll asked while View Panel hidden */
 
 /* Traffic source tagging. Browsers do not let a page forge the real
    referrer, so the chosen source is carried in standard UTM parameters,
@@ -822,6 +850,8 @@ function makeProfile(name, source){
                     : { stepDelay:0.6, stopOnError:true },
     nextProfileId:source ? (source.nextProfileId || "") : "",
     previewURL:source ? String(source.previewURL || "") : "",
+    proxy:source && source.proxy ? cloneJSON(source.proxy)
+          : { type:"http", host:"", port:"", user:"", pass:"" },
     dataBytes:0, dataEstimatedBytes:0, dataLoads:0,
     status:"Ready"
   };
@@ -853,6 +883,11 @@ function loadProfiles(){
         settings:p.settings || { stepDelay:0.6, stopOnError:true },
         nextProfileId:String(p.nextProfileId || ""),
         previewURL:String(p.previewURL || ""),
+        proxy:p.proxy && typeof p.proxy === "object"
+          ? { type:p.proxy.type === "socks5" ? "socks5" : "http",
+              host:String(p.proxy.host || ""), port:String(p.proxy.port || ""),
+              user:String(p.proxy.user || ""), pass:String(p.proxy.pass || "") }
+          : { type:"http", host:"", port:"", user:"", pass:"" },
         dataBytes:dataNum(p.dataBytes), dataEstimatedBytes:dataNum(p.dataEstimatedBytes),
         dataLoads:dataNum(p.dataLoads),
         status:(p.status === "Running" || p.status === "Waiting") ? "Ready" : String(p.status || "Ready")
@@ -1068,7 +1103,7 @@ function updatePreviewOwner(){
    One screen at a time, like a mobile app:
    Profiles -> Setups -> Run -> View Panel. Switching only shows/hides
    sections; every control keeps its ID and behaviour. */
-const APP_SCREENS = ["profiles", "setups", "run", "view"];
+const APP_SCREENS = ["profiles", "setups", "run", "proxy", "view"];
 let activeScreen = "profiles";
 function showScreen(name, options = {}){
   if(!APP_SCREENS.includes(name)) name = "profiles";
@@ -1088,6 +1123,11 @@ function showScreen(name, options = {}){
   }
   if(options.scroll !== false) window.scrollTo({ top:0, behavior:"auto" });
   renderAppChrome();
+  if(name === "proxy" && typeof renderProxyTab === "function") renderProxyTab();
+  if(name === "view" && pendingScrollPercent){
+    const pending = pendingScrollPercent; pendingScrollPercent = null;
+    setTimeout(() => scrollPreviewToPercent(pending.percent, pending.smooth), 350);
+  }
 }
 function renderAppChrome(){
   const profilesBadge = document.querySelector("#tabProfilesBadge");
@@ -1124,8 +1164,10 @@ function renderAppChrome(){
     '<div class="run-stat"><span>Setup steps</span><b>' + enabled + ' active / ' + steps.length + ' total</b></div>' +
     '<div class="run-stat"><span>Traffic source</span><b>' +
       esc(current ? profileSourceLabel(current) : "Direct") + '</b></div>' +
-    '<div class="run-stat"><span>Data used</span><b>' +
-      esc(current ? profileDataLabel(current) : "0.00 MB") + '</b></div>';
+    '<div class="run-stat"><span>Proxy</span><b>' +
+      esc(current && current.proxy && current.proxy.host
+        ? current.proxy.type.toUpperCase() + " " + current.proxy.host + ":" + current.proxy.port
+        : "No proxy — own IP") + '</b></div>';
   chainSummary.innerHTML = busy
     ? "▶ <b>" + esc(lastRunLabel || "Running…") + "</b> • " + lastRunPct + "%" +
       (chainText ? "<br>🔗 " + esc(chainText) : "")
@@ -1228,7 +1270,6 @@ function renderProfiles(){
         <div class="profile-run-line">${state === "running" ? "▶ " + esc(lastRunLabel || "Running…") + " • " + lastRunPct + "%" : state === "done" ? "✓ Finished" : ""}</div>
       </div>
       <div class="profile-page">👁 Own page: ${page ? "<b>" + esc(page) + "</b>" : "none opened yet"}</div>
-      <div class="profile-data" data-profile-data>📶 Data used: ${esc(profileDataLabel(p))}</div>
       ${next
         ? `<div class="profile-next linked"><span class="arrow">➜</span><span>Next after this: ${esc(next.name)}${ord ? " (chain " + (ord.num + 1) + ")" : ""}</span></div>`
         : `<div class="profile-next unlinked"><span class="arrow">■</span><span>Not connected — end of chain${prevs.length ? " • runs after " + esc(prevs.map(x => x.name).join(", ")) : ""}</span></div>`}
@@ -1402,13 +1443,7 @@ function updateDataUsageUI(){
   const el = document.querySelector("#dataUsageText");
   if(el) el.textContent = "📶 Data used: " + (estimated > 0 ? "≈ " : "") + formatMB(total) +
     (estimated > 0 ? (estimated >= total ? " (estimated)" : " (part estimated)") : "");
-  /* Refresh each profile card's data line in place (no re-render, so a
-     running flow never loses scroll position or focus). */
-  document.querySelectorAll("[data-profile-id]").forEach(card => {
-    const line = card.querySelector("[data-profile-data]");
-    const p = profiles.find(x => x.id === card.dataset.profileId);
-    if(line && p) line.textContent = "📶 Data used: " + profileDataLabel(p);
-  });
+  renderProxyDataList();
 }
 function dataProfileById(id){
   return profiles.find(p => p.id === id) || (id ? null : activeProfile());
@@ -1617,17 +1652,11 @@ function fieldsHTML(step){
       </div>`;
     case "scroll": return `
       <div class="fields">
-        <div><label>Direction</label>
-          <select data-k="direction">
-            <option value="down" ${d.direction==="down"?"selected":""}>Down ↓</option>
-            <option value="up" ${d.direction==="up"?"selected":""}>Up ↑</option>
-            <option value="top" ${d.direction==="top"?"selected":""}>Back to top</option>
-            <option value="bottom" ${d.direction==="bottom"?"selected":""}>To bottom</option>
-          </select></div>
-        <div><label>Distance (pixels)</label>
-          <input type="number" data-k="pixels" value="${esc(d.pixels)}" min="0" max="100000" step="50"></div>
+        <div><label>Scroll to (% of page)</label>
+          <input type="number" data-k="percent" value="${esc(scrollPercentOf(d))}" min="0" max="100" step="5"></div>
         <div><label>&nbsp;</label>
           <label class="check"><input type="checkbox" data-k="smooth" ${d.smooth?"checked":""}> Smooth scrolling</label></div>
+        <div class="full"><p class="hint">0% = top · 50% = middle · 100% = bottom — page jitna bhi lamba ho, utne percent tak scroll hoga. Har reload ke baad bhi yahi scroll dobara hoga.</p></div>
       </div>`;
     case "click": return `
       <div class="fields">
@@ -2019,6 +2048,54 @@ async function countdownSleep(seconds, i, label, preserveStatus = false){
   clearInterval(iv);
   if(i >= 0 && !stopFlag) updateStepLive(i, label + " — done", 1);
 }
+/* Percentage scroll: percent of the WHOLE page height, however long
+   the page is. 0% = top, 100% = very bottom. Old steps (direction /
+   pixels) are migrated: bottom -> 100%, top -> 0%, down/up -> 50%. */
+function scrollPercentOf(d){
+  const v = parseFloat(d && d.percent);
+  if(!isNaN(v)) return Math.max(0, Math.min(100, v));
+  if(d && d.direction === "bottom") return 100;
+  if(d && d.direction === "top") return 0;
+  return 50;
+}
+async function scrollPreviewToPercent(percent, smooth){
+  percent = Math.max(0, Math.min(100, parseFloat(percent) || 0));
+  let win = null, doc = null;
+  try{ win = frame.contentWindow; doc = win.document; void doc.body; }catch(e){ win = null; }
+  if(win && doc){
+    if(document.querySelector("#viewPanel")?.hidden){
+      /* Hidden preview: page height collapses, scroll cannot land.
+         Remember the percent and apply it the moment View opens. */
+      pendingScrollPercent = { percent, smooth:!!smooth };
+      log("🖱️ Scroll to " + percent + "% noted — it will apply when you open the View Panel.", "info");
+      return true;
+    }
+    pendingScrollPercent = null;
+    /* Same-origin: measure the real page height, scroll to the percent,
+       then re-measure (lazy content can grow the page) and correct, so
+       100% really lands on the bottom. */
+    let lastMax = -1, y = 0, max = 0;
+    for(let i = 0; i < 4 && !stopFlag; i++){
+      const se = doc.scrollingElement || doc.documentElement;
+      const h = Math.max(se.scrollHeight, doc.documentElement.scrollHeight,
+                         doc.body ? doc.body.scrollHeight : 0);
+      max = Math.max(0, h - win.innerHeight);
+      y = Math.round(max * percent / 100);
+      win.scrollTo({ top:y, behavior:(smooth && i === 0) ? "smooth" : "auto" });
+      await sleep(i === 0 ? (smooth ? 700 : 200) : 350);
+      if(max === lastMax) break;
+      lastMax = max;
+    }
+    log("🖱️ Scrolled to " + percent + "% of page (" + y + " of " + max + "px).", "ok");
+    return true;
+  }
+  /* Cross-origin: the browser hides the other page's height, so the
+     preview view moves by an estimated percent (100% = 5000px view). */
+  applyPreviewViewOffset(Math.round(percent / 100 * 5000), !!smooth);
+  await sleep(smooth ? 650 : 150);
+  log("🖱️ Scrolled preview view to about " + percent + "% (another website, so its exact height is hidden — view moved; finger scroll in the preview still works).", "ok");
+  return false;
+}
 async function autoReload(url, seconds, maxTimes, stepIndex = -1){
   let count = 0;
   const selected = selectedTrafficSource();
@@ -2063,6 +2140,14 @@ async function autoReload(url, seconds, maxTimes, stepIndex = -1){
     log(ok ? "Reload #" + count + " done."
            : "Reload #" + count + ": load wait timed out — continuing anyway.",
         ok ? "ok" : "warn");
+    /* Har reload ke baad scrolling bhi dobara: if this profile has a
+       Scroll setup, re-apply its percent on the freshly loaded page. */
+    const scrollSteps = steps.filter(s => s.type === "scroll" && s.enabled !== false);
+    if(scrollSteps.length && !stopFlag){
+      await sleep(500);
+      const sd = scrollSteps[scrollSteps.length - 1].data;
+      await scrollPreviewToPercent(scrollPercentOf(sd), sd.smooth !== false);
+    }
     if(stepIndex >= 0 && !stopFlag)
       updateStepLive(stepIndex, "✓ Reload #" + count + " done" + (maxTimes === Infinity ? " — next reload coming" : " of " + maxTimes),
         maxTimes === Infinity ? 1 : count / maxTimes);
@@ -2121,34 +2206,9 @@ async function execStep(step, stepIndex = -1){
       return;
     }
     case "scroll": {
-      const px = Math.max(0, parseFloat(d.pixels) || 0);
-      const behavior = d.smooth ? "smooth" : "auto";
-      let win = null;
-      try{ win = frame.contentWindow; }catch(e){}
-      let scrolled = false;
-      if(win){
-        try{
-          const y0 = win.scrollY;
-          if(d.direction === "down")   win.scrollBy({top: px, behavior});
-          else if(d.direction === "up") win.scrollBy({top:-px, behavior});
-          else if(d.direction === "top") win.scrollTo({top:0, behavior});
-          else win.scrollTo({top: 1e9, behavior});
-          scrolled = win.scrollY !== y0 || (d.direction === "top" && y0 === 0);
-        }catch(e){ /* cross-origin: move the preview view instead */ }
-      }
-      if(stepIndex >= 0) updateStepLive(stepIndex, "🖱️ Scrolling " + d.direction + "…", 0.6);
-      if(scrolled) log("Scrolled " + d.direction + (d.direction==="down"||d.direction==="up" ? " " + px + "px" : "") + ".", "ok");
-      else{
-        const delta = d.direction === "down" ? px
-                    : d.direction === "up" ? -px
-                    : d.direction === "top" ? -previewViewOffset
-                    : 2500;
-        applyPreviewViewOffset(previewViewOffset + delta, !!d.smooth);
-        log("Scrolled preview view " + d.direction +
-            (d.direction==="down"||d.direction==="up" ? " " + px + "px" : "") +
-            " (another website, so the view moved — finger scroll in the preview still works).", "ok");
-      }
-      await sleep(d.smooth ? 650 : 150);
+      const percent = scrollPercentOf(d);
+      if(stepIndex >= 0) updateStepLive(stepIndex, "🖱️ Scrolling to " + percent + "%…", 0.6);
+      await scrollPreviewToPercent(percent, !!d.smooth);
       return;
     }
     case "click": {
@@ -2538,9 +2598,9 @@ $("#btnSample").addEventListener("click", () => {
   steps = [
     { id:++uid, type:"open",   enabled:true, data:{ url:"https://example.com", target:"preview", waitLoad:true } },
     { id:++uid, type:"wait",   enabled:true, data:{ seconds:2 } },
-    { id:++uid, type:"scroll", enabled:true, data:{ direction:"down", pixels:500, smooth:true } },
+    { id:++uid, type:"scroll", enabled:true, data:{ percent:50, smooth:true } },
     { id:++uid, type:"wait",   enabled:true, data:{ seconds:1 } },
-    { id:++uid, type:"scroll", enabled:true, data:{ direction:"top", pixels:0, smooth:true } },
+    { id:++uid, type:"scroll", enabled:true, data:{ percent:0, smooth:true } },
     { id:++uid, type:"reload", enabled:true, data:{ url:"", seconds:3, mode:"times", times:2 } }
   ];
   render(); showScreen("setups"); toast("Sample flow loaded — open the Run tab");
@@ -2593,6 +2653,11 @@ $("#fileImport").addEventListener("change", e => {
         settings:p.settings || { stepDelay:0.6, stopOnError:true },
         nextProfileId:String(p.nextProfileId || ""),
         previewURL:String(p.previewURL || ""),
+        proxy:p.proxy && typeof p.proxy === "object"
+          ? { type:p.proxy.type === "socks5" ? "socks5" : "http",
+              host:String(p.proxy.host || ""), port:String(p.proxy.port || ""),
+              user:String(p.proxy.user || ""), pass:String(p.proxy.pass || "") }
+          : { type:"http", host:"", port:"", user:"", pass:"" },
         dataBytes:dataNum(p.dataBytes), dataEstimatedBytes:dataNum(p.dataEstimatedBytes),
         dataLoads:dataNum(p.dataLoads), status:"Ready"
       }));
@@ -2603,6 +2668,55 @@ $("#fileImport").addEventListener("change", e => {
     render(); renderProfiles(); toast("Flow imported — " + steps.length + " steps, " + profiles.length + " profile(s)");
   }).catch(() => toast("Could not import that file"));
   e.target.value = "";
+});
+
+/* ============================== Proxy tab ==============================
+   IP detect/save/warning, data MB and har profile ka proxy setup —
+   sab is tab mein hai. Web par browser proxy apply nahi karne deta;
+   setup profile ke sath save hota hai, app mein asal chalega. */
+function profileProxy(p){
+  if(!p.proxy || typeof p.proxy !== "object")
+    p.proxy = { type:"http", host:"", port:"", user:"", pass:"" };
+  return p.proxy;
+}
+function proxySummaryText(p){
+  const x = profileProxy(p);
+  return x.host ? "Proxy " + x.type.toUpperCase() + " " + x.host + ":" + x.port +
+                  (x.user ? " · user " + x.user : "") + " — saved for " + p.name
+                : "No proxy — own IP (" + p.name + ")";
+}
+function renderProxyDataList(){
+  const el = document.querySelector("#proxyDataList"); if(!el) return;
+  el.innerHTML = profiles.map(p =>
+    '<div class="profile-data">👤 ' + esc(p.name) + " — 📶 " +
+    esc(profileDataLabel(p)) + "</div>").join("");
+}
+function renderProxyTab(){
+  const sel = document.querySelector("#proxyProfileSel"); if(!sel) return;
+  const p = activeProfile(); if(!p) return;
+  sel.innerHTML = profiles.map(x =>
+    '<option value="' + esc(x.id) + '"' + (x.id === p.id ? " selected" : "") +
+    ">" + esc(x.name) + "</option>").join("");
+  const x = profileProxy(p);
+  document.querySelectorAll("[data-proxy-f]").forEach(inp => {
+    inp.value = x[inp.dataset.proxyF] ?? "";
+  });
+  const sum = document.querySelector("#proxySummary");
+  if(sum) sum.textContent = proxySummaryText(p);
+  renderProxyDataList();
+  updateDataUsageUI();
+}
+document.querySelector("#proxyProfileSel")?.addEventListener("change", e => {
+  if(switchProfile(e.target.value, false)) renderProxyTab();
+});
+document.querySelectorAll("[data-proxy-f]").forEach(inp => {
+  inp.addEventListener("input", () => {
+    const p = activeProfile(); if(!p) return;
+    profileProxy(p)[inp.dataset.proxyF] = inp.value;
+    saveProfiles();
+    const sum = document.querySelector("#proxySummary");
+    if(sum) sum.textContent = proxySummaryText(p);
+  });
 });
 
 /* ============================== IP / country ============================== */
@@ -2785,7 +2899,7 @@ showScreen(APP_SCREENS.includes(location.hash.replace("#", ""))
   ? location.hash.replace("#", "")
   : (localStorage.getItem("flowpilot-active-screen") || "profiles"),
   { scroll:false });
-log("FlowPilot ready. Profiles → Setups → Run → View Panel.", "info");
+log("FlowPilot ready. Profiles → Setups → Run → Proxy → View Panel.", "info");
 if(!steps.length) log("Tip: click “Sample flow” to see how it works.", "info");
 </script>
 </body>
