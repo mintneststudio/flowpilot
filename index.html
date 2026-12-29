@@ -141,23 +141,59 @@
   .preview-owner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:800;background:#eef0ff;border:1.5px solid #a5b4fc;color:#312e81;border-radius:11px;padding:10px 12px;margin-bottom:11px;overflow-wrap:anywhere}
   .preview-owner.running{background:#065f46;border-color:#065f46;color:#fff;animation:badgeBlink 1.4s ease-in-out infinite}
   .preview-owner small{font-weight:600;opacity:.85;overflow-wrap:anywhere}
-  .run-banner{position:fixed;left:10px;right:10px;bottom:10px;z-index:70;background:#17203a;color:#fff;border-radius:14px;padding:11px 13px;box-shadow:0 16px 40px rgba(0,0,0,.35);display:none}
+  /* Compact sticky Run/Stop pill: small in the corner when idle,
+     expands with status + progress only while running. */
+  .run-banner{position:fixed;right:12px;bottom:12px;z-index:70;background:rgba(23,32,58,.94);color:#fff;border-radius:999px;padding:6px;box-shadow:0 10px 28px rgba(0,0,0,.28);display:none}
   .run-banner.show{display:block}
-  .run-banner.running{background:#065f46}
+  .run-banner.running{background:rgba(6,95,70,.96);border-radius:20px}
   #btnDockRun{background:#10b981}
-  #btnDockRun:disabled,#btnBannerStop:disabled{background:rgba(255,255,255,.25);cursor:not-allowed}
-  .run-banner-top{display:flex;align-items:center;gap:10px}
-  .run-banner-text{flex:1;min-width:0;font-size:14.5px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
-  .run-banner button{flex:none;background:#ef4444;color:#fff;font-weight:800;font-size:14px;border-radius:10px;padding:11px 16px;min-height:46px}
-  .run-banner-bar{height:8px;background:rgba(255,255,255,.28);border-radius:20px;overflow:hidden;margin-top:8px}
+  #btnBannerStop:disabled{background:rgba(255,255,255,.18);color:rgba(255,255,255,.55);cursor:not-allowed}
+  .run-banner-top{display:flex;align-items:center;gap:6px}
+  .run-banner-text{display:none}
+  .run-banner.running .run-banner-text{display:block;flex:1;min-width:0;max-width:44vw;font-size:13px;font-weight:800;padding:0 2px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .run-banner button{flex:none;background:#ef4444;color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:10px 18px;min-height:44px;transition:transform .1s,background .15s}
+  .run-banner button:active{transform:scale(.94)}
+  .run-banner-bar{display:none;height:4px;background:rgba(255,255,255,.3);border-radius:20px;overflow:hidden;margin:6px 8px 2px}
+  .run-banner.running .run-banner-bar{display:block}
   .run-banner-bar i{display:block;height:100%;width:0;background:#fff;transition:width .15s linear}
-  body.has-run-banner{padding-bottom:118px}
-  .toast{bottom:128px}
+  body.has-run-banner{padding-bottom:78px}
+  body .toast{bottom:84px}
+  /* Run/Stop effect: spinner + glow while running, press shrink on tap */
+  .spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:7px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes runGlow{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.55)}50%{box-shadow:0 0 0 8px rgba(16,185,129,0)}}
+  @keyframes stopGlow{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.5)}50%{box-shadow:0 0 0 7px rgba(239,68,68,0)}}
+  body.is-running #btnRun,body.is-running #btnDockRun,.run-banner.running #btnDockRun{animation:runGlow 1.1s ease-in-out infinite;background:#059669;color:#fff}
+  body.is-running #btnStop,body.is-running #btnBannerStop{animation:stopGlow 1.1s ease-in-out infinite}
+  .btn:active{transform:scale(.96)}
+
+  /* ---------- Step order: 1 profiles, 2 setup, 3 preview ---------- */
+  .step-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px;font-weight:800;flex:none}
+  .create-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;background:#f8f9fd;border:1.5px solid var(--line);border-radius:12px;padding:13px;margin-bottom:13px}
+  .create-field{flex:0 1 160px;min-width:120px}
+  .create-field input{min-height:52px;font-size:19px;font-weight:800;text-align:center}
+  .btn-create{flex:1 1 190px;background:var(--brand);color:#fff;padding:13px 20px;border-radius:11px;font-weight:800;font-size:15.5px;min-height:52px;transition:background .15s,transform .1s}
+  .btn-create:hover{background:var(--brand-dark)}
+  .btn-create:active{transform:scale(.98)}
+  .btn-create:disabled{background:#9ca3af;cursor:not-allowed}
+  .create-note{flex:1 1 100%;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .profiles-more{display:flex;align-items:center;gap:11px;margin-top:13px;flex-wrap:wrap}
+  .profiles-more[hidden]{display:none}
+  #btnToggleProfiles{min-height:46px;padding:10px 20px;font-weight:800;font-size:14px}
+  .showing-text{font-size:13px;color:var(--muted);font-weight:700}
+  .setup-select{min-height:54px;font-size:16px;font-weight:700;background:var(--brand-soft);border:1.5px solid var(--brand);color:var(--brand-dark);border-radius:11px;padding:12px;cursor:pointer}
+  .setup-hint{font-size:12.5px;color:var(--muted);line-height:1.55;margin:9px 0 14px}
+  #btnCopySetupAll{grid-column:1/-1;font-weight:800}
+  @media(max-width:760px){
+    .create-field{flex:1 1 110px}
+    .btn-create{flex:2 1 150px}
+    .setup-select{min-height:56px}
+  }
 
   /* ---------- Layout ---------- */
-  main{display:grid;grid-template-columns:250px minmax(0,1fr) minmax(0,1.15fr);gap:18px;padding:20px 26px 30px;width:100%;max-width:1680px;margin:0 auto;align-items:start}
+  main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;padding:20px 26px 30px;width:100%;max-width:1680px;margin:0 auto;align-items:start}
   main>*{min-width:0}
-  @media(max-width:1180px){main{grid-template-columns:230px 1fr}.col-preview{grid-column:1/-1}}
+  @media(max-width:1180px){main{grid-template-columns:minmax(0,1fr)}.col-preview{grid-column:1/-1}}
   /* ---------- Mobile: full width, no side gaps, easy taps ---------- */
   @media(max-width:760px){
     header{padding:14px 12px;gap:10px}
@@ -209,7 +245,7 @@
     #log{height:220px;padding:12px;font-size:12.5px;overflow-x:auto;overflow-wrap:anywhere}
     .log-head button{min-height:44px;padding:8px 4px;font-size:13.5px}
     footer{padding:0 12px 22px;font-size:12.5px;line-height:1.55}
-    .toast{width:calc(100% - 24px);max-width:calc(100% - 24px);text-align:center;bottom:14px;overflow-wrap:anywhere}
+    .toast{width:calc(100% - 24px);max-width:calc(100% - 24px);text-align:center;bottom:76px;overflow-wrap:anywhere}
     .profiles-actions{margin-left:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     .profiles-actions .btn-soft{min-height:48px}
     .bulk-wrap{grid-column:1/-1}
@@ -224,7 +260,10 @@
     .run-banner button{padding:11px 13px}
     .profile-next{font-size:13.5px}
     .preview-owner{font-size:13.5px}
-    .run-banner{left:6px;right:6px;bottom:6px}
+    .run-banner{right:8px;bottom:8px}
+    .run-banner.running .run-banner-text{max-width:36vw;font-size:12.5px}
+    .run-banner button{padding:10px 15px}
+    body .toast{bottom:76px}
     .palette-btn>span{min-width:0;overflow-wrap:anywhere}
     .step-title{min-width:0;overflow-wrap:anywhere}
     .step-status{white-space:normal;text-align:center;overflow-wrap:anywhere}
@@ -279,7 +318,7 @@
   .step-live-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .step-live-bar{height:7px;background:rgba(79,70,229,.16);border-radius:20px;overflow:hidden;margin-top:8px}
   .step-live-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),#10b981);border-radius:20px;transition:width .12s linear}
-  body.is-running .palette-btn,body.is-running .side-actions button,body.is-running .auto-add-btn{opacity:.55;pointer-events:none}
+  body.is-running .setup-select,body.is-running .side-actions button,body.is-running .auto-add-btn{opacity:.55;pointer-events:none}
   .step.done{border-color:#a7e8cd}
   .step.failed{border-color:#f5b5b5}
   .connector{width:2px;height:16px;background:var(--line);margin:0 auto}
@@ -394,74 +433,50 @@
 </header>
 
 <main>
-  <!-- Profiles -->
-  <section class="panel profiles-panel" aria-label="Profiles">
+  <!-- Step 1: Profiles -->
+  <section class="panel profiles-panel" id="profilesPanel" aria-label="Profiles">
     <div class="profiles-head">
-      <h2>👤 Profiles <span class="count" id="profileCount">1 profile</span></h2>
-      <div class="profiles-actions">
-        <button class="btn-soft" id="btnNewProfile">＋ New profile</button>
-        <button class="btn-soft" id="btnDuplicateProfile">⧉ Duplicate profile</button>
-        <span class="bulk-wrap">
-          <input type="number" id="bulkCopies" value="5" min="1" max="50" step="1" aria-label="Number of copies">
-          <button class="btn-soft" id="btnBulkDuplicate">Bulk duplicate</button>
-        </span>
-        <button class="btn-soft" id="btnAutoConnect">🔗 Auto-connect all</button>
-        <button class="btn-soft" id="btnRunChain">🔗 Run linked chain</button>
-        <button class="btn-soft" id="btnRunAllProfiles">▶ Run all profiles</button>
-        <button class="btn-soft danger" id="btnDeleteAllProfiles">🗑 Delete all profiles</button>
+      <h2><span class="step-badge">1</span> Profiles <span class="count" id="profileCount">1 profile</span></h2>
+    </div>
+    <div class="create-row">
+      <div class="create-field">
+        <label for="createCount">How many profiles?</label>
+        <input type="number" id="createCount" value="5" min="1" max="100" step="1" inputmode="numeric">
       </div>
+      <button class="btn-create" id="btnCreateProfiles">＋ Create profiles</button>
+      <p class="create-note">Type a number and press <b>Create profiles</b> — you will have that many profiles in total, auto-connected in order <b>1 ➜ 2 ➜ 3</b>. If the open profile already has a setup, the new profiles copy it, so every profile is ready to run. Only 5 profiles show at a time — use <b>View all</b> to see the rest.</p>
+    </div>
+    <div class="profiles-actions" style="margin:0 0 13px">
+      <button class="btn-soft" id="btnNewProfile">＋ New profile</button>
+      <button class="btn-soft" id="btnDuplicateProfile">⧉ Duplicate profile</button>
+      <button class="btn-soft" id="btnAutoConnect">🔗 Auto-connect all</button>
+      <button class="btn-soft" id="btnRunChain">🔗 Run linked chain</button>
+      <button class="btn-soft" id="btnRunAllProfiles">▶ Run all profiles</button>
+      <button class="btn-soft danger" id="btnDeleteAllProfiles">🗑 Delete all profiles</button>
     </div>
     <div class="chain-strip" id="chainStrip" aria-live="polite"></div>
     <div class="profile-list" id="profileList"></div>
-    <p class="profiles-note">Each profile saves its own flow, traffic source, run settings <b>and its own preview page</b> automatically — open a profile and its page comes back. The strip above always shows the chain order <b>1 → 2 → 3</b>: green pulsing = running now, ✓ = done, ⏳ = waiting. New and bulk-duplicated profiles are <b>auto-connected in order 1 → 2 → 3</b> — no need to pick <b>Then run</b> one by one (you can still change it on any card, or press <b>Auto-connect all</b> to re-link everything in list order). Then press <b>Run linked chain</b>. <b>Delete all profiles</b> removes every profile except the one open now.</p>
+    <div class="profiles-more" id="profilesMore" hidden>
+      <button class="btn-soft" id="btnToggleProfiles" type="button">View all</button>
+      <span class="showing-text" id="profilesShowing"></span>
+    </div>
+    <p class="profiles-note">Each profile saves its own setup, traffic source, run settings <b>and its own preview page</b> automatically — open a profile and its page comes back. The strip above always shows the chain order <b>1 → 2 → 3</b>: green pulsing = running now, ✓ = done, ⏳ = waiting. Then press <b>Run linked chain</b> or <b>Run all profiles</b>. <b>Delete all profiles</b> removes every profile except the one open now.</p>
   </section>
 
-  <!-- Palette -->
-  <section class="panel">
-    <h2>Add a step</h2>
-    <button class="palette-btn" data-add="open">
-      <span class="icon" style="background:#eef0ff">🌐</span>
-      <span><b>Open Website</b><span>Load a URL in the preview</span></span><span class="plus">+</span>
-    </button>
-    <button class="palette-btn" data-add="wait">
-      <span class="icon" style="background:#fef6e0">⏱️</span>
-      <span><b>Wait</b><span>Pause for a few seconds</span></span><span class="plus">+</span>
-    </button>
-    <button class="palette-btn" data-add="scroll">
-      <span class="icon" style="background:#e6f7f0">🖱️</span>
-      <span><b>Scroll</b><span>Scroll the page up or down</span></span><span class="plus">+</span>
-    </button>
-    <button class="palette-btn" data-add="click">
-      <span class="icon" style="background:#fdeef4">👆</span>
-      <span><b>Click Element</b><span>Click by CSS selector or text</span></span><span class="plus">+</span>
-    </button>
-    <button class="palette-btn" data-add="js">
-      <span class="icon" style="background:#eef6ff">💻</span>
-      <span><b>Run JavaScript</b><span>Execute custom code</span></span><span class="plus">+</span>
-    </button>
-    <button class="palette-btn" data-add="reload">
-      <span class="icon" style="background:#e6fbf3">🔄</span>
-      <span><b>Auto Reload Page</b><span>Reload the preview every X seconds — works on any website</span></span><span class="plus">+</span>
-    </button>
-
-
-    <div class="hint">
-      <b>How it works:</b> add steps, fill in the details, then press <b>Run flow</b>.
-      Steps run top to bottom in the preview pane. Your flow is saved automatically in this browser.
-    </div>
-
-    <div class="side-actions">
-      <button class="btn-soft" id="btnExport">⬇ Export JSON</button>
-      <button class="btn-soft" id="btnImport">⬆ Import JSON</button>
-      <button class="btn-soft" id="btnDuplicateAll">⧉ Duplicate flow</button>
-      <button class="btn-soft danger" id="btnClear">🗑 Clear all</button>
-    </div>
-    <input type="file" id="fileImport" accept=".json,application/json" hidden>
-  </section>
-
-  <!-- Steps -->
-  <section class="panel">
-    <h2>Your flow <span class="count" id="stepCount">0 steps</span></h2>
+  <!-- Step 2: Add setup -->
+  <section class="panel" id="setupPanel">
+    <h2><span class="step-badge">2</span> Add setup <span class="count" id="stepCount">0 steps</span></h2>
+    <label for="setupSelect">Choose a setup to add</label>
+    <select id="setupSelect" class="setup-select">
+      <option value="">＋ Add a setup…</option>
+      <option value="open">🌐 Open Website — load a URL in the preview</option>
+      <option value="wait">⏱️ Wait — pause for a few seconds</option>
+      <option value="scroll">🖱️ Scroll — scroll the page up or down</option>
+      <option value="click">👆 Click Element — click by CSS selector or text</option>
+      <option value="js">💻 Run JavaScript — execute custom code</option>
+      <option value="reload">🔄 Auto Reload Page — reload every X seconds, any website</option>
+    </select>
+    <p class="setup-hint">Pick a setup from the dropdown — it appears below. Pick the next one the same way: the second and third connect under it in order <b>1 → 2 → 3</b> and run top to bottom for the open profile. Your setup is saved automatically in this browser.</p>
     <div id="steps"></div>
     <div class="progress-label" id="progressLabel"></div>
     <div class="progress" id="progress"><i></i></div>
@@ -474,11 +489,19 @@
       <div class="spacer"></div>
       <label class="check"><input type="checkbox" id="stopOnError" checked> Stop on error</label>
     </div>
+    <div class="side-actions">
+      <button class="btn-soft" id="btnCopySetupAll">📋 Copy this setup to all profiles</button>
+      <button class="btn-soft" id="btnExport">⬇ Export JSON</button>
+      <button class="btn-soft" id="btnImport">⬆ Import JSON</button>
+      <button class="btn-soft" id="btnDuplicateAll">⧉ Duplicate flow</button>
+      <button class="btn-soft danger" id="btnClear">🗑 Clear all</button>
+    </div>
+    <input type="file" id="fileImport" accept=".json,application/json" hidden>
   </section>
 
-  <!-- Preview + log -->
+  <!-- Step 3: Preview + log -->
   <section class="panel col-preview">
-    <h2>Live preview</h2>
+    <h2><span class="step-badge">3</span> Live preview</h2>
     <div class="ip-history-box">
       <details id="ipHistoryDetails">
         <summary>🌐 IP history <span class="count" id="ipHistoryCount">0</span></summary>
@@ -692,6 +715,8 @@ let profiles = [], activeProfileId = null, sequenceRunning = false;
    chain strip, preview bar and sticky banner always agree. */
 let runningProfileId = null, sequenceState = null;
 let lastRunPct = 0, lastRunLabel = "";
+let profilesExpanded = false; /* false = only 5 profile cards show */
+const PROFILE_PAGE = 5;
 const cloneJSON = v => JSON.parse(JSON.stringify(v));
 function profileSettingsFromUI(){
   const delay = document.querySelector("#stepDelay"), stop = document.querySelector("#stopOnError");
@@ -953,25 +978,33 @@ function updatePreviewOwner(){
                                  : "no page opened yet in this profile") + "</small>";
 }
 function updateRunUI(){
-  /* Fixed bottom dock: Run / Stop always on screen, scroll or no scroll. */
+  /* Compact sticky dock + header Run/Stop: pressing Run is impossible
+     to miss — spinner, "Running…" text and a green glow on both Run
+     buttons, red glow on Stop, "Stopping…" the moment Stop is tapped. */
   const banner = document.querySelector("#runBanner"); if(!banner) return;
   const text = document.querySelector("#runBannerText");
   const fill = document.querySelector("#runBannerFill");
   const runBtn = document.querySelector("#btnDockRun");
   const stopBtn = document.querySelector("#btnBannerStop");
+  const headerRun = document.querySelector("#btnRun");
+  const headerStop = document.querySelector("#btnStop");
   const busy = running || sequenceRunning;
   banner.classList.add("show");
   banner.classList.toggle("running", busy);
   document.body.classList.add("has-run-banner");
-  if(runBtn) runBtn.disabled = busy;
-  if(stopBtn) stopBtn.disabled = !busy;
+  document.body.classList.toggle("is-running", busy);
+  const runHTML = busy ? '<span class="spinner"></span>Running…' : null;
+  if(runBtn){ runBtn.disabled = busy; runBtn.innerHTML = runHTML || "▶ Run"; }
+  if(headerRun){ headerRun.disabled = busy; headerRun.innerHTML = runHTML || "▶ Run flow"; }
+  const stopText = busy && stopFlag ? "Stopping…" : "■ Stop";
+  if(stopBtn){ stopBtn.disabled = !busy || stopFlag; stopBtn.textContent = stopText; }
+  if(headerStop){ headerStop.disabled = !busy || stopFlag; headerStop.textContent = stopText; }
   if(busy){
     const p = profiles.find(x => x.id === runningProfileId) || activeProfile();
     const where = sequenceState && !sequenceState.finished
       ? " (" + (sequenceState.index + 1) + " of " + sequenceState.ids.length + ")" : "";
-    const shortLabel = String(lastRunLabel || "").replace(/ • elapsed .*$/, "");
-    if(text) text.textContent = "▶ Running: " + (p ? p.name : "") + where +
-      (shortLabel ? " — " + shortLabel : "") + " • " + lastRunPct + "%";
+    if(text) text.textContent = "▶ " + (p ? p.name : "") + where +
+      " • " + lastRunPct + "%";
     if(fill) fill.style.width = lastRunPct + "%";
   }else{
     const p = activeProfile();
@@ -999,12 +1032,23 @@ function renderProfiles(){
   const count = document.querySelector("#profileCount");
   if(count) count.textContent = profiles.length + (profiles.length === 1 ? " profile" : " profiles");
   const busy = running || sequenceRunning;
-  ["#btnNewProfile","#btnDuplicateProfile","#btnBulkDuplicate","#btnAutoConnect","#btnRunChain","#btnRunAllProfiles","#bulkCopies"]
+  ["#btnNewProfile","#btnDuplicateProfile","#btnCreateProfiles","#btnAutoConnect","#btnRunChain","#btnRunAllProfiles","#createCount","#btnCopySetupAll","#setupSelect"]
     .forEach(sel => { const el = document.querySelector(sel); if(el) el.disabled = busy; });
   const delAll = document.querySelector("#btnDeleteAllProfiles");
   if(delAll) delAll.disabled = busy || profiles.length <= 1;
   const order = chainOrderMap();
-  list.innerHTML = profiles.map((p,i) => {
+  /* Only 5 cards show so the page never fills up; the window follows
+     the open/running profile so it is always one of the 5. */
+  let visibleProfiles = profiles, rangeText = "";
+  if(!profilesExpanded && profiles.length > PROFILE_PAGE){
+    const focusId = runningProfileId || activeProfileId;
+    const focusIdx = Math.max(0, profiles.findIndex(p => p.id === focusId));
+    const start = Math.min(Math.max(0, focusIdx - 2), profiles.length - PROFILE_PAGE);
+    visibleProfiles = profiles.slice(start, start + PROFILE_PAGE);
+    rangeText = "Showing profiles " + (start + 1) + "–" +
+                (start + visibleProfiles.length) + " of " + profiles.length;
+  }
+  list.innerHTML = visibleProfiles.map((p,i) => {
     const state = profileStateOf(p);
     const ord = order.get(p.id);
     const next = profiles.find(x => x.id === p.nextProfileId);
@@ -1043,6 +1087,17 @@ function renderProfiles(){
       </div>
     </article>`;
   }).join("");
+  const more = document.querySelector("#profilesMore");
+  if(more){
+    more.hidden = profiles.length <= PROFILE_PAGE;
+    const toggle = document.querySelector("#btnToggleProfiles");
+    const showing = document.querySelector("#profilesShowing");
+    if(toggle) toggle.textContent = profilesExpanded
+      ? "Hide — show only " + PROFILE_PAGE
+      : "View all " + profiles.length + " profiles";
+    if(showing) showing.textContent = profilesExpanded
+      ? "Showing all " + profiles.length + " profiles" : rangeText;
+  }
   renderChainStrip();
   updateRunUI();
 }
@@ -1427,7 +1482,7 @@ function render(){
   $("#stepCount").textContent = steps.length + (steps.length === 1 ? " step" : " steps");
   if(!steps.length){
     stepsEl.innerHTML = `<div class="empty"><span class="big">🧩</span>
-      No steps yet.<br>Add your first step from the left panel,<br>or load the sample flow.</div>`;
+      No setup yet.<br>Choose a setup from the dropdown above —<br>it will appear here, then add the next one under it.</div>`;
     save(); return;
   }
   stepsEl.innerHTML = steps.map((step,i) => `
@@ -1490,13 +1545,17 @@ stepsEl.addEventListener("click", e => {
   else if(act === "down" && i < steps.length-1) [steps[i+1],steps[i]] = [steps[i],steps[i+1]];
   render();
 });
-document.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => {
-  const type = b.dataset.add;
+$("#setupSelect")?.addEventListener("change", e => {
+  const type = e.target.value;
+  e.target.value = ""; /* back to "Add a setup…" ready for the next pick */
+  if(!type || running || sequenceRunning || !STEP_DEFS[type]) return;
   steps.push({ id:++uid, type, enabled:true, data:DEFAULTS[type]() });
   render();
   stepsEl.lastElementChild?.scrollIntoView({behavior:"smooth", block:"nearest"});
-  toast(STEP_DEFS[type].title + " step added");
-}));
+  toast(STEP_DEFS[type].title + " added");
+  log("➕ Setup added: " + STEP_DEFS[type].title + " (step " + steps.length +
+      " of " + activeProfile().name + ").", "info");
+});
 
 /* Traffic source controls */
 function trafficSourceChanged(announce = true){
@@ -2074,10 +2133,10 @@ async function runFlow(){
   return { failed, stopped, completed:runCompleted, total:active.length };
 }
 $("#btnRun").addEventListener("click", runFlow);
-$("#btnStop").addEventListener("click", () => { stopFlag = true; log("Stop requested…", "warn"); });
+$("#btnStop").addEventListener("click", () => { stopFlag = true; updateRunUI(); log("Stop requested…", "warn"); });
 /* Fixed bottom dock: same Run/Stop, always reachable without scrolling. */
 $("#btnDockRun")?.addEventListener("click", () => { if(!running && !sequenceRunning) runFlow(); });
-$("#btnBannerStop")?.addEventListener("click", () => { stopFlag = true; log("Stop requested…", "warn"); });
+$("#btnBannerStop")?.addEventListener("click", () => { stopFlag = true; updateRunUI(); log("Stop requested…", "warn"); });
 $("#chainStrip")?.addEventListener("click", e => {
   const box = e.target.closest("[data-chain-open]");
   if(box && !running && !sequenceRunning) switchProfile(box.dataset.chainOpen);
@@ -2156,21 +2215,63 @@ $("#btnDuplicateProfile").addEventListener("click", () => {
   if(running || sequenceRunning) return;
   duplicateProfile(activeProfile(), true);
 });
-$("#btnBulkDuplicate").addEventListener("click", () => {
+$("#btnCreateProfiles").addEventListener("click", () => {
   if(running || sequenceRunning) return;
-  const count = Math.min(50, Math.max(1, parseInt($("#bulkCopies").value, 10) || 1));
+  const wanted = Math.min(100, Math.max(1, parseInt($("#createCount").value, 10) || 1));
+  if(profiles.length >= wanted){
+    toast("You already have " + profiles.length + " profiles — type a bigger number to add more");
+    log("👤 Create profiles: already " + profiles.length + " profile(s), nothing added. " +
+        "Type a bigger number, or Delete all profiles to start again.", "warn");
+    return;
+  }
   syncActiveProfile(false);
-  const source = activeProfile(), made = [];
-  for(let i = 0; i < count; i++){
-    const copy = makeProfile(uniqueProfileName(source.name + " copy"), source);
+  const source = activeProfile();
+  const toMake = wanted - profiles.length, made = [];
+  for(let i = 0; i < toMake; i++){
+    const copy = makeProfile(uniqueProfileName("Profile " + (profiles.length + 1)), source);
     copy.steps = cloneJSON(source.steps || []);
     profiles.push(copy); made.push(copy.name);
   }
+  profilesExpanded = false; /* page stays tidy: only 5 cards show */
   autoConnectAllProfiles(false);
-  log("⧉ Bulk duplicate: " + count + " cop" + (count === 1 ? "y" : "ies") +
-      " of “" + source.name + "” created — chain auto-connected in order: " +
-      profiles.map((x, i) => (i + 1) + " " + x.name).join(" ➜ ") + ".", "ok");
-  toast(count + " copies created + chain connected");
+  log("👤 Created " + toMake + " profile(s) — now " + profiles.length +
+      " in total, chain auto-connected in order: " +
+      profiles.map((x, i) => (i + 1) + " " + x.name).join(" ➜ ") + "." +
+      ((source.steps || []).length
+        ? " New profiles copied the setup of " + source.name + "."
+        : " Now add a setup below, then Copy this setup to all profiles."), "ok");
+  toast(profiles.length + " profiles ready");
+  document.querySelector("#setupPanel")
+    ?.scrollIntoView({behavior:"smooth", block:"start"});
+});
+$("#btnToggleProfiles")?.addEventListener("click", () => {
+  profilesExpanded = !profilesExpanded;
+  renderProfiles();
+  if(!profilesExpanded)
+    document.querySelector("#profilesPanel")
+      ?.scrollIntoView({behavior:"smooth", block:"start"});
+});
+$("#btnCopySetupAll")?.addEventListener("click", () => {
+  if(running || sequenceRunning) return;
+  if(profiles.length <= 1){ toast("Create more profiles first"); return; }
+  if(!steps.length){ toast("Add a setup first, then copy it"); return; }
+  const source = activeProfile();
+  if(!confirm("Copy the setup of \u201c" + source.name + "\u201d (" + steps.length +
+              " step(s)) to all " + (profiles.length - 1) +
+              " other profile(s)?\n\nTheir current setups will be replaced."))
+    return;
+  syncActiveProfile(false);
+  profiles.forEach(p => {
+    if(p.id === source.id) return;
+    p.steps = cloneJSON(source.steps || []);
+    p.trafficSource = cloneJSON(source.trafficSource);
+    p.settings = cloneJSON(source.settings);
+    p.status = "Ready";
+  });
+  saveProfiles(); renderProfiles();
+  log("📋 Setup of " + source.name + " copied to all " + profiles.length +
+      " profiles — every profile is ready to run.", "ok");
+  toast("Setup copied to all " + profiles.length + " profiles");
 });
 $("#btnRunChain").addEventListener("click", () => runProfileSequence(linkedChainIds(), "Linked chain"));
 $("#btnRunAllProfiles").addEventListener("click", () =>
@@ -2188,7 +2289,7 @@ $("#btnDeleteAllProfiles").addEventListener("click", () => {
               "Only the open profile “" + keep.name + "” will stay, " +
               "so the tool is not left empty. This cannot be undone."))
     return;
-  profiles = [keep];
+  profiles = [keep]; profilesExpanded = false;
   keep.nextProfileId = "";
   if(sequenceState && sequenceState.finished) sequenceState = null;
   saveProfiles(); renderProfiles();
