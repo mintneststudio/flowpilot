@@ -38,6 +38,9 @@
   .ip-pill button{transition:transform .25s}
   .ip-warning{color:#fde68a;font-weight:800}
   .ip-new{color:#a7f3d0;font-weight:800}
+  .data-pill{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 9px;max-width:100%;min-width:0;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:30px;padding:6px 8px 6px 16px;font-size:13.5px;font-weight:700}
+  .data-pill button{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:5px 12px;font-size:12.5px;font-weight:800;min-height:32px}
+  .data-pill button:hover{background:rgba(255,255,255,.32)}
   .ip-history-box{background:#f8f9fd;border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin-bottom:14px}
   .ip-history-box summary{cursor:pointer;font-size:14px;font-weight:800;padding:10px 0;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}
   .ip-history-box summary::-webkit-details-marker{display:none}
@@ -106,6 +109,7 @@
   .profile-next .arrow{font-size:19px;color:var(--brand);flex:none}
   .profile-page{font-size:12.5px;color:var(--muted);margin:-3px 0 10px;overflow-wrap:anywhere}
   .profile-page b{color:var(--ink)}
+  .profile-data{font-size:13px;font-weight:800;color:var(--brand-dark);margin:-3px 0 10px;overflow-wrap:anywhere}
   .profile-progress{display:none;margin:0 0 11px}
   .profile-card.is-running .profile-progress,.profile-card.show-progress .profile-progress{display:block}
   .profile-progress-bar{height:11px;background:#d1fae5;border-radius:20px;overflow:hidden}
@@ -168,6 +172,8 @@
     .ip-line{width:100%;text-align:center}
     .ip-pill button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;min-width:36px;min-height:36px;padding:0;font-size:17px;display:flex;align-items:center;justify-content:center}
     .ip-pill button:hover{transform:translateY(-50%) rotate(40deg)}
+    .data-pill{grid-column:1/-1;width:100%;justify-content:center;text-align:center;padding:7px 10px 7px 14px;border-radius:18px}
+    .data-pill button{min-height:44px;padding:8px 18px;font-size:13.5px}
     .btn{min-height:48px;justify-content:center;padding:12px 14px;font-size:15px}
     main{grid-template-columns:minmax(0,1fr);gap:12px;padding:10px 8px 22px}
     .panel{padding:14px 12px;border-radius:12px}
@@ -222,9 +228,7 @@
     .palette-btn>span{min-width:0;overflow-wrap:anywhere}
     .step-title{min-width:0;overflow-wrap:anywhere}
     .step-status{white-space:normal;text-align:center;overflow-wrap:anywhere}
-    .ready-script-btn{min-height:56px;padding:12px}
-    .ready-script-btn b{font-size:14.5px}
-    .script-chip{min-height:44px;font-size:13px;padding:10px 12px}
+    .auto-add-btn{min-height:48px;font-size:14px}
     .footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
     .addr{min-width:0}
     footer{overflow-wrap:anywhere}
@@ -253,24 +257,10 @@
   .btn-soft:hover{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
   .btn-soft.danger:hover{background:#fef2f2;border-color:var(--err);color:var(--err)}
 
-  /* ---------- Ready scripts (auto-fill) ---------- */
-  .ready-scripts{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
-  .ready-scripts h3{font-size:14px;font-weight:800;margin-bottom:3px}
-  .ready-scripts p{font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:11px}
-  .ready-script-list{display:grid;gap:8px}
-  .ready-script-btn{display:flex;align-items:center;gap:10px;width:100%;min-width:0;text-align:left;background:#f8f9fd;border:1px solid var(--line);border-radius:11px;padding:10px 12px;min-height:52px;transition:border-color .15s,background .15s,transform .1s}
-  .ready-script-btn:hover{border-color:var(--brand);background:var(--brand-soft)}
-  .ready-script-btn:active{transform:scale(.985)}
-  .ready-script-btn .icon{font-size:19px;flex:none}
-  .ready-script-btn .ready-text{min-width:0;overflow-wrap:anywhere}
-  .ready-script-btn b{display:block;font-size:13.5px}
-  .ready-script-btn small{display:block;font-size:12px;color:var(--muted);margin-top:1px;line-height:1.4}
-  .ready-script-btn .plus{margin-left:auto;color:var(--brand);font-size:12px;font-weight:800;white-space:nowrap;flex:none}
-  .script-fill{background:#f8f9fd;border:1px dashed var(--line);border-radius:10px;padding:11px 12px}
-  .script-chips{display:flex;flex-wrap:wrap;gap:7px}
-  .script-chip{min-height:40px;padding:8px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink);transition:border-color .15s,background .15s,color .15s}
-  .script-chip:hover{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
-  .script-chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  /* ---------- JavaScript step: Auto add ---------- */
+  .auto-add-btn{width:100%;min-height:44px;padding:10px 14px;border-radius:10px;background:var(--brand-soft);border:1px solid var(--brand);color:var(--brand);font-size:13.5px;font-weight:800;transition:background .15s,color .15s,transform .1s}
+  .auto-add-btn:hover{background:var(--brand);color:#fff}
+  .auto-add-btn:active{transform:scale(.985)}
 
   /* ---------- Steps ---------- */
   #steps{display:flex;flex-direction:column}
@@ -289,7 +279,7 @@
   .step-live-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .step-live-bar{height:7px;background:rgba(79,70,229,.16);border-radius:20px;overflow:hidden;margin-top:8px}
   .step-live-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),#10b981);border-radius:20px;transition:width .12s linear}
-  body.is-running .palette-btn,body.is-running .side-actions button,body.is-running .ready-script-btn,body.is-running .script-chip{opacity:.55;pointer-events:none}
+  body.is-running .palette-btn,body.is-running .side-actions button,body.is-running .auto-add-btn{opacity:.55;pointer-events:none}
   .step.done{border-color:#a7e8cd}
   .step.failed{border-color:#f5b5b5}
   .connector{width:2px;height:16px;background:var(--line);margin:0 auto}
@@ -395,6 +385,7 @@
   </div>
   <div class="header-actions">
     <span class="ip-pill" id="ipInfo" title="Your public IP address and country, as websites see it">🌍 Detecting your IP…</span>
+    <span class="data-pill" id="dataUsage" title="Data used by pages loaded inside FlowPilot. Browser-measured where the site allows it; cross-origin pages that hide their size are counted as an estimate (≈)."><span id="dataUsageText">📶 Data used: 0.00 MB</span><button id="btnResetData" title="Reset the data counter for all profiles" aria-label="Reset data counter">Reset</button></span>
     <button class="btn btn-ghost" id="btnSample">✨ Sample flow</button>
     <button class="btn btn-ghost" id="btnSettings" aria-label="Open settings" title="Settings">⚙️ Settings</button>
     <button class="btn btn-stop" id="btnStop" disabled>■ Stop</button>
@@ -453,11 +444,6 @@
       <span><b>Auto Reload Page</b><span>Reload the preview every X seconds — works on any website</span></span><span class="plus">+</span>
     </button>
 
-    <div class="ready-scripts">
-      <h3>⚡ Ready scripts — auto-fill</h3>
-      <p>One click adds a JavaScript step with the code already filled in. No typing needed — just run it, or edit the values after.</p>
-      <div class="ready-script-list" id="readyScriptList"></div>
-    </div>
 
     <div class="hint">
       <b>How it works:</b> add steps, fill in the details, then press <b>Run flow</b>.
@@ -571,6 +557,12 @@
       (your own pages, local files served together, or pages you build here) — browsers block
       scripts from reaching inside other websites. Some sites also refuse to load in a frame;
       use “Open in new tab” for those.
+      <b>Data counter:</b> the 📶 MB counter beside your IP counts pages loaded inside this
+      preview. Where the browser reports real transfer sizes (same-origin pages) it uses those
+      actual bytes; other websites hide their size from this page, so those loads are counted
+      as an <b>estimate (≈)</b> — based on a previous measured load from the same site when
+      available, otherwise about 1.5 MB for a first load and less for cached reloads.
+      Each profile card shows its own data use.
     </p>
 
     <div class="log-head">
@@ -636,76 +628,18 @@ const DEFAULTS = {
   js:    () => ({ code:"// Runs inside the preview page (same-origin only)\ndocument.title;" }),
   reload:() => ({ url:"", seconds:5, mode:"until", times:10 })
 };
-/* Ready scripts: one click auto-fills the code into a JavaScript step,
-   so the user never has to type code by hand. */
-const READY_SCRIPTS = [
-  { id:"auto-reload", icon:"🔄", title:"Auto Reload (5s)",
-    desc:"Reload the page every 5 seconds",
-    code:[
-      "(async function () {",
-      "  const DELAY_MS = 5000;",
-      "  function scheduleReload() {",
-      "    console.log(\"Page loaded. Reloading in \" + (DELAY_MS / 1000) + \"s...\");",
-      "    setTimeout(() => { window.location.reload(); }, DELAY_MS);",
-      "  }",
-      "  if (document.readyState === \"complete\") scheduleReload();",
-      "  else window.addEventListener(\"load\", scheduleReload, { once: true });",
-      "})();"
-    ].join("\n") },
-  { id:"scroll-bottom", icon:"⬇️", title:"Scroll to Bottom",
-    desc:"Smooth-scroll to the end of the page",
-    code:[
-      "// Smooth-scroll to the very bottom of the page",
-      "window.scrollTo({ top: document.documentElement.scrollHeight, behavior: \"smooth\" });",
-      "\"Scrolled to bottom\";"
-    ].join("\n") },
-  { id:"click-button", icon:"👆", title:"Click a Button",
-    desc:"Click the first matching button",
-    code:[
-      "// Change \"button\" to your button's selector, e.g. \"#submit\" or \".buy-btn\"",
-      "const el = document.querySelector(\"button\");",
-      "if (el) { el.click(); \"Clicked: \" + (el.innerText || el.value || \"button\"); }",
-      "else { \"No button found — change the selector\"; }"
-    ].join("\n") },
-  { id:"wait-click", icon:"⏳", title:"Wait, Then Click",
-    desc:"Wait 2 seconds, then click a button",
-    code:[
-      "// Wait 2 seconds, then click. Change the selector and delay as needed.",
-      "setTimeout(() => {",
-      "  const el = document.querySelector(\"button\");",
-      "  if (el) el.click();",
-      "}, 2000);",
-      "\"Click scheduled in 2 seconds\";"
-    ].join("\n") },
-  { id:"form-fill", icon:"📝", title:"Fill a Form (Sample)",
-    desc:"Auto-fill name, email and message fields",
-    code:[
-      "// Sample form fill — change the values to your own test data",
-      "function fillField(selector, value) {",
-      "  const el = document.querySelector(selector);",
-      "  if (!el) return false;",
-      "  el.focus();",
-      "  el.value = value;",
-      "  el.dispatchEvent(new Event(\"input\", { bubbles: true }));",
-      "  el.dispatchEvent(new Event(\"change\", { bubbles: true }));",
-      "  return true;",
-      "}",
-      "const filled = [",
-      "  fillField('input[name=\"name\"], #name', \"Test User\"),",
-      "  fillField('input[type=\"email\"], input[name=\"email\"], #email', \"test@example.com\"),",
-      "  fillField('textarea[name=\"message\"], #message, textarea', \"Hello, this is a test message.\")",
-      "].filter(Boolean).length;",
-      "\"Filled \" + filled + \" field(s)\";"
-    ].join("\n") },
-  { id:"page-title", icon:"🏷️", title:"Change Page Title",
-    desc:"Set a new browser tab title",
-    code:[
-      "// Change the browser tab title",
-      "document.title = \"FlowPilot Test Page\";",
-      "document.title;"
-    ].join("\n") }
-];
-function readyScriptById(id){ return READY_SCRIPTS.find(s => s.id === id) || null; }
+/* Auto add: fills this auto reload script into a JavaScript step. */
+const AUTO_RELOAD_SCRIPT = [
+  "(async function () {",
+  "  const DELAY_MS = 5000;",
+  "  function scheduleReload() {",
+  "    console.log(\"Page loaded. Reloading in \" + (DELAY_MS / 1000) + \"s...\");",
+  "    setTimeout(() => { window.location.reload(); }, DELAY_MS);",
+  "  }",
+  "  if (document.readyState === \"complete\") scheduleReload();",
+  "  else window.addEventListener(\"load\", scheduleReload, { once: true });",
+  "})();"
+].join("\n");
 
 let steps = load() || [];
 let running = false, stopFlag = false, uid = Date.now();
@@ -777,6 +711,7 @@ function makeProfile(name, source){
                     : { stepDelay:0.6, stopOnError:true },
     nextProfileId:source ? (source.nextProfileId || "") : "",
     previewURL:source ? String(source.previewURL || "") : "",
+    dataBytes:0, dataEstimatedBytes:0, dataLoads:0,
     status:"Ready"
   };
 }
@@ -807,6 +742,8 @@ function loadProfiles(){
         settings:p.settings || { stepDelay:0.6, stopOnError:true },
         nextProfileId:String(p.nextProfileId || ""),
         previewURL:String(p.previewURL || ""),
+        dataBytes:dataNum(p.dataBytes), dataEstimatedBytes:dataNum(p.dataEstimatedBytes),
+        dataLoads:dataNum(p.dataLoads),
         status:(p.status === "Running" || p.status === "Waiting") ? "Ready" : String(p.status || "Ready")
       }));
       activeProfileId = profiles.some(p => p.id === saved.activeProfileId)
@@ -834,7 +771,7 @@ function applyProfile(p){
   currentURL = currentBaseURL ? applyTrafficSource(currentBaseURL) : "";
   const frameEl = document.querySelector("#preview");
   const addrEl = document.querySelector("#addrBar");
-  if(frameEl) frameEl.src = currentURL || "about:blank";
+  if(frameEl) setPreviewSrc(currentURL || "about:blank", p.id);
   if(addrEl) addrEl.textContent = currentURL ||
     ("about:blank — " + p.name + " has not opened a page yet");
   saveProfiles();
@@ -1087,6 +1024,7 @@ function renderProfiles(){
         <div class="profile-run-line">${state === "running" ? "▶ " + esc(lastRunLabel || "Running…") + " • " + lastRunPct + "%" : state === "done" ? "✓ Finished" : ""}</div>
       </div>
       <div class="profile-page">👁 Own page: ${page ? "<b>" + esc(page) + "</b>" : "none opened yet"}</div>
+      <div class="profile-data" data-profile-data>📶 Data used: ${esc(profileDataLabel(p))}</div>
       ${next
         ? `<div class="profile-next linked"><span class="arrow">➜</span><span>Next after this: ${esc(next.name)}${ord ? " (chain " + (ord.num + 1) + ")" : ""}</span></div>`
         : `<div class="profile-next unlinked"><span class="arrow">■</span><span>Not connected — end of chain${prevs.length ? " • runs after " + esc(prevs.map(x => x.name).join(", ")) : ""}</span></div>`}
@@ -1206,6 +1144,218 @@ function save(){
 }
 function load(){ try{ const s = JSON.parse(localStorage.getItem("flowpilot-steps")); return Array.isArray(s) ? s : null; }catch(e){ return null; } }
 function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+/* ============================== Data usage (MB) ==============================
+   Counts data for pages loaded inside the preview, per profile + total.
+   Honesty rules:
+   - Same-origin pages: the browser lets us read the page's own resource
+     timeline, so we sum real transferSize bytes (actual network bytes,
+     headers included; encodedBodySize when transferSize is unavailable).
+   - Other websites (cross-origin): browsers deliberately hide the size
+     (transferSize = 0 without Timing-Allow-Origin), and fetching the page
+     again just to weigh it would waste the user's data. Those loads are
+     counted as an ESTIMATE, always shown with ≈ and "(estimated)":
+     a previous measured average for the same site when we have one,
+     otherwise ~1.5 MB for a first load and ~35% of that for repeat loads
+     of the same site (browser cache serves most subresources on reload).
+     If the browser does report a document size, it raises the floor.
+   Counters live on each profile (saved in localStorage), so the total
+   beside the IP is simply the sum of all profiles. Reset zeroes all. */
+const DATA_ESTIMATE_KEY = "flowpilot-data-estimates-v1";
+const DATA_DEFAULT_ESTIMATE = 1500000; /* ~1.5 MB typical first page load */
+let currentDataSession = null;
+const dataOriginsSeen = new Set(); /* origins loaded since tool opened */
+
+function dataNum(v){ const n = Number(v); return Number.isFinite(n) && n > 0 ? n : 0; }
+function formatMB(bytes){
+  const mb = dataNum(bytes) / 1000000;
+  const text = mb >= 100 ? mb.toFixed(0)
+             : mb >= 10  ? mb.toFixed(1)
+             : mb >= 0.1 ? mb.toFixed(2)
+             : mb > 0    ? mb.toFixed(3)
+             : "0.00";
+  return text + " MB";
+}
+function profileDataLabel(p){
+  const bytes = dataNum(p && p.dataBytes), est = dataNum(p && p.dataEstimatedBytes);
+  return (est > 0 ? "≈ " : "") + formatMB(bytes) +
+         (est > 0 ? (est >= bytes ? " (estimated)" : " (part estimated)") : "");
+}
+function updateDataUsageUI(){
+  let total = 0, estimated = 0;
+  profiles.forEach(p => { total += dataNum(p.dataBytes); estimated += dataNum(p.dataEstimatedBytes); });
+  const el = document.querySelector("#dataUsageText");
+  if(el) el.textContent = "📶 Data used: " + (estimated > 0 ? "≈ " : "") + formatMB(total) +
+    (estimated > 0 ? (estimated >= total ? " (estimated)" : " (part estimated)") : "");
+  /* Refresh each profile card's data line in place (no re-render, so a
+     running flow never loses scroll position or focus). */
+  document.querySelectorAll("[data-profile-id]").forEach(card => {
+    const line = card.querySelector("[data-profile-data]");
+    const p = profiles.find(x => x.id === card.dataset.profileId);
+    if(line && p) line.textContent = "📶 Data used: " + profileDataLabel(p);
+  });
+}
+function dataProfileById(id){
+  return profiles.find(p => p.id === id) || (id ? null : activeProfile());
+}
+function learnedEstimate(origin){
+  try{
+    const saved = JSON.parse(localStorage.getItem(DATA_ESTIMATE_KEY)) || {};
+    const rec = origin && saved[origin];
+    if(rec && dataNum(rec.avg) > 0) return dataNum(rec.avg);
+  }catch(e){}
+  return DATA_DEFAULT_ESTIMATE;
+}
+function rememberMeasured(origin, bytes){
+  if(!origin || !(bytes > 0)) return;
+  try{
+    const saved = JSON.parse(localStorage.getItem(DATA_ESTIMATE_KEY)) || {};
+    const rec = saved[origin] || { avg:0, loads:0 };
+    rec.loads = dataNum(rec.loads) + 1;
+    rec.avg = Math.round((dataNum(rec.avg) * (rec.loads - 1) + bytes) / rec.loads);
+    saved[origin] = rec;
+    localStorage.setItem(DATA_ESTIMATE_KEY, JSON.stringify(saved));
+  }catch(e){}
+}
+function estimateForSession(session){
+  const base = learnedEstimate(session.origin);
+  /* Repeat load of a site already seen in this session: most images,
+     scripts and styles come from cache, so only part is fresh data. */
+  return Math.round(session.repeatOrigin ? base * 0.35 : base);
+}
+function applyDataSession(session, totalBytes, estimatedBytes){
+  totalBytes = Math.max(0, Math.round(totalBytes || 0));
+  estimatedBytes = Math.min(totalBytes, Math.max(0, Math.round(estimatedBytes || 0)));
+  const delta = totalBytes - session.accounted;
+  const estDelta = estimatedBytes - session.estimatedAccounted;
+  session.accounted = totalBytes;
+  session.estimatedAccounted = estimatedBytes;
+  if(!delta && !estDelta) return;
+  const p = dataProfileById(session.profileId);
+  if(p){
+    p.dataBytes = Math.max(0, dataNum(p.dataBytes) + delta);
+    p.dataEstimatedBytes = Math.min(p.dataBytes,
+      Math.max(0, dataNum(p.dataEstimatedBytes) + estDelta));
+    saveProfiles();
+  }
+  updateDataUsageUI();
+}
+function measuredBytesForSession(session){
+  let best = 0;
+  /* Parent timeline: the iframe document entry. Real size only when the
+     site sends Timing-Allow-Origin; otherwise the browser reports 0. */
+  try{
+    let sum = 0;
+    performance.getEntriesByType("resource").forEach(e => {
+      if(e.name === session.url && e.startTime >= session.startedPerf - 50)
+        sum += dataNum(e.transferSize) || dataNum(e.encodedBodySize);
+    });
+    best = Math.max(best, sum);
+  }catch(e){}
+  /* Same-origin page: its own timeline lists the document + every
+     subresource with real transfer sizes. This is the actual data. */
+  if(session === currentDataSession){
+    try{
+      const win = frame.contentWindow;
+      const href = win.location.href;
+      if(href && href !== "about:blank"){
+        let sum = 0;
+        win.performance.getEntriesByType("navigation")
+          .concat(win.performance.getEntriesByType("resource"))
+          .forEach(e => { sum += dataNum(e.transferSize) || dataNum(e.encodedBodySize); });
+        if(sum > 0){ session.fullMeasured = true; best = Math.max(best, sum); }
+      }
+    }catch(e){ /* cross-origin: size hidden by the browser */ }
+  }
+  return best;
+}
+function pollDataSession(session){
+  if(!session || session !== currentDataSession) return;
+  const measured = measuredBytesForSession(session);
+  if(session.fullMeasured){
+    if(measured > 0) applyDataSession(session, measured, 0);
+  }else{
+    /* Cross-origin: total is an estimate, raised to the measured floor
+       if the browser reported more. The estimated part is labelled. */
+    const total = Math.max(measured, estimateForSession(session));
+    applyDataSession(session, total, Math.max(1, total - measured));
+  }
+  if(session.loadSeen && !session.learnedSaved && measured > 0 &&
+     Date.now() - session.loadAt > 1500){
+    session.learnedSaved = true;
+    if(session.fullMeasured) rememberMeasured(session.origin, measured);
+  }
+}
+function startDataSession(url, profileId){
+  let parsed = null;
+  try{ parsed = new URL(url, location.href); }catch(e){}
+  if(!parsed || !/^https?:$/.test(parsed.protocol)) { currentDataSession = null; return null; }
+  const owner = dataProfileById(profileId || runningProfileId || activeProfileId);
+  const session = {
+    url:parsed.href,
+    origin:parsed.origin,
+    profileId:owner ? owner.id : "",
+    startedPerf:performance.now(),
+    accounted:0, estimatedAccounted:0,
+    loadSeen:false, loadAt:0, learnedSaved:false,
+    fullMeasured:parsed.origin === location.origin,
+    repeatOrigin:dataOriginsSeen.has(parsed.origin)
+  };
+  dataOriginsSeen.add(parsed.origin);
+  currentDataSession = session;
+  if(owner){ owner.dataLoads = dataNum(owner.dataLoads) + 1; saveProfiles(); }
+  /* Cross-origin size is hidden, so show the estimate right away — the
+     counter visibly grows on every open/reload during a run, then the
+     measured floor can still raise it. Same-origin waits for real bytes. */
+  if(!session.fullMeasured){
+    const est = estimateForSession(session);
+    applyDataSession(session, est, est);
+  }
+  setTimeout(() => pollDataSession(session), 600);
+  return session;
+}
+/* Every preview navigation goes through here so its data is counted and
+   charged to the profile that caused it. */
+function setPreviewSrc(url, profileId){
+  const target = url || "about:blank";
+  if(target === "about:blank") currentDataSession = null;
+  else startDataSession(target, profileId);
+  frame.src = target;
+}
+/* Navigations FlowPilot did not start itself — the page reloading itself
+   (JavaScript reload script) or a link clicked inside the preview — also
+   use data, so count them too, charged to the running/open profile. */
+frame.addEventListener("load", () => {
+  let href = "";
+  try{ href = frame.contentWindow.location.href; }catch(e){}
+  if(href === "about:blank") return;
+  const s = currentDataSession;
+  if(s && !s.loadSeen){
+    s.loadSeen = true; s.loadAt = Date.now();
+    if(href) s.url = href;
+    setTimeout(() => pollDataSession(s), 300);
+    setTimeout(() => pollDataSession(s), 1300);
+    return;
+  }
+  const url = href || (s ? s.url : frame.getAttribute("src") || "");
+  if(!url || url === "about:blank") return;
+  const ns = startDataSession(url, runningProfileId || activeProfileId);
+  if(ns){ ns.loadSeen = true; ns.loadAt = Date.now();
+    setTimeout(() => pollDataSession(ns), 300);
+    setTimeout(() => pollDataSession(ns), 1300); }
+});
+/* Keep counting while a page keeps loading (lazy images, auto reload):
+   poll the current page once a second; only real deltas are added. */
+setInterval(() => { if(currentDataSession) pollDataSession(currentDataSession); }, 1000);
+document.querySelector("#btnResetData")?.addEventListener("click", () => {
+  profiles.forEach(p => { p.dataBytes = 0; p.dataEstimatedBytes = 0; p.dataLoads = 0; });
+  /* The page currently loading keeps its already-counted baseline, so
+     reset data does not come back; only new data after reset counts. */
+  saveProfiles();
+  updateDataUsageUI();
+  toast("Data counter reset");
+  log("📶 Data counter reset to 0.00 MB for all profiles.", "info");
+});
+
 
 /* ============================== Rendering ============================== */
 function fieldsHTML(step){
@@ -1251,11 +1401,7 @@ function fieldsHTML(step){
       </div>`;
     case "js": return `
       <div class="fields">
-        <div class="full script-fill">
-          <label>⚡ Auto-fill ready script — one click, no typing</label>
-          <div class="script-chips">${READY_SCRIPTS.map(s =>
-            `<button type="button" class="script-chip ${d.code===s.code?"active":""}" data-fill-script="${s.id}" title="${esc(s.desc)}">${s.icon} ${esc(s.title)}</button>`).join("")}</div>
-        </div>
+        <div class="full"><button type="button" class="auto-add-btn" data-auto-add>⚡ Auto add</button></div>
         <div class="full"><label>JavaScript code</label>
           <textarea data-k="code" spellcheck="false">${esc(d.code)}</textarea></div>
       </div>`;
@@ -1316,22 +1462,21 @@ stepsEl.addEventListener("input", e => {
   save();
 });
 stepsEl.addEventListener("click", e => {
-  const fillBtn = e.target.closest("[data-fill-script]");
-  if(fillBtn){
+  const autoAddBtn = e.target.closest("[data-auto-add]");
+  if(autoAddBtn){
     if(running) return;
-    const script = readyScriptById(fillBtn.dataset.fillScript); if(!script) return;
-    const card = fillBtn.closest(".step");
+    const card = autoAddBtn.closest(".step");
     const step = steps.find(s => s.id == card.dataset.id); if(!step) return;
     const current = String(step.data.code || "").trim();
     const replaceable = !current || current === DEFAULTS.js().code.trim() ||
-                        READY_SCRIPTS.some(s => s.code.trim() === current);
-    if(!replaceable && !confirm("Replace the code in this step with \u201C" + script.title + "\u201D?")) return;
-    step.data.code = script.code;
+                        current === AUTO_RELOAD_SCRIPT.trim();
+    if(!replaceable && !confirm("Replace the code in this step with the auto reload script?")) return;
+    step.data.code = AUTO_RELOAD_SCRIPT;
     render();
     stepsEl.querySelector('[data-id="' + step.id + '"]')
       ?.scrollIntoView({behavior:"smooth", block:"nearest"});
-    toast("Script filled: " + script.title);
-    log("⚡ Ready script auto-filled into step: " + script.title + ".", "ok");
+    toast("Auto reload script added");
+    log("⚡ Auto reload script added to JavaScript step.", "ok");
     return;
   }
   const btn = e.target.closest("[data-act]"); if(!btn || running) return;
@@ -1352,26 +1497,6 @@ document.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click",
   stepsEl.lastElementChild?.scrollIntoView({behavior:"smooth", block:"nearest"});
   toast(STEP_DEFS[type].title + " step added");
 }));
-
-/* Ready scripts list (palette): one click adds a pre-filled JavaScript step */
-function renderReadyScripts(){
-  const list = $("#readyScriptList"); if(!list) return;
-  list.innerHTML = READY_SCRIPTS.map(s => `
-    <button type="button" class="ready-script-btn" data-ready-script="${s.id}">
-      <span class="icon">${s.icon}</span>
-      <span class="ready-text"><b>${esc(s.title)}</b><small>${esc(s.desc)}</small></span>
-      <span class="plus">＋ Fill</span>
-    </button>`).join("");
-}
-$("#readyScriptList")?.addEventListener("click", e => {
-  const btn = e.target.closest("[data-ready-script]"); if(!btn || running) return;
-  const script = readyScriptById(btn.dataset.readyScript); if(!script) return;
-  steps.push({ id:++uid, type:"js", enabled:true, data:{ code:script.code } });
-  render();
-  stepsEl.lastElementChild?.scrollIntoView({behavior:"smooth", block:"nearest"});
-  toast("Script added: " + script.title);
-  log("⚡ Ready script added as a JavaScript step: " + script.title + " (code auto-filled).", "ok");
-});
 
 /* Traffic source controls */
 function trafficSourceChanged(announce = true){
@@ -1566,7 +1691,7 @@ async function openSourceFirst(selected, targetURL, onVia){
   const started = Date.now();
   if(frame.getAttribute("src") !== selected.viaURL){
     const loaded = waitFrameLoad(6000);
-    frame.src = selected.viaURL;
+    setPreviewSrc(selected.viaURL);
     await loaded;
   }
   if(stopFlag) return false;
@@ -1598,12 +1723,12 @@ async function loadPreview(url, wait = true, bust = false, options = {}){
     /* Same URL again (e.g. Wait + Open loop, or a reload): go via
        about:blank first so the browser really fetches the page again. */
     const blankLoaded = waitFrameLoad(3000);
-    frame.src = "about:blank";
+    setPreviewSrc("about:blank");
     await blankLoaded;
-    if(stopFlag){ frame.src = src; return false; } // restore the page
+    if(stopFlag){ setPreviewSrc(src); return false; } // restore the page
   }
   const loaded = waitFrameLoad(15000);
-  frame.src = src;
+  setPreviewSrc(src);
   return wait ? loaded : true;
 }
 function fmtSecs(ms){
@@ -2180,7 +2305,9 @@ $("#fileImport").addEventListener("change", e => {
           ? p.trafficSource : { source:"direct", custom:"", campaign:"flowpilot", viaSource:true, viaDelay:2 },
         settings:p.settings || { stepDelay:0.6, stopOnError:true },
         nextProfileId:String(p.nextProfileId || ""),
-        previewURL:String(p.previewURL || ""), status:"Ready"
+        previewURL:String(p.previewURL || ""),
+        dataBytes:dataNum(p.dataBytes), dataEstimatedBytes:dataNum(p.dataEstimatedBytes),
+        dataLoads:dataNum(p.dataLoads), status:"Ready"
       }));
       const chosen = profiles.find(p => p.id === parsed.activeProfileId) || profiles[0];
       applyProfile(chosen);
@@ -2353,9 +2480,9 @@ async function detectIP(){
 loadProfiles();
 applyProfile(activeProfile());
 renderTrafficSource();
-renderReadyScripts();
 render();
 renderProfiles();
+updateDataUsageUI();
 applySettingsUI();
 renderIPHistory();
 detectIP();
