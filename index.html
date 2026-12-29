@@ -14,7 +14,7 @@
     --shadow:0 6px 24px rgba(23,32,58,.07);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  html,body{width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip}
   body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
   button{font-family:inherit;cursor:pointer;border:none}
   input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%;outline:none;transition:border-color .15s, box-shadow .15s}
@@ -193,90 +193,6 @@
   /* ---------- Layout ---------- */
   main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;padding:20px 26px 30px;width:100%;max-width:1680px;margin:0 auto;align-items:start}
   main>*{min-width:0}
-  @media(max-width:1180px){main{grid-template-columns:minmax(0,1fr)}.col-preview{grid-column:1/-1}}
-  /* ---------- Mobile: full width, no side gaps, easy taps ---------- */
-  @media(max-width:760px){
-    header{padding:14px 12px;gap:10px}
-    .logo{width:40px;height:40px}
-    header .logo+div{flex:1;min-width:0}
-    header h1{font-size:20px}
-    header p{font-size:12.5px;line-height:1.45}
-    header>*{min-width:0;max-width:100%}
-    .header-actions{margin-left:0;width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-    .header-actions>*{min-width:0;max-width:100%}
-    .ip-pill{grid-column:1/-1;width:100%;flex-direction:column;justify-content:center;align-items:center;gap:2px;white-space:normal;text-align:center;line-height:1.45;padding:10px 48px 10px 12px;font-size:13px;border-radius:18px;position:relative;overflow:hidden}
-    .ip-line{width:100%;text-align:center}
-    .ip-pill button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;min-width:36px;min-height:36px;padding:0;font-size:17px;display:flex;align-items:center;justify-content:center}
-    .ip-pill button:hover{transform:translateY(-50%) rotate(40deg)}
-    .data-pill{grid-column:1/-1;width:100%;justify-content:center;text-align:center;padding:7px 10px 7px 14px;border-radius:18px}
-    .data-pill button{min-height:44px;padding:8px 18px;font-size:13.5px}
-    .btn{min-height:48px;justify-content:center;padding:12px 14px;font-size:15px}
-    main{grid-template-columns:minmax(0,1fr);gap:12px;padding:10px 8px 22px}
-    .panel{padding:14px 12px;border-radius:12px}
-    .panel h2{font-size:13.5px;margin-bottom:12px}
-    .palette-btn{min-height:60px;padding:13px 12px;gap:11px}
-    .palette-btn b{font-size:15px}
-    .palette-btn span{font-size:12.5px;line-height:1.4}
-    .palette-btn .icon{width:42px;height:42px}
-    .hint{font-size:13px;padding:12px}
-    .side-actions{gap:8px}
-    .btn-soft{min-height:48px;padding:11px 8px;font-size:13.5px}
-    .step{padding:13px 11px}
-    .step-head{flex-wrap:wrap;gap:8px}
-    .step-title{font-size:15px}
-    .step-tools{margin-left:auto;gap:2px}
-    .tool{width:40px;height:40px;font-size:16px}
-    .fields{grid-template-columns:minmax(0,1fr)}
-    input,select,textarea{font-size:16px;padding:12px;min-height:48px}
-    textarea{min-height:96px;font-size:14px}
-    label{font-size:12px}
-    .check{min-height:44px;font-size:14px}
-    .check input{width:21px;height:21px;min-height:0;flex:none}
-    .runbar{gap:10px}
-    .delay-wrap{width:100%;font-size:14px}
-    .delay-wrap input{width:88px;flex:none}
-    .source-box{padding:13px 11px}
-    .source-fields{grid-template-columns:minmax(0,1fr)}
-    .source-box p,.preview-note{font-size:13px}
-    .browser-bar{padding:8px 10px}
-    .addr{font-size:12.5px;padding:8px 10px;min-width:0}
-    #preview{height:min(62vh,520px);min-height:360px}
-    #reloadCountdown{top:8px;right:8px;font-size:13.5px;padding:9px 13px;max-width:calc(100% - 16px)}
-    #log{height:220px;padding:12px;font-size:12.5px;overflow-x:auto;overflow-wrap:anywhere}
-    .log-head button{min-height:44px;padding:8px 4px;font-size:13.5px}
-    footer{padding:0 12px 22px;font-size:12.5px;line-height:1.55}
-    .toast{width:calc(100% - 24px);max-width:calc(100% - 24px);text-align:center;bottom:76px;overflow-wrap:anywhere}
-    .profiles-actions{margin-left:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-    .profiles-actions .btn-soft{min-height:48px}
-    .bulk-wrap{grid-column:1/-1}
-    .bulk-wrap input{flex:1;min-height:44px}
-    .bulk-wrap .btn-soft{flex:2}
-    .profile-list{grid-template-columns:minmax(0,1fr)}
-    .profile-card{padding:12px 10px}
-    .profile-buttons .btn-soft{min-height:46px;font-size:13px}
-    .chain-box{flex:1 1 0;min-width:78px;padding:8px}
-    .chain-arrow{font-size:17px}
-    .run-banner-text{font-size:13.5px}
-    .run-banner button{padding:11px 13px}
-    .profile-next{font-size:13.5px}
-    .preview-owner{font-size:13.5px}
-    .run-banner{right:8px;bottom:8px}
-    .run-banner.running .run-banner-text{max-width:36vw;font-size:12.5px}
-    .run-banner button{padding:10px 15px}
-    body .toast{bottom:76px}
-    .palette-btn>span{min-width:0;overflow-wrap:anywhere}
-    .step-title{min-width:0;overflow-wrap:anywhere}
-    .step-status{white-space:normal;text-align:center;overflow-wrap:anywhere}
-    .auto-add-btn{min-height:48px;font-size:14px}
-    .footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
-    .addr{min-width:0}
-    footer{overflow-wrap:anywhere}
-  }
-  @media(max-width:400px){
-    main{padding-left:6px;padding-right:6px}
-    .panel{padding-left:10px;padding-right:10px}
-    header{padding-left:10px;padding-right:10px}
-  }
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
   .panel h2{font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:8px}
   .panel h2 .count{background:var(--brand-soft);color:var(--brand);border-radius:20px;padding:1px 9px;font-size:12px;letter-spacing:0}
@@ -366,8 +282,8 @@
   .browser-bar{display:flex;align-items:center;gap:8px;background:#eef1f8;border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;padding:9px 13px}
   .dot{width:11px;height:11px;border-radius:50%}
   .addr{flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:12.5px;color:var(--muted);padding:6px 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #preview{width:100%;height:430px;border:1px solid var(--line);border-radius:0 0 12px 12px;background:#fff;display:block}
-  .preview-wrap{position:relative}
+  #preview{width:100%;height:100%;min-height:100%;border:0;background:#fff;display:block;touch-action:auto;overscroll-behavior:contain}
+  .preview-wrap{position:relative;height:430px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y;border:1px solid var(--line);border-radius:0 0 12px 12px;background:#fff}
   #reloadCountdown{position:absolute;top:12px;right:12px;z-index:5;display:none;background:rgba(18,23,43,.88);color:#fff;font-size:14px;font-weight:700;padding:9px 16px;border-radius:30px;box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none;letter-spacing:.02em}
   #reloadCountdown.show{display:block}
   .preview-note{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:11px}
@@ -410,8 +326,92 @@
   .switch input:checked + i::after{transform:translateX(24px)}
   .switch input:focus-visible + i{box-shadow:0 0 0 3px var(--brand-soft)}
   .settings-done{width:100%;margin-top:16px;justify-content:center}
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#17203a;color:#fff;padding:12px 22px;border-radius:11px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .3s;z-index:50}
-  .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast{pointer-events:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#17203a;color:#fff;padding:12px 22px;border-radius:11px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .3s;z-index:50}
+  .toast.show{pointer-events:auto;transform:translateX(-50%) translateY(0)}
+  @media(max-width:1180px){main{grid-template-columns:minmax(0,1fr)}.col-preview{grid-column:1/-1}}
+  /* ---------- Mobile: full width, no side gaps, easy taps ---------- */
+  @media(max-width:760px){
+    header{padding:14px 12px;gap:10px}
+    .logo{width:40px;height:40px}
+    header .logo+div{flex:1;min-width:0}
+    header h1{font-size:20px}
+    header p{font-size:12.5px;line-height:1.45}
+    header>*{min-width:0;max-width:100%}
+    .header-actions{margin-left:0;width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+    .header-actions>*{min-width:0;max-width:100%}
+    .ip-pill{grid-column:1/-1;width:100%;flex-direction:column;justify-content:center;align-items:center;gap:2px;white-space:normal;text-align:center;line-height:1.45;padding:10px 48px 10px 12px;font-size:13px;border-radius:18px;position:relative;overflow:hidden}
+    .ip-line{width:100%;text-align:center}
+    .ip-pill button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;min-width:36px;min-height:36px;padding:0;font-size:17px;display:flex;align-items:center;justify-content:center}
+    .ip-pill button:hover{transform:translateY(-50%) rotate(40deg)}
+    .data-pill{grid-column:1/-1;width:100%;justify-content:center;text-align:center;padding:7px 10px 7px 14px;border-radius:18px}
+    .data-pill button{min-height:44px;padding:8px 18px;font-size:13.5px}
+    .btn{min-height:48px;justify-content:center;padding:12px 14px;font-size:15px}
+    main{grid-template-columns:minmax(0,1fr);gap:12px;padding:10px 8px 22px}
+    .panel{padding:14px 12px;border-radius:12px}
+    .panel h2{font-size:13.5px;margin-bottom:12px}
+    .palette-btn{min-height:60px;padding:13px 12px;gap:11px}
+    .palette-btn b{font-size:15px}
+    .palette-btn span{font-size:12.5px;line-height:1.4}
+    .palette-btn .icon{width:42px;height:42px}
+    .hint{font-size:13px;padding:12px}
+    .side-actions{gap:8px}
+    .btn-soft{min-height:48px;padding:11px 8px;font-size:13.5px}
+    .step{padding:13px 11px}
+    .step-head{flex-wrap:wrap;gap:8px}
+    .step-title{font-size:15px}
+    .step-tools{margin-left:auto;gap:2px}
+    .tool{width:40px;height:40px;font-size:16px}
+    .fields{grid-template-columns:minmax(0,1fr)}
+    input,select,textarea{font-size:16px;padding:12px;min-height:48px}
+    textarea{min-height:96px;font-size:14px}
+    label{font-size:12px}
+    .check{min-height:44px;font-size:14px}
+    .check input{width:21px;height:21px;min-height:0;flex:none}
+    .runbar{gap:10px}
+    .delay-wrap{width:100%;font-size:14px}
+    .delay-wrap input{width:88px;flex:none}
+    .source-box{padding:13px 11px}
+    .source-fields{grid-template-columns:minmax(0,1fr)}
+    .source-box p,.preview-note{font-size:13px}
+    .browser-bar{padding:8px 10px}
+    .addr{font-size:12.5px;padding:8px 10px;min-width:0}
+    .preview-wrap{height:min(62vh,520px);min-height:360px}
+    #reloadCountdown{top:8px;right:8px;font-size:13.5px;padding:9px 13px;max-width:calc(100% - 16px)}
+    #log{height:220px;padding:12px;font-size:12.5px;overflow-x:auto;overflow-wrap:anywhere}
+    .log-head button{min-height:44px;padding:8px 4px;font-size:13.5px}
+    footer{padding:0 12px 22px;font-size:12.5px;line-height:1.55}
+    .toast{width:calc(100% - 24px);max-width:calc(100% - 24px);text-align:center;bottom:76px;overflow-wrap:anywhere}
+    .profiles-actions{margin-left:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .profiles-actions .btn-soft{min-height:48px}
+    .bulk-wrap{grid-column:1/-1}
+    .bulk-wrap input{flex:1;min-height:44px}
+    .bulk-wrap .btn-soft{flex:2}
+    .profile-list{grid-template-columns:minmax(0,1fr)}
+    .profile-card{padding:12px 10px}
+    .profile-buttons .btn-soft{min-height:46px;font-size:13px}
+    .chain-box{flex:1 1 0;min-width:78px;padding:8px}
+    .chain-arrow{font-size:17px}
+    .run-banner-text{font-size:13.5px}
+    .run-banner button{padding:11px 13px}
+    .profile-next{font-size:13.5px}
+    .preview-owner{font-size:13.5px}
+    .run-banner{right:8px;bottom:8px}
+    .run-banner.running .run-banner-text{max-width:36vw;font-size:12.5px}
+    .run-banner button{padding:10px 15px}
+    body .toast{bottom:76px}
+    .palette-btn>span{min-width:0;overflow-wrap:anywhere}
+    .step-title{min-width:0;overflow-wrap:anywhere}
+    .step-status{white-space:normal;text-align:center;overflow-wrap:anywhere}
+    .auto-add-btn{min-height:48px;font-size:14px}
+    .footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
+    .addr{min-width:0}
+    footer{overflow-wrap:anywhere}
+  }
+  @media(max-width:400px){
+    main{padding-left:6px;padding-right:6px}
+    .panel{padding-left:10px;padding-right:10px}
+    header{padding-left:10px;padding-right:10px}
+  }
 </style>
 </head>
 <body>
@@ -567,7 +567,7 @@
       <span class="addr" id="addrBar">about:blank — no page loaded yet</span>
     </div>
     <div class="preview-wrap">
-      <iframe id="preview" title="Automation preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+      <iframe id="preview" title="Automation preview" scrolling="yes" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
       <div id="reloadCountdown"></div>
     </div>
     <p class="preview-note">
@@ -1370,8 +1370,29 @@ function startDataSession(url, profileId){
 }
 /* Every preview navigation goes through here so its data is counted and
    charged to the profile that caused it. */
+let previewViewOffset = 0;
+function applyPreviewViewOffset(px, smooth){
+  previewViewOffset = Math.max(0, Math.round(px) || 0);
+  const wrap = frame.parentElement;
+  if(previewViewOffset > 0){
+    /* Another website will not let this page scroll inside it, so move
+       the VIEW instead: the frame grows taller than its box and slides
+       up, showing the part of the page below the fold. Finger scrolling
+       inside the preview keeps working on top of this. */
+    wrap.style.overflow = "hidden";
+    frame.style.height = "calc(100% + " + previewViewOffset + "px)";
+    frame.style.transition = smooth ? "transform .55s ease" : "none";
+    frame.style.transform = "translateY(-" + previewViewOffset + "px)";
+  }else{
+    wrap.style.overflow = "";
+    frame.style.height = "";
+    frame.style.transition = "";
+    frame.style.transform = "";
+  }
+}
 function setPreviewSrc(url, profileId){
   const target = url || "about:blank";
+  applyPreviewViewOffset(0, false);
   if(target === "about:blank") currentDataSession = null;
   else startDataSession(target, profileId);
   frame.src = target;
@@ -1945,18 +1966,25 @@ async function execStep(step, stepIndex = -1){
       let scrolled = false;
       if(win){
         try{
+          const y0 = win.scrollY;
           if(d.direction === "down")   win.scrollBy({top: px, behavior});
           else if(d.direction === "up") win.scrollBy({top:-px, behavior});
           else if(d.direction === "top") win.scrollTo({top:0, behavior});
           else win.scrollTo({top: 1e9, behavior});
-          scrolled = true;
-        }catch(e){ /* cross-origin: fall through */ }
+          scrolled = win.scrollY !== y0 || (d.direction === "top" && y0 === 0);
+        }catch(e){ /* cross-origin: move the preview view instead */ }
       }
       if(stepIndex >= 0) updateStepLive(stepIndex, "🖱️ Scrolling " + d.direction + "…", 0.6);
       if(scrolled) log("Scrolled " + d.direction + (d.direction==="down"||d.direction==="up" ? " " + px + "px" : "") + ".", "ok");
       else{
-        frame.scrollIntoView({behavior:"smooth", block:"center"});
-        log("Preview page would not accept scroll (cross-origin) — scrolled the tool page to the preview instead.", "warn");
+        const delta = d.direction === "down" ? px
+                    : d.direction === "up" ? -px
+                    : d.direction === "top" ? -previewViewOffset
+                    : 2500;
+        applyPreviewViewOffset(previewViewOffset + delta, !!d.smooth);
+        log("Scrolled preview view " + d.direction +
+            (d.direction==="down"||d.direction==="up" ? " " + px + "px" : "") +
+            " (another website, so the view moved — finger scroll in the preview still works).", "ok");
       }
       await sleep(d.smooth ? 650 : 150);
       return;
@@ -2028,12 +2056,13 @@ function setStatus(i, state, text){
          fought the user's own scrolling and made the page feel locked,
          so Stop could never be reached. Now the page scrolls freely
          during a run, and Run/Stop also live in the fixed bottom dock. */
-      const wasRunning = c.classList.contains("running");
       c.classList.remove("running","done","failed");
       if(state) c.classList.add(state);
       c.querySelector(".step-status").textContent = text || "";
-      if(state === "running" && !wasRunning)
-        c.scrollIntoView({behavior:"smooth", block:"nearest"});
+      /* No scrollIntoView here at all: yanking the page to each step
+         fought the user's finger, dragged them away from the preview
+         and made scrolling feel broken during a run. The sticky dock
+         and the step card itself already show what is running. */
     }
   });
 }
