@@ -483,85 +483,12 @@
   @media(max-width:400px){main{padding-left:6px;padding-right:6px}}
   @media(prefers-reduced-motion:reduce){.app-screen{animation:none}.app-tab{transition:none}}
 
-  /* ===== Professional theme ===== */
-  :root{--bg:#f6f7f9;--panel:#ffffff;--ink:#111827;--muted:#5b6472;--line:#dde2ea;--brand:#1d4ed8;--brand-dark:#1e40af;--brand-soft:#eaf0fe;--ok:#15803d;--warn:#b45309;--err:#b91c1c;--radius:10px;--shadow:0 1px 2px rgba(16,24,40,.05)}
-  body{background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:14px 20px;gap:12px}
-  .logo{width:38px;height:38px;border-radius:9px;background:var(--brand);color:#fff;font-size:19px;font-weight:800;letter-spacing:0}
-  header h1{font-size:19px;font-weight:750;letter-spacing:-.01em}
-  main{max-width:920px;margin:0 auto}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:20px}
-  .panel h2{font-size:17px;font-weight:750;letter-spacing:-.01em;color:var(--ink);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .panel h3{font-size:14px;font-weight:700;color:var(--ink)}
-  .count{background:#eef1f6;color:#3f4a5a;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:650}
-  label{font-size:12px;font-weight:650;letter-spacing:.02em;text-transform:none;color:#3f4a5a}
-  input,select,textarea{border:1px solid #cbd3df;border-radius:9px;padding:11px 12px;font-size:15px;background:#fff;color:var(--ink)}
-  input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(29,78,216,.14)}
-  button{font-weight:650}
-  .btn,.btn-create,.btn-soft,.btn-ghost{min-height:46px;border-radius:9px;padding:11px 16px;font-size:14.5px;box-shadow:none;transition:background .12s,border-color .12s}
-  .btn-create{background:var(--brand);color:#fff;border:1px solid var(--brand)}
-  .btn-create:hover{background:var(--brand-dark)}
-  .btn-soft,.btn-ghost{background:#fff;color:#1f2937;border:1px solid #cbd3df}
-  .btn-soft:hover,.btn-ghost:hover{background:#f3f5f9;border-color:#aeb9ca}
-  .btn-soft.danger{color:var(--err);border-color:#e5c4c4;background:#fff}
-  .btn-soft.danger:hover{background:#fdf2f2}
-  .btn-run{background:var(--ok);color:#fff;border:1px solid var(--ok)}
-  .btn-run:hover{background:#166534}
-  .btn-stop{background:#fff;color:var(--err);border:1px solid #e5c4c4}
-  .btn-stop:not(:disabled):hover{background:#fdf2f2}
-  button:disabled{opacity:.45;cursor:not-allowed}
-  .source-box{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:16px}
-  .profile-card,.step{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:none}
-  .profile-card.active{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
-  .chain-strip{background:#fbfcfd;border:1px solid var(--line);border-radius:10px}
-  .chain-box{background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:none}
-  .ip-pill,.data-pill{background:#f3f5f9;border:1px solid var(--line);color:var(--ink);border-radius:999px;font-weight:650}
-  .ip-pill button,.data-pill button{color:var(--brand)}
-  .data-pill button{background:#fff;border:1px solid #cbd3df}
-  .ip-warning{color:var(--warn)} .ip-new{color:var(--ok)}
-  .ip-history-box{background:#fbfcfd;border:1px solid var(--line);border-radius:10px}
-  .browser-bar{background:#f3f5f9;border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0}
-  .browser-bar .dot{display:none}
-  .preview-wrap{border:1px solid var(--line);border-radius:0 0 10px 10px;background:#fff}
-  .preview-owner{color:#3f4a5a;font-weight:650}
-  #log{background:#0f172a;color:#dbe4f0;border:1px solid #0f172a;border-radius:10px;font-size:12.5px;line-height:1.55}
-  .progress{background:#e5e9f0;border-radius:999px}
-  .progress i{background:var(--brand)}
-  .run-stat{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;box-shadow:none}
-  .app-tabs{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(16,24,40,.14);backdrop-filter:none;padding:6px}
-  .app-tab{min-height:52px;border-radius:10px;color:#5b6472;font-size:13px;font-weight:700}
-  .app-tab .tab-icon{display:none}
-  .app-tab:hover{background:#f3f5f9;color:var(--ink)}
-  .app-tab.active{background:var(--brand);color:#fff;box-shadow:none}
-  .tab-badge{background:#eef1f6;color:#3f4a5a;border:1px solid var(--line)}
-  .app-tab.active .tab-badge{background:rgba(255,255,255,.22);color:#fff;border-color:transparent}
-  .run-banner{background:#111827;color:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(16,24,40,.28)}
-  .toast{background:#111827;color:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(16,24,40,.25)}
-  footer{color:var(--muted)}
-  footer a{color:var(--brand);font-weight:650;text-decoration:none}
-  .switch i{background:#cbd3df}
-  .switch input:checked + i{background:var(--brand)}
-  @media(max-width:760px){
-    header{padding:12px 14px}
-    main{padding:12px 10px 20px}
-    .panel{padding:16px 14px;border-radius:12px}
-    .btn,.btn-create,.btn-soft,.btn-ghost{min-height:50px;font-size:15px}
-    input,select,textarea{font-size:16px;min-height:50px}
-    textarea{min-height:96px}
-    .app-tabs{border-radius:14px 14px 0 0}
-    .app-tab{min-height:56px;font-size:12.5px}
-  }
-
-  .panel h2,.count{text-transform:none}
-  .profile-card.active{box-shadow:none}
-  .profile-card.active{background:#fff}
-  .run-chain-summary{background:#f8fafc;border:1px solid var(--line);color:var(--ink);border-radius:10px}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">F</div>
+  <div class="logo">🚀</div>
   <div>
     <h1>FlowPilot</h1>
   </div>
@@ -571,7 +498,7 @@
   <!-- App screen: Profiles -->
   <section class="panel profiles-panel app-screen" id="profilesPanel" data-screen="profiles" aria-label="Profiles">
     <div class="profiles-head">
-      <h2> Profiles <span class="count" id="profileCount">1 profile</span></h2>
+      <h2>👤 Profiles <span class="count" id="profileCount">1 profile</span></h2>
     </div>
     <div class="create-row">
       <div class="create-field">
@@ -582,9 +509,9 @@
     </div>
     <div class="profiles-actions" style="margin:0 0 13px">
       <button class="btn-soft" id="btnNewProfile">+ New profile</button>
-      <button class="btn-soft" id="btnDuplicateProfile"> Duplicate profile</button>
-      <button class="btn-soft" id="btnAutoConnect"> Auto-connect all</button>
-      <button class="btn-soft danger" id="btnDeleteAllProfiles"> Delete all profiles</button>
+      <button class="btn-soft" id="btnDuplicateProfile">📄 Duplicate profile</button>
+      <button class="btn-soft" id="btnAutoConnect">🔗 Auto-connect all</button>
+      <button class="btn-soft danger" id="btnDeleteAllProfiles">🗑️ Delete all profiles</button>
     </div>
     <div class="chain-strip" id="chainStrip" aria-live="polite"></div>
     <div class="profile-list" id="profileList"></div>
@@ -596,19 +523,19 @@
 
   <!-- App screen: Setups -->
   <section class="panel app-screen" id="setupPanel" data-screen="setups" aria-label="Setups" hidden>
-    <h2> Setups <span class="count" id="stepCount">0 steps</span></h2>
+    <h2>🧩 Setups <span class="count" id="stepCount">0 steps</span></h2>
     <label for="setupSelect">Add setup</label>
     <select id="setupSelect" class="setup-select">
       <option value="">+ Add a setup…</option>
-      <option value="open"> Open Website</option>
-      <option value="wait"> Wait</option>
-      <option value="scroll"> Scroll</option>
-      <option value="click"> Click Element</option>
-      <option value="js"> Run JavaScript</option>
-      <option value="reload"> Auto Reload Page</option>
+      <option value="open">🌐 Open Website</option>
+      <option value="wait">⏳ Wait</option>
+      <option value="scroll">📜 Scroll</option>
+      <option value="click">👆 Click Element</option>
+      <option value="js">💻 Run JavaScript</option>
+      <option value="reload">🔄 Auto Reload Page</option>
     </select>
     <div class="source-box">
-      <h3> Traffic source</h3>
+      <h3>🚦 Traffic source</h3>
       <div class="source-fields">
         <div>
           <label for="trafficSource">Source</label>
@@ -646,26 +573,26 @@
     </div>
     <div id="steps"></div>
     <div class="side-actions">
-      <button class="btn-soft" id="btnCopySetupAll"> Copy this setup to all profiles</button>
-      <button class="btn-soft" id="btnExport"> Export JSON</button>
-      <button class="btn-soft" id="btnImport"> Import JSON</button>
-      <button class="btn-soft" id="btnDuplicateAll"> Duplicate flow</button>
-      <button class="btn-soft danger" id="btnClear"> Clear all</button>
+      <button class="btn-soft" id="btnCopySetupAll">📋 Copy this setup to all profiles</button>
+      <button class="btn-soft" id="btnExport">⬇️ Export JSON</button>
+      <button class="btn-soft" id="btnImport">⬆️ Import JSON</button>
+      <button class="btn-soft" id="btnDuplicateAll">📄 Duplicate flow</button>
+      <button class="btn-soft danger" id="btnClear">🧹 Clear all</button>
     </div>
     <input type="file" id="fileImport" accept=".json,application/json" hidden>
   </section>
 
   <!-- App screen: Run -->
   <section class="panel run-panel app-screen" id="runPanel" data-screen="run" aria-label="Run" hidden>
-    <h2>▶ Run <span class="count" id="runStateBadge">Ready</span></h2>
+    <h2>▶️ Run <span class="count" id="runStateBadge">Ready</span></h2>
     <div class="run-summary" id="runSummary" aria-live="polite"></div>
     <div class="run-chain-summary" id="runChainSummary" aria-live="polite"></div>
     <div class="run-controls">
       <button class="btn btn-run" id="btnRun">▶ Run current profile</button>
       <button class="btn btn-stop" id="btnStop" disabled>■ Stop</button>
-      <button class="btn-soft" id="btnRunChain"> Run linked chain</button>
+      <button class="btn-soft" id="btnRunChain">🔗 Run linked chain</button>
       <button class="btn-soft" id="btnRunAllProfiles">▶ Run all profiles</button>
-      <button class="btn-soft" id="btnOpenView" type="button"> Open View Panel</button>
+      <button class="btn-soft" id="btnOpenView" type="button">👁️ Open View Panel</button>
     </div>
     <div class="progress-label" id="progressLabel"></div>
     <div class="progress" id="progress"><i></i></div>
@@ -687,10 +614,10 @@
 
   <!-- App screen: Proxy -->
   <section class="panel app-screen" id="proxyPanel" data-screen="proxy" aria-label="Proxy" hidden>
-    <h2> Proxy</h2>
+    <h2>🌐 Proxy</h2>
     <div class="source-box">
-      <h3> Your IP</h3>
-      <p><span class="ip-pill" id="ipInfo" title="Your IP"> Detecting your IP…</span></p>
+      <h3>🌐 Your IP</h3>
+      <p><span class="ip-pill" id="ipInfo" title="Your IP">🌐 Detecting your IP…</span></p>
       <div class="setting-row">
         <div class="setting-text">
           <b>Save IP &amp; Same IP warning</b>
@@ -703,19 +630,19 @@
       </div>
       <div class="ip-history-box">
         <details id="ipHistoryDetails">
-          <summary> IP history <span class="count" id="ipHistoryCount">0</span></summary>
+          <summary>🕘 IP history <span class="count" id="ipHistoryCount">0</span></summary>
           <div id="ipHistoryList"></div>
           <button class="btn-soft" id="btnClearIPHistory" type="button">Clear IP history</button>
         </details>
       </div>
     </div>
     <div class="source-box">
-      <h3> Data used</h3>
-      <p><span class="data-pill" id="dataUsage" title="Data used"><span id="dataUsageText"> Data used: 0.00 MB</span><button id="btnResetData" title="Reset" aria-label="Reset data counter">Reset</button></span></p>
+      <h3>📶 Data used</h3>
+      <p><span class="data-pill" id="dataUsage" title="Data used"><span id="dataUsageText">📶 Data used: 0.00 MB</span><button id="btnResetData" title="Reset" aria-label="Reset data counter">Reset</button></span></p>
       <div id="proxyDataList"></div>
     </div>
     <div class="source-box">
-      <h3> Proxy setup</h3>
+      <h3>🔌 Proxy setup</h3>
       <div class="fields">
         <div class="full"><label for="proxyProfileSel">Profile</label>
           <select id="proxyProfileSel"></select></div>
@@ -739,8 +666,8 @@
 
   <!-- App screen: View Panel -->
   <section class="panel col-preview view-panel app-screen" id="viewPanel" data-screen="view" aria-label="View Panel" hidden>
-    <h2> View Panel</h2>
-    <div class="preview-owner" id="previewOwner" aria-live="polite"> Preview page</div>
+    <h2>👁️ View Panel</h2>
+    <div class="preview-owner" id="previewOwner" aria-live="polite">👁️ Preview page</div>
     <div class="browser-bar">
       <span class="dot" style="background:#f87171"></span>
       <span class="dot" style="background:#fbbf24"></span>
@@ -756,18 +683,18 @@
 </main>
 
 <footer>
-  <div class="footer-links"><a href="blog/"> Blog</a></div>
+  <div class="footer-links"><a href="blog/">📝 Blog</a></div>
 </footer>
 <nav class="app-tabs" aria-label="FlowPilot screens">
-  <button class="app-tab active" type="button" data-tab="profiles" aria-controls="profilesPanel" aria-selected="true"><span class="tab-badge" id="tabProfilesBadge">1</span><span>Profiles</span></button>
-  <button class="app-tab" type="button" data-tab="setups" aria-controls="setupPanel" aria-selected="false"><span class="tab-badge" id="tabSetupsBadge">0</span><span>Setups</span></button>
-  <button class="app-tab" type="button" data-tab="run" aria-controls="runPanel" aria-selected="false"><span class="tab-badge" id="tabRunBadge" hidden>▶</span><span>Run</span></button>
-  <button class="app-tab" type="button" data-tab="proxy" aria-controls="proxyPanel" aria-selected="false"><span>Proxy</span></button>
-  <button class="app-tab" type="button" data-tab="view" aria-controls="viewPanel" aria-selected="false"><span class="tab-badge" id="tabViewBadge" hidden>●</span><span>View Panel</span></button>
+  <button class="app-tab active" type="button" data-tab="profiles" aria-controls="profilesPanel" aria-selected="true"><span class="tab-badge" id="tabProfilesBadge">1</span><span class="tab-icon">👤</span><span>Profiles</span></button>
+  <button class="app-tab" type="button" data-tab="setups" aria-controls="setupPanel" aria-selected="false"><span class="tab-badge" id="tabSetupsBadge">0</span><span class="tab-icon">🧩</span><span>Setups</span></button>
+  <button class="app-tab" type="button" data-tab="run" aria-controls="runPanel" aria-selected="false"><span class="tab-badge" id="tabRunBadge" hidden>▶</span><span class="tab-icon">▶️</span><span>Run</span></button>
+  <button class="app-tab" type="button" data-tab="proxy" aria-controls="proxyPanel" aria-selected="false"><span class="tab-icon">🌐</span><span>Proxy</span></button>
+  <button class="app-tab" type="button" data-tab="view" aria-controls="viewPanel" aria-selected="false"><span class="tab-badge" id="tabViewBadge" hidden>●</span><span class="tab-icon">👁️</span><span>View Panel</span></button>
 </nav>
 <div class="run-banner" id="runBanner" aria-live="polite">
   <div class="run-banner-top">
-    <div class="run-banner-text" id="runBannerText"> Ready</div>
+    <div class="run-banner-text" id="runBannerText">✅ Ready</div>
     <button id="btnDockRun" type="button">▶ Run</button>
     <button id="btnBannerStop" type="button" disabled>■ Stop</button>
   </div>
@@ -779,12 +706,12 @@
 "use strict";
 /* ============================== State ============================== */
 const STEP_DEFS = {
-  open: { title:"Open Website", icon:"" },
-  wait: { title:"Wait", icon:"" },
-  scroll:{ title:"Scroll", icon:"" },
-  click: { title:"Click Element", icon:"" },
-  js: { title:"Run JavaScript", icon:"" },
-  reload:{ title:"Auto Reload Page",icon:"" }
+  open: { title:"Open Website", icon:"🌐" },
+  wait: { title:"Wait", icon:"⏳" },
+  scroll:{ title:"Scroll", icon:"📜" },
+  click: { title:"Click Element", icon:"👆" },
+  js: { title:"Run JavaScript", icon:"💻" },
+  reload:{ title:"Auto Reload Page",icon:"🔄" }
 };
 const DEFAULTS = {
   open: () => ({ url:"https://example.com", target:"preview", waitLoad:true }),
@@ -1097,7 +1024,7 @@ function renderChainStrip(){
   ids = activeChain();
   strip.className = "chain-strip";
   if(ids.length > 1){
-    title = " Chain";
+    title = "🔗 Chain";
     strip.innerHTML = '<div class="chain-strip-title">' + esc(title) + "</div>" +
       '<div class="chain-flow">' + ids.map((id,i) => {
         const p = profiles.find(x => x.id === id); if(!p) return "";
@@ -1110,7 +1037,7 @@ function renderChainStrip(){
           "</span></button>";
       }).join("") + "</div>";
   }else{
-    strip.innerHTML = '<div class="chain-strip-title"> No chain</div>';
+    strip.innerHTML = '<div class="chain-strip-title">🔗 No chain</div>';
   }
 }
 function updatePreviewOwner(){
@@ -1193,7 +1120,7 @@ function renderAppChrome(){
       (chainText ? "<br> " + esc(chainText) : "")
     : chainIds.length > 1
       ? " <b>" + esc(chainText) + "</b>"
-      : " No chain";
+      : "🔗 No chain";
 }
 function updateRunUI(){
   /* Compact sticky dock + header Run/Stop: pressing Run is impossible
@@ -1451,7 +1378,7 @@ function updateDataUsageUI(){
   let total = 0, estimated = 0;
   profiles.forEach(p => { total += dataNum(p.dataBytes); estimated += dataNum(p.dataEstimatedBytes); });
   const el = document.querySelector("#dataUsageText");
-  if(el) el.textContent = " Data used: " + (estimated > 0 ? "≈ " : "") + formatMB(total) +
+  if(el) el.textContent = "📶 Data used: " + (estimated > 0 ? "≈ " : "") + formatMB(total) +
     (estimated > 0 ? (estimated >= total ? " (estimated)" : " (part estimated)") : "");
   renderProxyDataList();
 }
@@ -1677,7 +1604,7 @@ function fieldsHTML(step){
       </div>`;
     case "js": return `
       <div class="fields">
-        <div class="full"><button type="button" class="auto-add-btn" data-auto-add> Auto add</button></div>
+        <div class="full"><button type="button" class="auto-add-btn" data-auto-add>⚡ Auto add</button></div>
         <div class="full"><label>JavaScript code</label>
           <textarea data-k="code" spellcheck="false">${esc(d.code)}</textarea></div>
       </div>`;
