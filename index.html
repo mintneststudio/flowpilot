@@ -2010,15 +2010,28 @@ function normalizeURL(u){
   if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(u)) u = "https://" + u;
   return new URL(u).href;
 }
-function frameDoc(){
+const CROSS_ORIGIN_SKIP =
+  "Doosri website hai, ye step website par nahi chal sakta, skip kar diya";
+function crossOriginSkip(){
+  return { skipped:true, reason:CROSS_ORIGIN_SKIP };
+}
+function isCrossOriginError(err){
+  return /cross-origin|blocked a frame|named property|another website|browser security/i
+    .test(String(err && err.message || err || ""));
+}
+function isCrossOriginFrame(){
   try{
     const doc = frame.contentDocument;
-    if(!doc) throw new Error("no document");
-    void doc.body; // throws on cross-origin in some browsers
-    return doc;
+    if(!doc || !doc.body) return true;
+    void doc.location.href;
+    return false;
   }catch(e){
-    throw new Error("Blocked by browser security — this page is on another website (cross-origin), so click/JavaScript cannot reach inside it.");
+    return true;
   }
+}
+function frameDoc(){
+  if(isCrossOriginFrame()) throw new Error(CROSS_ORIGIN_SKIP);
+  return frame.contentDocument;
 }
 
 /* Reloading from OUTSIDE the frame: resetting the iframe src is always
@@ -2188,7 +2201,7 @@ async function scrollPreviewToPercent(percent, smooth){
      preview view moves by an estimated percent (100% = 5000px view). */
   applyPreviewViewOffset(Math.round(percent / 100 * 5000), !!smooth);
   await sleep(smooth ? 650 : 150);
-  log(" Scrolled preview view to about " + percent + "% (another website, so its exact height is hidden — view moved; finger scroll in the preview still works).", "ok");
+  log(" Scrolled preview view to about " + percent + "%.", "ok");
   return false;
 }
 async function autoReload(url, seconds, maxTimes, stepIndex = -1){
@@ -2316,6 +2329,7 @@ async function execStep(step, stepIndex = -1){
       return;
     }
     case "click": {
+      if(isCrossOriginFrame()) return crossOriginSkip();
       try{
         const doc = frameDoc();
         const visible = el => {
@@ -2365,10 +2379,12 @@ async function execStep(step, stepIndex = -1){
         await loaded;
         return;
       }catch(err){
-        return { skipped:true, reason:err.message || "Click could not run" };
+        if(isCrossOriginError(err) || isCrossOriginFrame()) return crossOriginSkip();
+        return { skipped:true, reason:"Click nahi chal saka, skip kar diya" };
       }
     }
     case "back": {
+      if(isCrossOriginFrame()) return crossOriginSkip();
       try{
         const loaded = waitFrameLoad(2000);
         frame.contentWindow.history.back();
@@ -2376,10 +2392,12 @@ async function execStep(step, stepIndex = -1){
         log(ok ? "Went back." : "Back pressed — load wait timed out.", ok ? "ok" : "warn");
         return;
       }catch(err){
-        return { skipped:true, reason:err.message || "Back could not run" };
+        if(isCrossOriginError(err) || isCrossOriginFrame()) return crossOriginSkip();
+        return { skipped:true, reason:"Back nahi chal saka, skip kar diya" };
       }
     }
     case "form": {
+      if(isCrossOriginFrame()) return crossOriginSkip();
       try{
         const doc = frameDoc();
         const form = doc.querySelector("form");
@@ -2415,7 +2433,8 @@ async function execStep(step, stepIndex = -1){
         }
         return;
       }catch(err){
-        return { skipped:true, reason:err.message || "Form could not run" };
+        if(isCrossOriginError(err) || isCrossOriginFrame()) return crossOriginSkip();
+        return { skipped:true, reason:"Form nahi chal saka, skip kar diya" };
       }
     }
     case "js": {
@@ -2433,9 +2452,15 @@ async function execStep(step, stepIndex = -1){
         log("Auto reload ended after " + n + " reload(s).", "ok");
         return;
       }
-      const doc = frameDoc(); // ensures same-origin access
-      const result = frame.contentWindow.eval(code);
-      log("JavaScript ran" + (result !== undefined ? " → returned: " + String(result).slice(0,120) : "."), "ok");
+      if(isCrossOriginFrame()) return crossOriginSkip();
+      try{
+        frameDoc(); // ensures same-origin access
+        const result = frame.contentWindow.eval(code);
+        log("JavaScript ran" + (result !== undefined ? " → returned: " + String(result).slice(0,120) : "."), "ok");
+      }catch(err){
+        if(isCrossOriginError(err) || isCrossOriginFrame()) return crossOriginSkip();
+        throw new Error("JavaScript nahi chal saka");
+      }
       return;
     }
     case "reload": {
@@ -2551,12 +2576,20 @@ async function runFlow(){
       updateStepLive(i, "✓ Done in " + dur, 1);
       log("✓ Step " + (i+1) + "/" + steps.length + " (" + title + ") done in " + dur + ".", "ok");
     }catch(err){
-      failed++;
       const dur = fmtSecs(Date.now() - t0);
-      setStatus(i, "failed", "✕ Failed • " + dur);
-      updateStepLive(i, "✕ Failed after " + dur + ": " + err.message, 1);
-      log("✕ Step " + (i+1) + "/" + steps.length + " (" + title + ") failed after " + dur + ": " + err.message, "err");
-      if($("#stopOnError").checked){ log("Flow stopped because of the error above.", "warn"); runCompleted++; break; }
+      if(isCrossOriginError(err)){
+        skipped++;
+        setStatus(i, "skipped", " Skipped");
+        updateStepLive(i, " Skipped — " + CROSS_ORIGIN_SKIP, 1);
+        log(" Step " + (i+1) + "/" + steps.length + " (" + title +
+            ") skipped — " + CROSS_ORIGIN_SKIP + ".", "warn");
+      }else{
+        failed++;
+        setStatus(i, "failed", "✕ Failed • " + dur);
+        updateStepLive(i, "✕ Failed after " + dur + ": " + err.message, 1);
+        log("✕ Step " + (i+1) + "/" + steps.length + " (" + title + ") failed after " + dur + ": " + err.message, "err");
+        if($("#stopOnError").checked){ log("Flow stopped because of the error above.", "warn"); runCompleted++; break; }
+      }
     }
     runCompleted++;
     setProgress(0);
