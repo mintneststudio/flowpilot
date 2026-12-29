@@ -482,18 +482,88 @@
   }
   @media(max-width:400px){main{padding-left:6px;padding-right:6px}}
   @media(prefers-reduced-motion:reduce){.app-screen{animation:none}.app-tab{transition:none}}
+
+  /* ===== Professional theme ===== */
+  :root{--bg:#f6f7f9;--panel:#ffffff;--ink:#111827;--muted:#5b6472;--line:#dde2ea;--brand:#1d4ed8;--brand-dark:#1e40af;--brand-soft:#eaf0fe;--ok:#15803d;--warn:#b45309;--err:#b91c1c;--radius:10px;--shadow:0 1px 2px rgba(16,24,40,.05)}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:14px 20px;gap:12px}
+  .logo{width:38px;height:38px;border-radius:9px;background:var(--brand);color:#fff;font-size:19px;font-weight:800;letter-spacing:0}
+  header h1{font-size:19px;font-weight:750;letter-spacing:-.01em}
+  main{max-width:920px;margin:0 auto}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:20px}
+  .panel h2{font-size:17px;font-weight:750;letter-spacing:-.01em;color:var(--ink);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .panel h3{font-size:14px;font-weight:700;color:var(--ink)}
+  .count{background:#eef1f6;color:#3f4a5a;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:650}
+  label{font-size:12px;font-weight:650;letter-spacing:.02em;text-transform:none;color:#3f4a5a}
+  input,select,textarea{border:1px solid #cbd3df;border-radius:9px;padding:11px 12px;font-size:15px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(29,78,216,.14)}
+  button{font-weight:650}
+  .btn,.btn-create,.btn-soft,.btn-ghost{min-height:46px;border-radius:9px;padding:11px 16px;font-size:14.5px;box-shadow:none;transition:background .12s,border-color .12s}
+  .btn-create{background:var(--brand);color:#fff;border:1px solid var(--brand)}
+  .btn-create:hover{background:var(--brand-dark)}
+  .btn-soft,.btn-ghost{background:#fff;color:#1f2937;border:1px solid #cbd3df}
+  .btn-soft:hover,.btn-ghost:hover{background:#f3f5f9;border-color:#aeb9ca}
+  .btn-soft.danger{color:var(--err);border-color:#e5c4c4;background:#fff}
+  .btn-soft.danger:hover{background:#fdf2f2}
+  .btn-run{background:var(--ok);color:#fff;border:1px solid var(--ok)}
+  .btn-run:hover{background:#166534}
+  .btn-stop{background:#fff;color:var(--err);border:1px solid #e5c4c4}
+  .btn-stop:not(:disabled):hover{background:#fdf2f2}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .source-box{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:16px}
+  .profile-card,.step{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:none}
+  .profile-card.active{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+  .chain-strip{background:#fbfcfd;border:1px solid var(--line);border-radius:10px}
+  .chain-box{background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:none}
+  .ip-pill,.data-pill{background:#f3f5f9;border:1px solid var(--line);color:var(--ink);border-radius:999px;font-weight:650}
+  .ip-pill button,.data-pill button{color:var(--brand)}
+  .data-pill button{background:#fff;border:1px solid #cbd3df}
+  .ip-warning{color:var(--warn)} .ip-new{color:var(--ok)}
+  .ip-history-box{background:#fbfcfd;border:1px solid var(--line);border-radius:10px}
+  .browser-bar{background:#f3f5f9;border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0}
+  .browser-bar .dot{display:none}
+  .preview-wrap{border:1px solid var(--line);border-radius:0 0 10px 10px;background:#fff}
+  .preview-owner{color:#3f4a5a;font-weight:650}
+  #log{background:#0f172a;color:#dbe4f0;border:1px solid #0f172a;border-radius:10px;font-size:12.5px;line-height:1.55}
+  .progress{background:#e5e9f0;border-radius:999px}
+  .progress i{background:var(--brand)}
+  .run-stat{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;box-shadow:none}
+  .app-tabs{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(16,24,40,.14);backdrop-filter:none;padding:6px}
+  .app-tab{min-height:52px;border-radius:10px;color:#5b6472;font-size:13px;font-weight:700}
+  .app-tab .tab-icon{display:none}
+  .app-tab:hover{background:#f3f5f9;color:var(--ink)}
+  .app-tab.active{background:var(--brand);color:#fff;box-shadow:none}
+  .tab-badge{background:#eef1f6;color:#3f4a5a;border:1px solid var(--line)}
+  .app-tab.active .tab-badge{background:rgba(255,255,255,.22);color:#fff;border-color:transparent}
+  .run-banner{background:#111827;color:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(16,24,40,.28)}
+  .toast{background:#111827;color:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(16,24,40,.25)}
+  footer{color:var(--muted)}
+  footer a{color:var(--brand);font-weight:650;text-decoration:none}
+  .switch i{background:#cbd3df}
+  .switch input:checked + i{background:var(--brand)}
+  @media(max-width:760px){
+    header{padding:12px 14px}
+    main{padding:12px 10px 20px}
+    .panel{padding:16px 14px;border-radius:12px}
+    .btn,.btn-create,.btn-soft,.btn-ghost{min-height:50px;font-size:15px}
+    input,select,textarea{font-size:16px;min-height:50px}
+    textarea{min-height:96px}
+    .app-tabs{border-radius:14px 14px 0 0}
+    .app-tab{min-height:56px;font-size:12.5px}
+  }
+
+  .panel h2,.count{text-transform:none}
+  .profile-card.active{box-shadow:none}
+  .profile-card.active{background:#fff}
+  .run-chain-summary{background:#f8fafc;border:1px solid var(--line);color:var(--ink);border-radius:10px}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">⚙️</div>
+  <div class="logo">F</div>
   <div>
     <h1>FlowPilot</h1>
-    <p>Profiles • Setups • Run • Proxy • View Panel</p>
-  </div>
-  <div class="header-actions">
-    <button class="btn btn-ghost" id="btnSample">✨ Sample flow</button>
   </div>
 </header>
 
@@ -501,21 +571,20 @@
   <!-- App screen: Profiles -->
   <section class="panel profiles-panel app-screen" id="profilesPanel" data-screen="profiles" aria-label="Profiles">
     <div class="profiles-head">
-      <h2>👤 Profiles <span class="count" id="profileCount">1 profile</span></h2>
+      <h2> Profiles <span class="count" id="profileCount">1 profile</span></h2>
     </div>
     <div class="create-row">
       <div class="create-field">
         <label for="createCount">How many profiles?</label>
         <input type="number" id="createCount" value="5" min="1" max="100" step="1" inputmode="numeric">
       </div>
-      <button class="btn-create" id="btnCreateProfiles">＋ Create profiles</button>
-      <p class="create-note">Type a number and press <b>Create profiles</b> — you will have that many profiles in total, auto-connected in order <b>1 ➜ 2 ➜ 3</b>. If the open profile already has a setup, the new profiles copy it, so every profile is ready to run. Only 5 profiles show at a time — use <b>View all</b> to see the rest.</p>
+      <button class="btn-create" id="btnCreateProfiles">+ Create profiles</button>
     </div>
     <div class="profiles-actions" style="margin:0 0 13px">
-      <button class="btn-soft" id="btnNewProfile">＋ New profile</button>
-      <button class="btn-soft" id="btnDuplicateProfile">⧉ Duplicate profile</button>
-      <button class="btn-soft" id="btnAutoConnect">🔗 Auto-connect all</button>
-      <button class="btn-soft danger" id="btnDeleteAllProfiles">🗑 Delete all profiles</button>
+      <button class="btn-soft" id="btnNewProfile">+ New profile</button>
+      <button class="btn-soft" id="btnDuplicateProfile"> Duplicate profile</button>
+      <button class="btn-soft" id="btnAutoConnect"> Auto-connect all</button>
+      <button class="btn-soft danger" id="btnDeleteAllProfiles"> Delete all profiles</button>
     </div>
     <div class="chain-strip" id="chainStrip" aria-live="polite"></div>
     <div class="profile-list" id="profileList"></div>
@@ -523,32 +592,28 @@
       <button class="btn-soft" id="btnToggleProfiles" type="button">View all</button>
       <span class="showing-text" id="profilesShowing"></span>
     </div>
-    <p class="profiles-note">Each profile saves its own setup, traffic source, run settings <b>and its own preview page</b> automatically — open a profile and its page comes back. The strip above always shows the chain order <b>1 → 2 → 3</b>: green pulsing = running now, ✓ = done, ⏳ = waiting. Then open the <b>▶ Run</b> tab to run the linked chain or all profiles. <b>Delete all profiles</b> removes every profile except the one open now.</p>
   </section>
 
   <!-- App screen: Setups -->
   <section class="panel app-screen" id="setupPanel" data-screen="setups" aria-label="Setups" hidden>
-    <h2>🧩 Setups <span class="count" id="stepCount">0 steps</span></h2>
-    <p class="screen-intro">Build the setup for the <b>open profile</b>. Add one setup, then the next under it — they run top to bottom from the <b>▶ Run</b> tab.</p>
-    <label for="setupSelect">Choose a setup to add</label>
+    <h2> Setups <span class="count" id="stepCount">0 steps</span></h2>
+    <label for="setupSelect">Add setup</label>
     <select id="setupSelect" class="setup-select">
-      <option value="">＋ Add a setup…</option>
-      <option value="open">🌐 Open Website — load a URL in the preview</option>
-      <option value="wait">⏱️ Wait — pause for a few seconds</option>
-      <option value="scroll">🖱️ Scroll — scroll to a % of the page</option>
-      <option value="click">👆 Click Element — click by CSS selector or text</option>
-      <option value="js">💻 Run JavaScript — execute custom code</option>
-      <option value="reload">🔄 Auto Reload Page — reload every X seconds, any website</option>
+      <option value="">+ Add a setup…</option>
+      <option value="open"> Open Website</option>
+      <option value="wait"> Wait</option>
+      <option value="scroll"> Scroll</option>
+      <option value="click"> Click Element</option>
+      <option value="js"> Run JavaScript</option>
+      <option value="reload"> Auto Reload Page</option>
     </select>
-    <p class="setup-hint">Pick a setup from the dropdown — it appears below. Pick the next one the same way: the second and third connect under it in order <b>1 → 2 → 3</b> and run top to bottom for the open profile. Your setup is saved automatically in this browser.</p>
     <div class="source-box">
-      <h3>📣 Traffic source</h3>
-      <p>Choose the traffic source. FlowPilot can open the source website first, then go to the target website, and it also adds UTM tags automatically on every open and reload.</p>
+      <h3> Traffic source</h3>
       <div class="source-fields">
         <div>
           <label for="trafficSource">Source</label>
           <select id="trafficSource">
-            <option value="direct">Direct (no source tag)</option>
+            <option value="direct">Direct</option>
             <option value="google">Google</option>
             <option value="facebook">Facebook</option>
             <option value="instagram">Instagram</option>
@@ -565,38 +630,27 @@
           <input id="utmCampaign" value="flowpilot" placeholder="flowpilot" autocomplete="off">
         </div>
         <div class="full" id="customSourceWrap" hidden>
-          <label for="customSource">Custom source name or website</label>
-          <input id="customSource" placeholder="e.g. example.com, newsletter, partner-site" autocomplete="off">
+          <label for="customSource">Custom source</label>
+          <input id="customSource" placeholder="example.com" autocomplete="off">
         </div>
         <div>
           <label>&nbsp;</label>
-          <label class="check"><input type="checkbox" id="viaSource" checked> Open source website first, then target</label>
+          <label class="check"><input type="checkbox" id="viaSource" checked> Open source first</label>
         </div>
         <div>
-          <label for="viaDelay">Stay on source website (seconds)</label>
+          <label for="viaDelay">Stay (seconds)</label>
           <input type="number" id="viaDelay" value="2" min="0" max="30" step="0.5">
         </div>
       </div>
       <div class="source-preview" id="sourcePreview"></div>
-      <p class="source-note">
-        <b>How the source shows:</b> with the route above on, FlowPilot first opens the
-        source website (for example facebook.com or google.com), waits, and then goes to
-        the target website. Where the browser allows it, the target may see the source
-        domain in the referrer. But not every website shows a referrer: some show only a
-        domain, some show none, and because FlowPilot triggers the move, some browsers
-        still report FlowPilot itself. Source websites may also refuse to load inside the
-        preview frame. The <b>UTM tags</b> (<b>utm_source</b>, <b>utm_medium</b>,
-        <b>utm_campaign</b>) are added every time, so the chosen source always appears in
-        the website’s analytics (for example Google Analytics) and server logs.
-      </p>
     </div>
     <div id="steps"></div>
     <div class="side-actions">
-      <button class="btn-soft" id="btnCopySetupAll">📋 Copy this setup to all profiles</button>
-      <button class="btn-soft" id="btnExport">⬇ Export JSON</button>
-      <button class="btn-soft" id="btnImport">⬆ Import JSON</button>
-      <button class="btn-soft" id="btnDuplicateAll">⧉ Duplicate flow</button>
-      <button class="btn-soft danger" id="btnClear">🗑 Clear all</button>
+      <button class="btn-soft" id="btnCopySetupAll"> Copy this setup to all profiles</button>
+      <button class="btn-soft" id="btnExport"> Export JSON</button>
+      <button class="btn-soft" id="btnImport"> Import JSON</button>
+      <button class="btn-soft" id="btnDuplicateAll"> Duplicate flow</button>
+      <button class="btn-soft danger" id="btnClear"> Clear all</button>
     </div>
     <input type="file" id="fileImport" accept=".json,application/json" hidden>
   </section>
@@ -604,15 +658,14 @@
   <!-- App screen: Run -->
   <section class="panel run-panel app-screen" id="runPanel" data-screen="run" aria-label="Run" hidden>
     <h2>▶ Run <span class="count" id="runStateBadge">Ready</span></h2>
-    <p class="screen-intro">Run the <b>open profile</b>, its <b>linked chain</b>, or <b>all profiles</b>. Progress and the run log stay here; the page itself is in the <b>👁 View Panel</b>.</p>
     <div class="run-summary" id="runSummary" aria-live="polite"></div>
     <div class="run-chain-summary" id="runChainSummary" aria-live="polite"></div>
     <div class="run-controls">
       <button class="btn btn-run" id="btnRun">▶ Run current profile</button>
       <button class="btn btn-stop" id="btnStop" disabled>■ Stop</button>
-      <button class="btn-soft" id="btnRunChain">🔗 Run linked chain</button>
+      <button class="btn-soft" id="btnRunChain"> Run linked chain</button>
       <button class="btn-soft" id="btnRunAllProfiles">▶ Run all profiles</button>
-      <button class="btn-soft" id="btnOpenView" type="button">👁 Open View Panel</button>
+      <button class="btn-soft" id="btnOpenView" type="button"> Open View Panel</button>
     </div>
     <div class="progress-label" id="progressLabel"></div>
     <div class="progress" id="progress"><i></i></div>
@@ -634,16 +687,14 @@
 
   <!-- App screen: Proxy -->
   <section class="panel app-screen" id="proxyPanel" data-screen="proxy" aria-label="Proxy" hidden>
-    <h2>🌐 Proxy</h2>
-    <p class="screen-intro">Your <b>IP</b>, <b>data use (MB)</b> and <b>har profile ka proxy setup</b> — sab yahin hai.</p>
+    <h2> Proxy</h2>
     <div class="source-box">
-      <h3>🌐 Your IP</h3>
-      <p><span class="ip-pill" id="ipInfo" title="Your public IP address and country, as websites see it">🌍 Detecting your IP…</span></p>
+      <h3> Your IP</h3>
+      <p><span class="ip-pill" id="ipInfo" title="Your IP"> Detecting your IP…</span></p>
       <div class="setting-row">
         <div class="setting-text">
           <b>Save IP &amp; Same IP warning</b>
-          <span>When ON, your IP is saved in this browser, IP history is kept, and a warning shows if the same IP comes again. When OFF, your IP is only shown — it is not saved and no warning appears.</span>
-          <div class="setting-state on" id="settingIPState">● ON — IP will be saved</div>
+          <div class="setting-state on" id="settingIPState">● ON</div>
         </div>
         <label class="switch" aria-label="Save IP and Same IP warning">
           <input type="checkbox" id="settingIPSave" checked>
@@ -652,21 +703,19 @@
       </div>
       <div class="ip-history-box">
         <details id="ipHistoryDetails">
-          <summary>🌐 IP history <span class="count" id="ipHistoryCount">0</span></summary>
-          <p>Your IP is saved in this browser every time the tool opens. If it is the same IP as last time, a <b>Same IP</b> warning shows above. New IPs are saved automatically.</p>
+          <summary> IP history <span class="count" id="ipHistoryCount">0</span></summary>
           <div id="ipHistoryList"></div>
           <button class="btn-soft" id="btnClearIPHistory" type="button">Clear IP history</button>
         </details>
       </div>
     </div>
     <div class="source-box">
-      <h3>📶 Data used</h3>
-      <p><span class="data-pill" id="dataUsage" title="Data used by pages loaded inside FlowPilot. Browser-measured where the site allows it; cross-origin pages that hide their size are counted as an estimate (≈)."><span id="dataUsageText">📶 Data used: 0.00 MB</span><button id="btnResetData" title="Reset the data counter for all profiles" aria-label="Reset data counter">Reset</button></span></p>
+      <h3> Data used</h3>
+      <p><span class="data-pill" id="dataUsage" title="Data used"><span id="dataUsageText"> Data used: 0.00 MB</span><button id="btnResetData" title="Reset" aria-label="Reset data counter">Reset</button></span></p>
       <div id="proxyDataList"></div>
     </div>
     <div class="source-box">
-      <h3>🛡️ Profile proxy setup</h3>
-      <p class="source-note"><b>Note:</b> website ke andar browser proxy apply karne ki ijazat nahi deta, is liye web version mein page aap ki apni IP par chalta hai. Ye setup har profile ke sath save hota hai — <b>FlowPilot app</b> mein yehi proxy asal mein chalega, har profile apni IP par.</p>
+      <h3> Proxy setup</h3>
       <div class="fields">
         <div class="full"><label for="proxyProfileSel">Profile</label>
           <select id="proxyProfileSel"></select></div>
@@ -690,54 +739,35 @@
 
   <!-- App screen: View Panel -->
   <section class="panel col-preview view-panel app-screen" id="viewPanel" data-screen="view" aria-label="View Panel" hidden>
-    <h2>👁 View Panel</h2>
-    <p class="screen-intro">This is the <b>open profile’s own page</b>. Start or stop the run from the <b>▶ Run</b> tab, then come here to watch the page.</p>
-    <div class="preview-owner" id="previewOwner" aria-live="polite">👁 Preview page</div>
+    <h2> View Panel</h2>
+    <div class="preview-owner" id="previewOwner" aria-live="polite"> Preview page</div>
     <div class="browser-bar">
       <span class="dot" style="background:#f87171"></span>
       <span class="dot" style="background:#fbbf24"></span>
       <span class="dot" style="background:#34d399"></span>
-      <span class="addr" id="addrBar">about:blank — no page loaded yet</span>
+      <span class="addr" id="addrBar">about:blank</span>
     </div>
     <div class="preview-wrap">
       <iframe id="preview" title="Automation preview" scrolling="yes" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
       <div id="reloadCountdown"></div>
     </div>
-    <p class="preview-note">
-      <b>Browser security note:</b> opening, waiting, scrolling and <b>Auto Reload</b> work on
-      other websites too — Auto Reload resets the preview frame from outside, so no script
-      needs to run inside the page. A countdown badge on the preview shows the seconds left
-      before each reload, and Auto Reload keeps running even when this tab is in the
-      background (its timer runs in a Web Worker, which browsers do not slow down).
-      Click and JavaScript steps can only control pages on the <b>same origin</b> as this tool
-      (your own pages, local files served together, or pages you build here) — browsers block
-      scripts from reaching inside other websites. Some sites also refuse to load in a frame;
-      use “Open in new tab” for those.
-      <b>Data counter:</b> the 📶 MB counter beside your IP counts pages loaded inside this
-      preview. Where the browser reports real transfer sizes (same-origin pages) it uses those
-      actual bytes; other websites hide their size from this page, so those loads are counted
-      as an <b>estimate (≈)</b> — based on a previous measured load from the same site when
-      available, otherwise about 1.5 MB for a first load and less for cached reloads.
-      Each profile card shows its own data use.
-    </p>
 
   </section>
 </main>
 
 <footer>
-  FlowPilot runs in your browser and your flows stay on this device. The IP shown above is looked up from a free IP service. Only automate sites you own or have permission to test.
-  <div class="footer-links"><a href="blog/">📝 Blog</a></div>
+  <div class="footer-links"><a href="blog/"> Blog</a></div>
 </footer>
 <nav class="app-tabs" aria-label="FlowPilot screens">
-  <button class="app-tab active" type="button" data-tab="profiles" aria-controls="profilesPanel" aria-selected="true"><span class="tab-badge" id="tabProfilesBadge">1</span><span class="tab-icon">👤</span><span>Profiles</span></button>
-  <button class="app-tab" type="button" data-tab="setups" aria-controls="setupPanel" aria-selected="false"><span class="tab-badge" id="tabSetupsBadge">0</span><span class="tab-icon">🧩</span><span>Setups</span></button>
-  <button class="app-tab" type="button" data-tab="run" aria-controls="runPanel" aria-selected="false"><span class="tab-badge" id="tabRunBadge" hidden>▶</span><span class="tab-icon">▶️</span><span>Run</span></button>
-  <button class="app-tab" type="button" data-tab="proxy" aria-controls="proxyPanel" aria-selected="false"><span class="tab-icon">🌐</span><span>Proxy</span></button>
-  <button class="app-tab" type="button" data-tab="view" aria-controls="viewPanel" aria-selected="false"><span class="tab-badge" id="tabViewBadge" hidden>●</span><span class="tab-icon">👁</span><span>View Panel</span></button>
+  <button class="app-tab active" type="button" data-tab="profiles" aria-controls="profilesPanel" aria-selected="true"><span class="tab-badge" id="tabProfilesBadge">1</span><span>Profiles</span></button>
+  <button class="app-tab" type="button" data-tab="setups" aria-controls="setupPanel" aria-selected="false"><span class="tab-badge" id="tabSetupsBadge">0</span><span>Setups</span></button>
+  <button class="app-tab" type="button" data-tab="run" aria-controls="runPanel" aria-selected="false"><span class="tab-badge" id="tabRunBadge" hidden>▶</span><span>Run</span></button>
+  <button class="app-tab" type="button" data-tab="proxy" aria-controls="proxyPanel" aria-selected="false"><span>Proxy</span></button>
+  <button class="app-tab" type="button" data-tab="view" aria-controls="viewPanel" aria-selected="false"><span class="tab-badge" id="tabViewBadge" hidden>●</span><span>View Panel</span></button>
 </nav>
 <div class="run-banner" id="runBanner" aria-live="polite">
   <div class="run-banner-top">
-    <div class="run-banner-text" id="runBannerText">👤 Ready</div>
+    <div class="run-banner-text" id="runBannerText"> Ready</div>
     <button id="btnDockRun" type="button">▶ Run</button>
     <button id="btnBannerStop" type="button" disabled>■ Stop</button>
   </div>
@@ -749,31 +779,31 @@
 "use strict";
 /* ============================== State ============================== */
 const STEP_DEFS = {
-  open:  { title:"Open Website",    icon:"🌐" },
-  wait:  { title:"Wait",            icon:"⏱️" },
-  scroll:{ title:"Scroll",          icon:"🖱️" },
-  click: { title:"Click Element",   icon:"👆" },
-  js:    { title:"Run JavaScript",  icon:"💻" },
-  reload:{ title:"Auto Reload Page",icon:"🔄" }
+  open: { title:"Open Website", icon:"" },
+  wait: { title:"Wait", icon:"" },
+  scroll:{ title:"Scroll", icon:"" },
+  click: { title:"Click Element", icon:"" },
+  js: { title:"Run JavaScript", icon:"" },
+  reload:{ title:"Auto Reload Page",icon:"" }
 };
 const DEFAULTS = {
-  open:  () => ({ url:"https://example.com", target:"preview", waitLoad:true }),
-  wait:  () => ({ seconds:2 }),
+  open: () => ({ url:"https://example.com", target:"preview", waitLoad:true }),
+  wait: () => ({ seconds:2 }),
   scroll:() => ({ percent:50, smooth:true }),
   click: () => ({ selector:"", text:"" }),
-  js:    () => ({ code:"// Runs inside the preview page (same-origin only)\ndocument.title;" }),
+  js: () => ({ code:"// Runs inside the preview page (same-origin only)\ndocument.title;" }),
   reload:() => ({ url:"", seconds:5, mode:"until", times:10 })
 };
 /* Auto add: fills this auto reload script into a JavaScript step. */
 const AUTO_RELOAD_SCRIPT = [
   "(async function () {",
-  "  const DELAY_MS = 5000;",
-  "  function scheduleReload() {",
-  "    console.log(\"Page loaded. Reloading in \" + (DELAY_MS / 1000) + \"s...\");",
-  "    setTimeout(() => { window.location.reload(); }, DELAY_MS);",
-  "  }",
-  "  if (document.readyState === \"complete\") scheduleReload();",
-  "  else window.addEventListener(\"load\", scheduleReload, { once: true });",
+  " const DELAY_MS = 5000;",
+  " function scheduleReload() {",
+  " console.log(\"Page loaded. Reloading in \" + (DELAY_MS / 1000) + \"s...\");",
+  " setTimeout(() => { window.location.reload(); }, DELAY_MS);",
+  " }",
+  " if (document.readyState === \"complete\") scheduleReload();",
+  " else window.addEventListener(\"load\", scheduleReload, { once: true });",
   "})();"
 ].join("\n");
 
@@ -787,16 +817,16 @@ let pendingScrollPercent = null; /* scroll asked while View Panel hidden */
    referrer, so the chosen source is carried in standard UTM parameters,
    which analytics tools and server logs can read. */
 const SOURCE_DEFS = {
-  direct:   { label:"Direct",      source:"",          medium:"",         url:"" },
-  google:   { label:"Google",      source:"google",    medium:"organic",  url:"https://www.google.com/" },
-  facebook: { label:"Facebook",    source:"facebook",  medium:"social",   url:"https://www.facebook.com/" },
-  instagram:{ label:"Instagram",   source:"instagram", medium:"social",   url:"https://www.instagram.com/" },
-  tiktok:   { label:"TikTok",      source:"tiktok",    medium:"social",   url:"https://www.tiktok.com/" },
-  youtube:  { label:"YouTube",     source:"youtube",   medium:"social",   url:"https://www.youtube.com/" },
-  twitter:  { label:"Twitter / X", source:"twitter",   medium:"social",   url:"https://x.com/" },
-  pinterest:{ label:"Pinterest",   source:"pinterest", medium:"social",   url:"https://www.pinterest.com/" },
-  whatsapp: { label:"WhatsApp",    source:"whatsapp",  medium:"social",   url:"https://www.whatsapp.com/" },
-  custom:   { label:"Custom",      source:"",          medium:"referral", url:"" }
+  direct: { label:"Direct", source:"", medium:"", url:"" },
+  google: { label:"Google", source:"google", medium:"organic", url:"https://www.google.com/" },
+  facebook: { label:"Facebook", source:"facebook", medium:"social", url:"https://www.facebook.com/" },
+  instagram:{ label:"Instagram", source:"instagram", medium:"social", url:"https://www.instagram.com/" },
+  tiktok: { label:"TikTok", source:"tiktok", medium:"social", url:"https://www.tiktok.com/" },
+  youtube: { label:"YouTube", source:"youtube", medium:"social", url:"https://www.youtube.com/" },
+  twitter: { label:"Twitter / X", source:"twitter", medium:"social", url:"https://x.com/" },
+  pinterest:{ label:"Pinterest", source:"pinterest", medium:"social", url:"https://www.pinterest.com/" },
+  whatsapp: { label:"WhatsApp", source:"whatsapp", medium:"social", url:"https://www.whatsapp.com/" },
+  custom: { label:"Custom", source:"", medium:"referral", url:"" }
 };
 let trafficSourceSettings = loadTrafficSourceSettings();
 function loadTrafficSourceSettings(){
@@ -820,8 +850,8 @@ function saveTrafficSourceSettings(){
 }
 
 /* ============================== Profiles ==============================
-   A profile owns its flow steps, traffic source and run settings.
-   The editor globals (steps / trafficSourceSettings) always mirror the
+ A profile owns its flow steps, traffic source and run settings.
+ The editor globals (steps / trafficSourceSettings) always mirror the
    active profile, so every existing editor action saves into it. */
 let profiles = [], activeProfileId = null, sequenceRunning = false;
 /* Live run visibility: which profile is running right now, the queue
@@ -859,7 +889,7 @@ function makeProfile(name, source){
 function activeProfile(){ return profiles.find(p => p.id === activeProfileId) || profiles[0] || null; }
 function saveProfiles(){
   try{ localStorage.setItem("flowpilot-profiles-v1",
-    JSON.stringify({ activeProfileId, profiles })); }catch(e){}
+ JSON.stringify({ activeProfileId, profiles })); }catch(e){}
 }
 function syncActiveProfile(renderList = true){
   const p = activeProfile(); if(!p) return;
@@ -931,7 +961,7 @@ function switchProfile(id, announce = true){
   applyProfile(p);
   render(); renderTrafficSource(); renderProfiles();
   if(announce){ toast("Profile opened: " + p.name);
-    log("👤 Profile opened: " + p.name + " (" + steps.length + " step(s))" +
+    log(" Profile opened: " + p.name + " (" + steps.length + " step(s))" +
         (currentBaseURL ? " — its page is back in the preview: " + currentBaseURL
                         : " — preview is blank, this profile has no page yet") + ".", "info"); }
   return true;
@@ -953,9 +983,9 @@ function autoConnectAllProfiles(announce = false){
   saveProfiles(); renderProfiles();
   if(announce){
     if(profiles.length > 1){
-      log("🔗 Auto-connected " + profiles.length + " profiles in order: " +
-          profiles.map((p, i) => (i + 1) + " " + p.name).join(" ➜ ") + ".", "ok");
-      toast("Chain connected: 1 ➜ 2 ➜ " + profiles.length);
+      log(" Auto-connected " + profiles.length + " profiles in order: " +
+          profiles.map((p, i) => (i + 1) + " " + p.name).join(" ") + ".", "ok");
+      toast("Chain connected: 1  2  " + profiles.length);
     }else{
       toast("Only one profile — nothing to connect yet");
     }
@@ -968,7 +998,7 @@ function duplicateProfile(source, switchToCopy = false){
   const at = profiles.findIndex(p => p.id === source.id);
   profiles.splice(at + 1, 0, copy);
   autoConnectAllProfiles(false);
-  log("⧉ Profile duplicated: " + source.name + " → " + copy.name +
+  log(" Profile duplicated: " + source.name + " → " + copy.name +
       " — chain auto-connected in order.", "ok");
   toast("Profile copied: " + copy.name);
   if(switchToCopy) switchProfile(copy.id, false);
@@ -989,8 +1019,8 @@ function profileStateOf(p){
   return String(p.status || "Ready").toLowerCase();
 }
 function stateIcon(state){
-  return { running:"▶ RUNNING", done:"✓ Done", waiting:"⏳ Waiting",
-           failed:"✕ Failed", stopped:"■ Stopped", skipped:"⏭ Skipped",
+  return { running:"▶ RUNNING", done:"✓ Done", waiting:" Waiting",
+           failed:"✕ Failed", stopped:"■ Stopped", skipped:" Skipped",
            ready:"○ Ready" }[state] || state;
 }
 function chainOrderMap(){
@@ -1040,12 +1070,12 @@ function renderChainStrip(){
       ["done","failed","stopped","skipped"].includes(sequenceState.states[id])).length;
     if(sequenceState.finished){
       cls = "finished";
-      title = "🔗 " + sequenceState.label + " finished — " + doneCount +
+      title = " " + sequenceState.label + " finished — " + doneCount +
               " of " + ids.length + " profile(s) ran";
     }else{
       cls = "running";
       const cur = profiles.find(p => p.id === runningProfileId);
-      title = "🔗 " + sequenceState.label + " running — profile " +
+      title = " " + sequenceState.label + " running — profile " +
               (sequenceState.index + 1) + " of " + ids.length +
               (cur ? ": " + cur.name : "");
     }
@@ -1054,7 +1084,7 @@ function renderChainStrip(){
       '<div class="chain-flow">' + ids.map((id,i) => {
         const p = profiles.find(x => x.id === id); if(!p) return "";
         const st = profileStateOf(p);
-        return (i ? '<span class="chain-arrow">➜</span>' : "") +
+        return (i ? '<span class="chain-arrow"></span>' : "") +
           '<button type="button" class="chain-box state-' + st + '" data-chain-open="' +
           esc(p.id) + '" ' + (busy ? "disabled" : "") + ">" +
           '<span class="chain-num">' + (i+1) + "</span><b>" + esc(p.name) + "</b>" +
@@ -1067,12 +1097,12 @@ function renderChainStrip(){
   ids = activeChain();
   strip.className = "chain-strip";
   if(ids.length > 1){
-    title = "🔗 Chain order — Run linked chain will run these one after another:";
+    title = " Chain";
     strip.innerHTML = '<div class="chain-strip-title">' + esc(title) + "</div>" +
       '<div class="chain-flow">' + ids.map((id,i) => {
         const p = profiles.find(x => x.id === id); if(!p) return "";
         const st = profileStateOf(p);
-        return (i ? '<span class="chain-arrow">➜</span>' : "") +
+        return (i ? '<span class="chain-arrow"></span>' : "") +
           '<button type="button" class="chain-box state-' + st + '" data-chain-open="' +
           esc(p.id) + '" ' + (busy ? "disabled" : "") + ">" +
           '<span class="chain-num">' + (i+1) + "</span><b>" + esc(p.name) + "</b>" +
@@ -1080,11 +1110,7 @@ function renderChainStrip(){
           "</span></button>";
       }).join("") + "</div>";
   }else{
-    strip.innerHTML = '<div class="chain-strip-title">🔗 No chain yet</div>' +
-      '<div class="chain-hint">Profiles are not connected. Press ' +
-      "<b>🔗 Auto-connect all</b> above to link them in order 1 ➜ 2 ➜ 3 with one " +
-      "click (new and bulk-duplicated profiles connect automatically), then " +
-      "open the <b>▶ Run</b> tab and press <b>Run linked chain</b>.</div>";
+    strip.innerHTML = '<div class="chain-strip-title"> No chain</div>';
   }
 }
 function updatePreviewOwner(){
@@ -1094,15 +1120,9 @@ function updatePreviewOwner(){
   el.className = "preview-owner" + (isRunning ? " running" : "");
   el.innerHTML = (isRunning
       ? "▶ RUNNING NOW: " + esc(p.name)
-      : "👁 Preview page of: " + esc(p.name)) +
-    "<small>" + (currentBaseURL ? esc(currentBaseURL)
-                                 : "no page opened yet in this profile") + "</small>";
+      : " " + esc(p.name)) +
+    "<small>" + (currentBaseURL ? esc(currentBaseURL) : "") + "</small>";
 }
-
-/* ============================== App screens ==============================
-   One screen at a time, like a mobile app:
-   Profiles -> Setups -> Run -> View Panel. Switching only shows/hides
-   sections; every control keeps its ID and behaviour. */
 const APP_SCREENS = ["profiles", "setups", "run", "proxy", "view"];
 let activeScreen = "profiles";
 function showScreen(name, options = {}){
@@ -1154,7 +1174,7 @@ function renderAppChrome(){
   const chainText = chainIds.map((id, i) => {
     const p = profiles.find(x => x.id === id);
     return p ? (i + 1) + " " + p.name + " (" + stateIcon(profileStateOf(p)) + ")" : "";
-  }).filter(Boolean).join(" ➜ ");
+  }).filter(Boolean).join(" ");
   if(stateBadge) stateBadge.textContent = busy
     ? "Running • " + lastRunPct + "%"
     : (current ? String(current.status || "Ready") : "Ready");
@@ -1170,10 +1190,10 @@ function renderAppChrome(){
         : "No proxy — own IP") + '</b></div>';
   chainSummary.innerHTML = busy
     ? "▶ <b>" + esc(lastRunLabel || "Running…") + "</b> • " + lastRunPct + "%" +
-      (chainText ? "<br>🔗 " + esc(chainText) : "")
+      (chainText ? "<br> " + esc(chainText) : "")
     : chainIds.length > 1
-      ? "🔗 Linked chain ready: <b>" + esc(chainText) + "</b>"
-      : "🔗 No linked chain yet — connect profiles in the <b>👤 Profiles</b> tab, or run the open profile here.";
+      ? " <b>" + esc(chainText) + "</b>"
+      : " No chain";
 }
 function updateRunUI(){
   /* Compact sticky dock + header Run/Stop: pressing Run is impossible
@@ -1210,7 +1230,7 @@ function updateRunUI(){
   }else{
     const p = activeProfile();
     const chain = activeChain();
-    if(text) text.textContent = "👤 " + (p ? p.name : "No profile") + " ready" +
+    if(text) text.textContent = " " + (p ? p.name : "No profile") + " ready" +
       (chain.length > 1 ? " • chain of " + chain.length : "");
     if(fill) fill.style.width = "0%";
   }
@@ -1269,9 +1289,9 @@ function renderProfiles(){
         <div class="profile-progress-bar"><i style="width:${state === "running" ? lastRunPct : state === "done" ? 100 : 0}%"></i></div>
         <div class="profile-run-line">${state === "running" ? "▶ " + esc(lastRunLabel || "Running…") + " • " + lastRunPct + "%" : state === "done" ? "✓ Finished" : ""}</div>
       </div>
-      <div class="profile-page">👁 Own page: ${page ? "<b>" + esc(page) + "</b>" : "none opened yet"}</div>
+      <div class="profile-page"> Own page: ${page ? "<b>" + esc(page) + "</b>" : "none opened yet"}</div>
       ${next
-        ? `<div class="profile-next linked"><span class="arrow">➜</span><span>Next after this: ${esc(next.name)}${ord ? " (chain " + (ord.num + 1) + ")" : ""}</span></div>`
+        ? `<div class="profile-next linked"><span class="arrow"></span><span>Next after this: ${esc(next.name)}${ord ? " (chain " + (ord.num + 1) + ")" : ""}</span></div>`
         : `<div class="profile-next unlinked"><span class="arrow">■</span><span>Not connected — end of chain${prevs.length ? " • runs after " + esc(prevs.map(x => x.name).join(", ")) : ""}</span></div>`}
       <div class="profile-link">
         <label>Then run</label>
@@ -1309,7 +1329,7 @@ function utmValue(value){
 }
 function customSourceURL(value){
   /* A custom source can also be a website: "example.com" or a full URL.
-     A plain name like "newsletter" has no website to open first. */
+ A plain name like "newsletter" has no website to open first. */
   const raw = String(value || "").trim();
   if(!raw || /\s/.test(raw)) return "";
   try{
@@ -1339,7 +1359,7 @@ function selectedTrafficSource(){
 }
 function viaRouteFor(targetURL){
   /* Returns the source website to open first, or "" for a direct load.
-     Skipped when the target already is the source website. */
+ Skipped when the target already is the source website. */
   const selected = selectedTrafficSource();
   if(!selected || !selected.viaEnabled || !selected.viaURL) return null;
   try{
@@ -1361,18 +1381,8 @@ function applyTrafficSource(url){
 }
 function trafficSourceText(){
   const selected = selectedTrafficSource();
-  if(!selected){
-    return trafficSourceSettings.source === "custom"
-      ? "Custom source is empty — no UTM tags will be added yet."
-      : "Direct — no UTM tags will be added.";
-  }
-  const route = selected.viaEnabled && selected.viaURL
-    ? "Route: " + selected.viaURL + " → target website. "
-    : selected.viaEnabled
-      ? "Route: UTM only (this custom source is not a website/domain). "
-      : "Route: direct to target (source-website step is off). ";
-  return route + "Added to every open/reload: ?utm_source=" + selected.source +
-         "&utm_medium=" + selected.medium +
+  if(!selected) return "Direct";
+  return "?utm_source=" + selected.source + "&utm_medium=" + selected.medium +
          "&utm_campaign=" + selected.campaign;
 }
 function renderTrafficSource(){
@@ -1402,8 +1412,8 @@ function save(){
 function load(){ try{ const s = JSON.parse(localStorage.getItem("flowpilot-steps")); return Array.isArray(s) ? s : null; }catch(e){ return null; } }
 function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 /* ============================== Data usage (MB) ==============================
-   Counts data for pages loaded inside the preview, per profile + total.
-   Honesty rules:
+ Counts data for pages loaded inside the preview, per profile + total.
+ Honesty rules:
    - Same-origin pages: the browser lets us read the page's own resource
      timeline, so we sum real transferSize bytes (actual network bytes,
      headers included; encodedBodySize when transferSize is unavailable).
@@ -1414,8 +1424,8 @@ function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","
      a previous measured average for the same site when we have one,
      otherwise ~1.5 MB for a first load and ~35% of that for repeat loads
      of the same site (browser cache serves most subresources on reload).
-     If the browser does report a document size, it raises the floor.
-   Counters live on each profile (saved in localStorage), so the total
+ If the browser does report a document size, it raises the floor.
+ Counters live on each profile (saved in localStorage), so the total
    beside the IP is simply the sum of all profiles. Reset zeroes all. */
 const DATA_ESTIMATE_KEY = "flowpilot-data-estimates-v1";
 const DATA_DEFAULT_ESTIMATE = 1500000; /* ~1.5 MB typical first page load */
@@ -1441,7 +1451,7 @@ function updateDataUsageUI(){
   let total = 0, estimated = 0;
   profiles.forEach(p => { total += dataNum(p.dataBytes); estimated += dataNum(p.dataEstimatedBytes); });
   const el = document.querySelector("#dataUsageText");
-  if(el) el.textContent = "📶 Data used: " + (estimated > 0 ? "≈ " : "") + formatMB(total) +
+  if(el) el.textContent = " Data used: " + (estimated > 0 ? "≈ " : "") + formatMB(total) +
     (estimated > 0 ? (estimated >= total ? " (estimated)" : " (part estimated)") : "");
   renderProxyDataList();
 }
@@ -1485,7 +1495,7 @@ function applyDataSession(session, totalBytes, estimatedBytes){
   if(p){
     p.dataBytes = Math.max(0, dataNum(p.dataBytes) + delta);
     p.dataEstimatedBytes = Math.min(p.dataBytes,
-      Math.max(0, dataNum(p.dataEstimatedBytes) + estDelta));
+ Math.max(0, dataNum(p.dataEstimatedBytes) + estDelta));
     saveProfiles();
   }
   updateDataUsageUI();
@@ -1531,7 +1541,7 @@ function pollDataSession(session){
     applyDataSession(session, total, Math.max(1, total - measured));
   }
   if(session.loadSeen && !session.learnedSaved && measured > 0 &&
-     Date.now() - session.loadAt > 1500){
+ Date.now() - session.loadAt > 1500){
     session.learnedSaved = true;
     if(session.fullMeasured) rememberMeasured(session.origin, measured);
   }
@@ -1625,7 +1635,7 @@ document.querySelector("#btnResetData")?.addEventListener("click", () => {
   saveProfiles();
   updateDataUsageUI();
   toast("Data counter reset");
-  log("📶 Data counter reset to 0.00 MB for all profiles.", "info");
+  log(" Data counter reset to 0.00 MB for all profiles.", "info");
 });
 
 
@@ -1656,7 +1666,7 @@ function fieldsHTML(step){
           <input type="number" data-k="percent" value="${esc(scrollPercentOf(d))}" min="0" max="100" step="5"></div>
         <div><label>&nbsp;</label>
           <label class="check"><input type="checkbox" data-k="smooth" ${d.smooth?"checked":""}> Smooth scrolling</label></div>
-        <div class="full"><p class="hint">0% = top · 50% = middle · 100% = bottom — page jitna bhi lamba ho, utne percent tak scroll hoga. Har reload ke baad bhi yahi scroll dobara hoga.</p></div>
+        <div class="full"><p class="hint">0% top · 50% middle · 100% bottom</p></div>
       </div>`;
     case "click": return `
       <div class="fields">
@@ -1667,13 +1677,13 @@ function fieldsHTML(step){
       </div>`;
     case "js": return `
       <div class="fields">
-        <div class="full"><button type="button" class="auto-add-btn" data-auto-add>⚡ Auto add</button></div>
+        <div class="full"><button type="button" class="auto-add-btn" data-auto-add> Auto add</button></div>
         <div class="full"><label>JavaScript code</label>
           <textarea data-k="code" spellcheck="false">${esc(d.code)}</textarea></div>
       </div>`;
     case "reload": return `
       <div class="fields">
-        <div class="full"><label>Website URL (leave empty to reload the page already open)</label>
+        <div class="full"><label>Website URL</label>
           <input data-k="url" value="${esc(d.url)}" placeholder="https://example.com"></div>
         <div><label>Reload every (seconds)</label>
           <input type="number" data-k="seconds" value="${esc(d.seconds)}" min="1" max="3600" step="1"></div>
@@ -1693,8 +1703,8 @@ function render(){
   $("#stepCount").textContent = steps.length + (steps.length === 1 ? " step" : " steps");
   if(typeof renderAppChrome === "function") renderAppChrome();
   if(!steps.length){
-    stepsEl.innerHTML = `<div class="empty"><span class="big">🧩</span>
-      No setup yet.<br>Choose a setup from the dropdown above —<br>it will appear here, then add the next one under it.</div>`;
+    stepsEl.innerHTML = `<div class="empty"><span class="big"></span>
+ No setup yet.<br>Choose a setup from the dropdown above —<br>it will appear here, then add the next one under it.</div>`;
     save(); return;
   }
   stepsEl.innerHTML = steps.map((step,i) => `
@@ -1707,7 +1717,7 @@ function render(){
         <span class="step-tools">
           <button class="tool" data-act="up" title="Move up" ${i===0?"disabled style='opacity:.3'":""}>↑</button>
           <button class="tool" data-act="down" title="Move down" ${i===steps.length-1?"disabled style='opacity:.3'":""}>↓</button>
-          <button class="tool" data-act="dup" title="Duplicate">⧉</button>
+          <button class="tool" data-act="dup" title="Duplicate"></button>
           <button class="tool" data-act="toggle" title="Enable / disable">${step.enabled===false?"○":"●"}</button>
           <button class="tool del" data-act="del" title="Delete">✕</button>
         </span>
@@ -1724,7 +1734,7 @@ stepsEl.addEventListener("input", e => {
   const step = steps.find(s => s.id == card.dataset.id); if(!step) return;
   const k = e.target.dataset.k; if(!k) return;
   step.data[k] = e.target.type === "checkbox" ? e.target.checked
-               : e.target.type === "number"   ? parseFloat(e.target.value)
+               : e.target.type === "number" ? parseFloat(e.target.value)
                : e.target.value;
   save();
 });
@@ -1743,7 +1753,7 @@ stepsEl.addEventListener("click", e => {
     stepsEl.querySelector('[data-id="' + step.id + '"]')
       ?.scrollIntoView({behavior:"smooth", block:"nearest"});
     toast("Auto reload script added");
-    log("⚡ Auto reload script added to JavaScript step.", "ok");
+    log(" Auto reload script added to JavaScript step.", "ok");
     return;
   }
   const btn = e.target.closest("[data-act]"); if(!btn || running) return;
@@ -1765,7 +1775,7 @@ $("#setupSelect")?.addEventListener("change", e => {
   render();
   stepsEl.lastElementChild?.scrollIntoView({behavior:"smooth", block:"nearest"});
   toast(STEP_DEFS[type].title + " added");
-  log("➕ Setup added: " + STEP_DEFS[type].title + " (step " + steps.length +
+  log(" Setup added: " + STEP_DEFS[type].title + " (step " + steps.length +
       " of " + activeProfile().name + ").", "info");
 });
 
@@ -1783,13 +1793,13 @@ function trafficSourceChanged(announce = true){
   if(announce){
     const selected = selectedTrafficSource();
     log(selected
-      ? "📣 Traffic source: " + selected.label + " — " +
+      ? " Traffic source: " + selected.label + " — " +
         (selected.viaEnabled && selected.viaURL
           ? selected.viaURL + " will open first, then the target. "
           : "the target will open directly. ") +
         "UTM: utm_source=" + selected.source + ", utm_medium=" + selected.medium +
         ", utm_campaign=" + selected.campaign + "."
-      : "📣 Traffic source: Direct — no source website and no UTM tags on the next open/reload.", "info");
+      : " Traffic source: Direct — no source website and no UTM tags on the next open/reload.", "info");
   }
 }
 $("#trafficSource").addEventListener("change", () => trafficSourceChanged(true));
@@ -1841,8 +1851,8 @@ function getTimerWorker(){
       }else if(e.data && e.data.tick !== undefined && countdownActive){
         /* Worker-driven countdown: keeps the badge and tab title correct
            even while the tab is hidden. */
-        showCountdown("🔄 Reload #" + e.data.num + " in " + e.data.tick + "s");
-        document.title = "(" + e.data.tick + "s) 🔄 FlowPilot";
+        showCountdown(" Reload #" + e.data.num + " in " + e.data.tick + "s");
+        document.title = "(" + e.data.tick + "s) FlowPilot";
         if(countdownTickCallback) countdownTickCallback(e.data.tick);
       }
     };
@@ -1893,16 +1903,16 @@ function startCountdown(seconds, reloadNum, onTick){
   countdownTickCallback = onTick || null;
   const end = Date.now() + seconds * 1000;
   countdownActive = true;
-  showCountdown("🔄 Reload #" + reloadNum + " in " + seconds + "s");
-  document.title = "(" + seconds + "s) 🔄 FlowPilot";
+  showCountdown(" Reload #" + reloadNum + " in " + seconds + "s");
+  document.title = "(" + seconds + "s) FlowPilot";
   const w = getTimerWorker();
   if(w){
     w.postMessage({ countdownEnd:end, num:reloadNum });
   }else{
     const tick = () => {
       const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-      showCountdown("🔄 Reload #" + reloadNum + " in " + left + "s");
-      document.title = "(" + left + "s) 🔄 FlowPilot";
+      showCountdown(" Reload #" + reloadNum + " in " + left + "s");
+      document.title = "(" + left + "s) FlowPilot";
       if(countdownTickCallback) countdownTickCallback(left);
     };
     stopCountdownTimer(); countdownActive = true;
@@ -1955,8 +1965,8 @@ async function openSourceFirst(selected, targetURL, onVia){
   /* Best-effort referrer route: visit the real source website first,
      stay there briefly, then move to the target. The browser decides
      what referrer (if any) the target receives — see the source note. */
-  $("#addrBar").textContent = selected.viaURL + "  →  " + targetURL;
-  log("📣 Opening source website first: " + selected.viaURL +
+  $("#addrBar").textContent = selected.viaURL + " →  " + targetURL;
+  log(" Opening source website first: " + selected.viaURL +
       " — then target website.", "info");
   if(onVia) onVia(selected);
   const started = Date.now();
@@ -1986,7 +1996,7 @@ async function loadPreview(url, wait = true, bust = false, options = {}){
   if(owner){ owner.previewURL = url; saveProfiles();
     const pageLine = document.querySelector(
       '[data-profile-id="' + owner.id + '"] .profile-page');
-    if(pageLine) pageLine.innerHTML = "👁 Own page: <b>" + esc(url) + "</b>";
+    if(pageLine) pageLine.innerHTML = " Own page: <b>" + esc(url) + "</b>";
   }
   updatePreviewOwner();
   const src = bust ? bustCache(currentURL) : currentURL;
@@ -2015,7 +2025,7 @@ function updateStepLive(i, text, fraction){
   if(fraction !== undefined && fraction !== null)
     live.querySelector(".step-live-bar i").style.width = Math.min(100, Math.max(0, fraction * 100)) + "%";
   if(currentStepIndex === i && currentStepStartedAt)
-    live.querySelector(".step-live-time").textContent = "⏱ " + fmtSecs(Date.now() - currentStepStartedAt);
+    live.querySelector(".step-live-time").textContent = " " + fmtSecs(Date.now() - currentStepStartedAt);
 }
 function setProgress(fractionWithinStep, label){
   const bar = $("#progress"), fill = bar.querySelector("i"), lab = $("#progressLabel");
@@ -2036,7 +2046,7 @@ async function countdownSleep(seconds, i, label, preserveStatus = false){
     const leftMs = Math.max(0, end - Date.now());
     const left = Math.ceil(leftMs / 1000);
     if(i >= 0){
-      if(!preserveStatus) setStatus(i, "running", "⏳ Waiting " + left + "s");
+      if(!preserveStatus) setStatus(i, "running", " Waiting " + left + "s");
       updateStepLive(i, label + " — " + left + "s left", seconds ? 1 - leftMs / (seconds * 1000) : 1);
       setProgress(preserveStatus ? 0 : (seconds ? 1 - leftMs / (seconds * 1000) : 1),
         "Step " + (i+1) + " of " + steps.length + " • " + label + " — " + left + "s left • elapsed " + fmtSecs(Date.now() - runStartedAt));
@@ -2065,9 +2075,9 @@ async function scrollPreviewToPercent(percent, smooth){
   if(win && doc){
     if(document.querySelector("#viewPanel")?.hidden){
       /* Hidden preview: page height collapses, scroll cannot land.
-         Remember the percent and apply it the moment View opens. */
+ Remember the percent and apply it the moment View opens. */
       pendingScrollPercent = { percent, smooth:!!smooth };
-      log("🖱️ Scroll to " + percent + "% noted — it will apply when you open the View Panel.", "info");
+      log(" Scroll to " + percent + "% noted — it will apply when you open the View Panel.", "info");
       return true;
     }
     pendingScrollPercent = null;
@@ -2086,20 +2096,20 @@ async function scrollPreviewToPercent(percent, smooth){
       if(max === lastMax) break;
       lastMax = max;
     }
-    log("🖱️ Scrolled to " + percent + "% of page (" + y + " of " + max + "px).", "ok");
+    log(" Scrolled to " + percent + "% of page (" + y + " of " + max + "px).", "ok");
     return true;
   }
   /* Cross-origin: the browser hides the other page's height, so the
      preview view moves by an estimated percent (100% = 5000px view). */
   applyPreviewViewOffset(Math.round(percent / 100 * 5000), !!smooth);
   await sleep(smooth ? 650 : 150);
-  log("🖱️ Scrolled preview view to about " + percent + "% (another website, so its exact height is hidden — view moved; finger scroll in the preview still works).", "ok");
+  log(" Scrolled preview view to about " + percent + "% (another website, so its exact height is hidden — view moved; finger scroll in the preview still works).", "ok");
   return false;
 }
 async function autoReload(url, seconds, maxTimes, stepIndex = -1){
   let count = 0;
   const selected = selectedTrafficSource();
-  log("🔄 Auto Reload: " + applyTrafficSource(url) + " — every " + seconds + "s, " +
+  log(" Auto Reload: " + applyTrafficSource(url) + " — every " + seconds + "s, " +
       (maxTimes === Infinity ? "until you press Stop." : maxTimes + " time(s).") +
       (selected
         ? " Source: " + selected.label +
@@ -2109,13 +2119,13 @@ async function autoReload(url, seconds, maxTimes, stepIndex = -1){
   while(!stopFlag && count < maxTimes){
     log("Waiting " + seconds + "s before reload #" + (count + 1) + " …");
     if(stepIndex >= 0){
-      setStatus(stepIndex, "running", "⏳ Reload #" + (count+1) + " in " + seconds + "s");
-      updateStepLive(stepIndex, "🔄 Reload #" + (count+1) + (maxTimes === Infinity ? "" : " of " + maxTimes) + " in " + seconds + "s", 0);
+      setStatus(stepIndex, "running", " Reload #" + (count+1) + " in " + seconds + "s");
+      updateStepLive(stepIndex, " Reload #" + (count+1) + (maxTimes === Infinity ? "" : " of " + maxTimes) + " in " + seconds + "s", 0);
     }
     startCountdown(seconds, count + 1, left => {
       if(stepIndex < 0) return;
-      setStatus(stepIndex, "running", "⏳ Reload #" + (count+1) + " in " + left + "s");
-      updateStepLive(stepIndex, "🔄 Reload #" + (count+1) + (maxTimes === Infinity ? "" : " of " + maxTimes) + " in " + left + "s",
+      setStatus(stepIndex, "running", " Reload #" + (count+1) + " in " + left + "s");
+      updateStepLive(stepIndex, " Reload #" + (count+1) + (maxTimes === Infinity ? "" : " of " + maxTimes) + " in " + left + "s",
         seconds ? 1 - left / seconds : 1);
       setProgress(maxTimes === Infinity ? (seconds ? (1 - left/seconds) * 0.9 : 0)
                                         : (count + (seconds ? 1 - left/seconds : 1)) / maxTimes,
@@ -2125,23 +2135,23 @@ async function autoReload(url, seconds, maxTimes, stepIndex = -1){
     stopCountdownTimer();
     if(stopFlag) break;
     count++;
-    showCountdown("🔄 Reloading #" + count + " …");
-    if(stepIndex >= 0){ setStatus(stepIndex, "running", "🔄 Reloading #" + count + "…");
-      updateStepLive(stepIndex, "🔄 Reloading page #" + count + " now…", maxTimes === Infinity ? 1 : count / maxTimes); }
+    showCountdown(" Reloading #" + count + " …");
+    if(stepIndex >= 0){ setStatus(stepIndex, "running", " Reloading #" + count + "…");
+      updateStepLive(stepIndex, " Reloading page #" + count + " now…", maxTimes === Infinity ? 1 : count / maxTimes); }
     const reloadSource = selectedTrafficSource();
-    log("🔄 Reloading page (#" + count + ")" +
+    log(" Reloading page (#" + count + ")" +
         (reloadSource ? " — source: " + reloadSource.label + " (utm_source=" + reloadSource.source + ")" : " — source: Direct") +
         " …", "info");
     const ok = await loadPreview(url, true, true, {
       onVia:sel => { if(stepIndex >= 0)
-        updateStepLive(stepIndex, "📣 Opening " + sel.label + " first (" + sel.viaURL + "), then target…", null); }
+        updateStepLive(stepIndex, " Opening " + sel.label + " first (" + sel.viaURL + "), then target…", null); }
     });
     if(stopFlag) break;
     log(ok ? "Reload #" + count + " done."
            : "Reload #" + count + ": load wait timed out — continuing anyway.",
         ok ? "ok" : "warn");
     /* Har reload ke baad scrolling bhi dobara: if this profile has a
-       Scroll setup, re-apply its percent on the freshly loaded page. */
+ Scroll setup, re-apply its percent on the freshly loaded page. */
     const scrollSteps = steps.filter(s => s.type === "scroll" && s.enabled !== false);
     if(scrollSteps.length && !stopFlag){
       await sleep(500);
@@ -2168,9 +2178,9 @@ async function execStep(step, stepIndex = -1){
         if(route){
           const tab = window.open(route.viaURL, "_blank");
           if(tab){
-            log("📣 New tab: opening source website first: " + route.viaURL +
+            log(" New tab: opening source website first: " + route.viaURL +
                 " — then target website.", "info");
-            if(stepIndex >= 0) updateStepLive(stepIndex, "📣 Opening " + route.label + " first, then target…", 0.3);
+            if(stepIndex >= 0) updateStepLive(stepIndex, " Opening " + route.label + " first, then target…", 0.3);
             await sleep(route.viaDelay * 1000);
             if(stopFlag) return;
             try{ tab.location.href = taggedURL; }catch(e){ window.open(taggedURL, "_blank"); }
@@ -2187,12 +2197,12 @@ async function execStep(step, stepIndex = -1){
       }
       log("Opening " + taggedURL +
           (selected ? " — source: " + selected.label + " + UTM" : " — source: Direct") + " …", "info");
-      if(stepIndex >= 0) updateStepLive(stepIndex, "🌐 Opening " + taggedURL + " …", 0.15);
+      if(stepIndex >= 0) updateStepLive(stepIndex, " Opening " + taggedURL + " …", 0.15);
       /* Re-opening the page already in the preview (Wait + Open loop)
          counts as a reload, so force a fresh fetch then too. */
       const ok = await loadPreview(url, !!d.waitLoad, url === currentBaseURL, {
         onVia:sel => { if(stepIndex >= 0)
-          updateStepLive(stepIndex, "📣 Opening " + sel.label + " first (" + sel.viaURL + "), then target…", 0.3); }
+          updateStepLive(stepIndex, " Opening " + sel.label + " first (" + sel.viaURL + "), then target…", 0.3); }
       });
       if(d.waitLoad)
         log(ok ? "Page loaded." : "Load wait timed out (15s) — continuing anyway.", ok ? "ok" : "warn");
@@ -2201,13 +2211,13 @@ async function execStep(step, stepIndex = -1){
     case "wait": {
       const s = Math.max(0, parseFloat(d.seconds) || 0);
       log("Waiting " + s + "s …");
-      await countdownSleep(s, stepIndex, "⏳ Waiting");
+      await countdownSleep(s, stepIndex, " Waiting");
       if(!stopFlag) log("Wait finished (" + s + "s).", "ok");
       return;
     }
     case "scroll": {
       const percent = scrollPercentOf(d);
-      if(stepIndex >= 0) updateStepLive(stepIndex, "🖱️ Scrolling to " + percent + "%…", 0.6);
+      if(stepIndex >= 0) updateStepLive(stepIndex, " Scrolling to " + percent + "%…", 0.6);
       await scrollPreviewToPercent(percent, !!d.smooth);
       return;
     }
@@ -2223,7 +2233,7 @@ async function execStep(step, stepIndex = -1){
           .find(n => (n.innerText || n.value || "").trim().toLowerCase().includes(want));
         if(!el) throw new Error('No clickable element with text: "' + d.text + '"');
       }else throw new Error("Enter a CSS selector or visible text first.");
-      if(stepIndex >= 0) updateStepLive(stepIndex, "👆 Clicking element…", 0.6);
+      if(stepIndex >= 0) updateStepLive(stepIndex, " Clicking element…", 0.6);
       el.scrollIntoView({behavior:"smooth", block:"center"});
       await sleep(350);
       el.click();
@@ -2259,7 +2269,7 @@ async function execStep(step, stepIndex = -1){
         log("Opening " + applyTrafficSource(url) + " …", "info");
         await loadPreview(url, true, false, {
           onVia:sel => { if(stepIndex >= 0)
-            updateStepLive(stepIndex, "📣 Opening " + sel.label + " first (" + sel.viaURL + "), then target…", 0.2); }
+            updateStepLive(stepIndex, " Opening " + sel.label + " first (" + sel.viaURL + "), then target…", 0.2); }
         });
         if(stopFlag) return;
       }
@@ -2322,7 +2332,7 @@ async function runFlow(){
     if(stopFlag){ stopped = true; log("■ Stopped by user.", "warn"); break; }
     const step = steps[i], title = STEP_DEFS[step.type].title;
     if(step.enabled === false){
-      setStatus(i, "", "⏭ Skipped");
+      setStatus(i, "", " Skipped");
       log("Step " + (i+1) + "/" + steps.length + " (" + title + ") skipped — disabled.", "warn");
       continue;
     }
@@ -2360,7 +2370,7 @@ async function runFlow(){
     if(delayMs && i < steps.length - 1 && !stopFlag &&
        steps.slice(i+1).some(x => x.enabled !== false)){
       log("Waiting " + (delayMs/1000) + "s before the next step …");
-      await countdownSleep(delayMs / 1000, i, "⏳ Next step in", true);
+      await countdownSleep(delayMs / 1000, i, " Next step in", true);
       if(!stopFlag) updateStepLive(i, "✓ Done — next step starting…", 1);
     }
   }
@@ -2404,7 +2414,7 @@ async function runProfileSequence(ids, label){
   queue.forEach(p => { sequenceState.states[p.id] = "waiting";
                        p.status = "Waiting"; });
   saveProfiles(); renderProfiles(); updateRunUI();
-  log("👤 " + label + " started — " + queue.length + " profile(s): " +
+  log(" " + label + " started — " + queue.length + " profile(s): " +
       queue.map((p,i) => (i+1) + ". " + p.name).join(" → ") + ".", "info");
   let done = 0;
   for(let qi = 0; qi < queue.length; qi++){
@@ -2418,13 +2428,13 @@ async function runProfileSequence(ids, label){
     /* The profile's own page loads in the View Panel. Do not yank the
        user between tabs during a run — progress stays on Run, the page
        is one tap away in View Panel, and Stop stays in the dock. */
-    log("👤 Running profile " + (qi+1) + " of " + queue.length + ": " + p.name +
+    log(" Running profile " + (qi+1) + " of " + queue.length + ": " + p.name +
         (currentBaseURL ? " — its page: " + currentBaseURL : "") + ".", "info");
     const result = await runFlow();
     if(result.skipped){
       sequenceState.states[p.id] = "skipped";
       setProfileStatus(p, "Failed");
-      log("👤 Profile skipped (no active steps): " + p.name + ".", "warn");
+      log(" Profile skipped (no active steps): " + p.name + ".", "warn");
       continue;
     }
     done++;
@@ -2438,7 +2448,7 @@ async function runProfileSequence(ids, label){
     sequenceState.states[p.id] = "ready"; p.status = "Ready"; } });
   sequenceState.finished = true;
   sequenceRunning = false; saveProfiles(); renderProfiles(); updateRunUI();
-  log("👤 " + label + " finished — " + done + " of " + queue.length + " profile(s) ran.", "ok");
+  log(" " + label + " finished — " + done + " of " + queue.length + " profile(s) ran.", "ok");
   toast(label + " finished");
 }
 function linkedChainIds(){
@@ -2447,7 +2457,7 @@ function linkedChainIds(){
   const ids = activeChain();
   const last = profiles.find(p => p.id === ids[ids.length - 1]);
   if(last && last.nextProfileId && ids.includes(last.nextProfileId))
-    log("🔗 Link loop detected at “" + last.name + "” — chain stops before repeating it.", "warn");
+    log(" Link loop detected at “" + last.name + "” — chain stops before repeating it.", "warn");
   return ids;
 }
 $("#btnNewProfile").addEventListener("click", () => {
@@ -2458,8 +2468,8 @@ $("#btnNewProfile").addEventListener("click", () => {
   autoConnectAllProfiles(false);
   switchProfile(p.id);
   if(profiles.length > 1)
-    log("🔗 Chain auto-connected in order: " +
-        profiles.map((x, i) => (i + 1) + " " + x.name).join(" ➜ ") + ".", "ok");
+    log(" Chain auto-connected in order: " +
+        profiles.map((x, i) => (i + 1) + " " + x.name).join(" ") + ".", "ok");
 });
 $("#btnDuplicateProfile").addEventListener("click", () => {
   if(running || sequenceRunning) return;
@@ -2470,7 +2480,7 @@ $("#btnCreateProfiles").addEventListener("click", () => {
   const wanted = Math.min(100, Math.max(1, parseInt($("#createCount").value, 10) || 1));
   if(profiles.length >= wanted){
     toast("You already have " + profiles.length + " profiles — type a bigger number to add more");
-    log("👤 Create profiles: already " + profiles.length + " profile(s), nothing added. " +
+    log(" Create profiles: already " + profiles.length + " profile(s), nothing added. " +
         "Type a bigger number, or Delete all profiles to start again.", "warn");
     return;
   }
@@ -2484,9 +2494,9 @@ $("#btnCreateProfiles").addEventListener("click", () => {
   }
   profilesExpanded = false; /* page stays tidy: only 5 cards show */
   autoConnectAllProfiles(false);
-  log("👤 Created " + toMake + " profile(s) — now " + profiles.length +
+  log(" Created " + toMake + " profile(s) — now " + profiles.length +
       " in total, chain auto-connected in order: " +
-      profiles.map((x, i) => (i + 1) + " " + x.name).join(" ➜ ") + "." +
+      profiles.map((x, i) => (i + 1) + " " + x.name).join(" ") + "." +
       ((source.steps || []).length
         ? " New profiles copied the setup of " + source.name + "."
         : " Now add a setup below, then Copy this setup to all profiles."), "ok");
@@ -2515,7 +2525,7 @@ $("#btnCopySetupAll")?.addEventListener("click", () => {
     p.status = "Ready";
   });
   saveProfiles(); renderProfiles();
-  log("📋 Setup of " + source.name + " copied to all " + profiles.length +
+  log(" Setup of " + source.name + " copied to all " + profiles.length +
       " profiles — every profile is ready to run.", "ok");
   toast("Setup copied to all " + profiles.length + " profiles");
 });
@@ -2539,7 +2549,7 @@ $("#btnDeleteAllProfiles").addEventListener("click", () => {
   keep.nextProfileId = "";
   if(sequenceState && sequenceState.finished) sequenceState = null;
   saveProfiles(); renderProfiles();
-  log("🗑 Deleted " + removeCount + " profile(s) — only “" + keep.name +
+  log(" Deleted " + removeCount + " profile(s) — only “" + keep.name +
       "” kept.", "warn");
   toast(removeCount + " profile(s) deleted — " + keep.name + " kept");
 });
@@ -2562,7 +2572,7 @@ $("#profileList").addEventListener("click", e => {
       applyProfile(profiles[0]);
     }
     saveProfiles(); render(); renderTrafficSource(); renderProfiles();
-    log("🗑 Profile deleted: " + p.name + ".", "warn");
+    log(" Profile deleted: " + p.name + ".", "warn");
     toast("Profile deleted");
   }
 });
@@ -2585,8 +2595,8 @@ $("#profileList").addEventListener("change", e => {
     if(sequenceState && sequenceState.finished) sequenceState = null;
     saveProfiles(); renderProfiles();
     const next = profiles.find(x => x.id === p.nextProfileId);
-    log(next ? "🔗 Linked: " + p.name + " → " + next.name + "."
-             : "🔗 Link removed from " + p.name + " (end of chain).", "info");
+    log(next ? " Linked: " + p.name + " → " + next.name + "."
+             : " Link removed from " + p.name + " (end of chain).", "info");
     toast(next ? "Linked: " + p.name + " → " + next.name : "Link removed");
   }
 });
@@ -2594,18 +2604,6 @@ $("#profileList").addEventListener("change", e => {
   $(sel).addEventListener("change", () => syncActiveProfile(false)));
 
 /* ============================== Toolbar actions ============================== */
-$("#btnSample").addEventListener("click", () => {
-  steps = [
-    { id:++uid, type:"open",   enabled:true, data:{ url:"https://example.com", target:"preview", waitLoad:true } },
-    { id:++uid, type:"wait",   enabled:true, data:{ seconds:2 } },
-    { id:++uid, type:"scroll", enabled:true, data:{ percent:50, smooth:true } },
-    { id:++uid, type:"wait",   enabled:true, data:{ seconds:1 } },
-    { id:++uid, type:"scroll", enabled:true, data:{ percent:0, smooth:true } },
-    { id:++uid, type:"reload", enabled:true, data:{ url:"", seconds:3, mode:"times", times:2 } }
-  ];
-  render(); showScreen("setups"); toast("Sample flow loaded — open the Run tab");
-  log("Sample flow loaded (open → wait → scroll → wait → back to top → auto reload ×2).", "info");
-});
 $("#btnClear").addEventListener("click", () => {
   if(running) return;
   if(steps.length && !confirm("Delete all steps in this flow?")) return;
@@ -2621,7 +2619,7 @@ $("#btnExport").addEventListener("click", () => {
   const blob = new Blob([JSON.stringify({ app:"FlowPilot", version:2, steps, trafficSource:trafficSourceSettings, profiles, activeProfileId }, null, 2)], {type:"application/json"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = "flowpilot-flow.json"; a.click();
-  URL.revokeObjectURL(a.href); toast("Flow exported");
+ URL.revokeObjectURL(a.href); toast("Flow exported");
 });
 $("#btnImport").addEventListener("click", () => $("#fileImport").click());
 $("#fileImport").addEventListener("change", e => {
@@ -2671,7 +2669,7 @@ $("#fileImport").addEventListener("change", e => {
 });
 
 /* ============================== Proxy tab ==============================
-   IP detect/save/warning, data MB and har profile ka proxy setup —
+ IP detect/save/warning, data MB and har profile ka proxy setup —
    sab is tab mein hai. Web par browser proxy apply nahi karne deta;
    setup profile ke sath save hota hai, app mein asal chalega. */
 function profileProxy(p){
@@ -2688,7 +2686,7 @@ function proxySummaryText(p){
 function renderProxyDataList(){
   const el = document.querySelector("#proxyDataList"); if(!el) return;
   el.innerHTML = profiles.map(p =>
-    '<div class="profile-data">👤 ' + esc(p.name) + " — 📶 " +
+    '<div class="profile-data"> ' + esc(p.name) + " —  " +
     esc(profileDataLabel(p)) + "</div>").join("");
 }
 function renderProxyTab(){
@@ -2733,7 +2731,7 @@ const IP_APIS = [
     map:d => ({ ip:d.ip, country:"", code:"", city:"" }) }
 ];
 function flagEmoji(code){
-  if(!code || code.length !== 2) return "🌍";
+  if(!code || code.length !== 2) return "";
   return String.fromCodePoint(...[...code.toUpperCase()].map(c => 127397 + c.charCodeAt(0)));
 }
 /* App settings, saved in localStorage. ipSaveWarning controls whether
@@ -2751,8 +2749,8 @@ function applySettingsUI(){
   if(toggle) toggle.checked = ipSaveEnabled();
   if(state){
     state.textContent = ipSaveEnabled()
-      ? "● ON — IP will be saved"
-      : "● OFF — IP will not be saved, no warning";
+      ? "● ON"
+      : "● OFF";
     state.className = "setting-state " + (ipSaveEnabled() ? "on" : "off");
   }
 }
@@ -2771,8 +2769,8 @@ $("#settingIPSave")?.addEventListener("change", e => {
   applySettingsUI();
   toast(ipSaveEnabled() ? "IP saving ON" : "IP saving OFF");
   log(ipSaveEnabled()
-    ? "⚙️ Settings: IP saving ON — IP will be saved with Same IP warning."
-    : "⚙️ Settings: IP saving OFF — IP will only be shown, not saved, no warning.",
+    ? " Settings: IP saving ON — IP will be saved with Same IP warning."
+    : " Settings: IP saving OFF — IP will only be shown, not saved, no warning.",
     ipSaveEnabled() ? "ok" : "warn");
   detectIP(); /* refresh the IP pill right away under the new setting */
 });
@@ -2812,7 +2810,7 @@ function renderIPHistory(){
   const history = loadIPHistory();
   if(count) count.textContent = history.length;
   if(!history.length){
-    list.innerHTML = '<div class="ip-history-empty">No IP saved yet. It will appear here when the tool detects your IP.</div>';
+    list.innerHTML = '<div class="ip-history-empty">—</div>';
     return;
   }
   list.innerHTML = history.map(h => {
@@ -2824,7 +2822,7 @@ function renderIPHistory(){
       '<span>' + flagEmoji(h.code) + ' <b>' + esc(h.ip) + '</b></span>' +
       (place ? '<span>' + esc(place) + '</span>' : '') +
       '<span class="ip-badge ' + (h.status === "same" ? "same" : "new") + '">' +
-        (h.status === "same" ? "⚠️ Same IP" : "✅ New IP") + '</span>' +
+        (h.status === "same" ? " Same IP" : " New IP") + '</span>' +
       '<span class="when">' + esc(whenText) + '</span></div>';
   }).join("");
 }
@@ -2835,11 +2833,11 @@ $("#btnClearIPHistory")?.addEventListener("click", () => {
   }catch(e){}
   renderIPHistory();
   toast("IP history cleared");
-  log("🌐 IP history cleared. The next detected IP will be saved as new.", "warn");
+  log(" IP history cleared. The next detected IP will be saved as new.", "warn");
 });
 async function detectIP(){
   const el = $("#ipInfo");
-  el.innerHTML = '<span class="ip-line"><span>🌍 Detecting your IP…</span></span>';
+  el.innerHTML = '<span class="ip-line"><span> Detecting your IP…</span></span>';
   for(const api of IP_APIS){
     try{
       const ctrl = new AbortController();
@@ -2861,19 +2859,19 @@ async function detectIP(){
           : "") +
         (!visit ? ""
           : visit.isSame
-            ? '<span class="ip-line ip-warning"><span>⚠️ Same IP as last time</span></span>'
-            : '<span class="ip-line ip-new"><span>✅ New IP — saved</span></span>') +
+            ? '<span class="ip-line ip-warning"><span> Same IP as last time</span></span>'
+            : '<span class="ip-line ip-new"><span> New IP — saved</span></span>') +
         '<button id="btnIPRefresh" title="Detect again (e.g. after changing proxy)" aria-label="Detect IP again">↻</button>';
       $("#btnIPRefresh").addEventListener("click", detectIP);
       log("Your IP: " + info.ip + (info.country ? " — " + info.country : "") +
           (info.city ? ", " + info.city : ""), "info");
       if(!visit) log("IP saving is OFF in Settings — this IP was not saved and no warning will show.", "warn");
-      else if(visit.isSame) log("⚠️ Same IP as last time (" + info.ip + ") — saved in IP history.", "warn");
-      else log("✅ New IP detected and saved: " + info.ip + ".", "ok");
+      else if(visit.isSame) log(" Same IP as last time (" + info.ip + ") — saved in IP history.", "warn");
+      else log(" New IP detected and saved: " + info.ip + ".", "ok");
       return;
     }catch(e){ /* try the next service */ }
   }
-  el.innerHTML = '<span class="ip-line"><span>🌍 Could not detect your IP</span></span><button id="btnIPRefresh" title="Try again" aria-label="Try IP detection again">↻</button>';
+  el.innerHTML = '<span class="ip-line"><span> Could not detect your IP</span></span><button id="btnIPRefresh" title="Try again" aria-label="Try IP detection again">↻</button>';
   $("#btnIPRefresh").addEventListener("click", detectIP);
 }
 
@@ -2899,8 +2897,7 @@ showScreen(APP_SCREENS.includes(location.hash.replace("#", ""))
   ? location.hash.replace("#", "")
   : (localStorage.getItem("flowpilot-active-screen") || "profiles"),
   { scroll:false });
-log("FlowPilot ready. Profiles → Setups → Run → Proxy → View Panel.", "info");
-if(!steps.length) log("Tip: click “Sample flow” to see how it works.", "info");
+log("FlowPilot ready.", "info");
 </script>
 </body>
 </html>
