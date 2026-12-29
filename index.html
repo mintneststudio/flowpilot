@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FlowPilot — Web Automation Builder</title>
+<title>FlowPilot — Free Web Automation and Auto Reload Tool</title>
+<meta name="description" content="Build browser automation steps without code: open websites, wait, scroll, click, run JavaScript, auto reload pages, tag campaign sources and check your IP country.">
+<link rel="canonical" href="https://mintneststudio.github.io/flowpilot/">
 <style>
   :root{
     --bg:#f4f6fb; --panel:#ffffff; --ink:#17203a; --muted:#68738f;
@@ -32,7 +34,7 @@
   .ip-pill button{background:none;color:#fff;font-size:15px;line-height:1;padding:0 0 0 2px;opacity:.85}
   .ip-pill button:hover{opacity:1;transform:rotate(40deg)}
   .ip-pill button{transition:transform .25s}
-  .btn{display:inline-flex;align-items:center;gap:7px;padding:10px 17px;border-radius:10px;font-size:14px;font-weight:600;transition:background .15s,transform .1s}
+  .btn{text-decoration:none;display:inline-flex;align-items:center;gap:7px;padding:10px 17px;border-radius:10px;font-size:14px;font-weight:600;transition:background .15s,transform .1s}
   .btn:active{transform:scale(.98)}
   .btn-run{background:#10b981;color:#fff}
   .btn-run:hover{background:#0e9f6e}
@@ -215,6 +217,7 @@
   </div>
   <div class="header-actions">
     <span class="ip-pill" id="ipInfo" title="Your public IP address and country, as websites see it">🌍 Detecting your IP…</span>
+    <a class="btn btn-ghost" href="blog/">📝 Blog</a>
     <button class="btn btn-ghost" id="btnSample">✨ Sample flow</button>
     <button class="btn btn-stop" id="btnStop" disabled>■ Stop</button>
     <button class="btn btn-run" id="btnRun">▶ Run flow</button>
