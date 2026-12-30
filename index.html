@@ -425,7 +425,7 @@
   .ip-card .ip-pill,.ip-card .data-pill{background:#eef0ff;border-color:#c7ccff;color:var(--ink);width:100%;justify-content:center;text-align:center}
   .ip-card .ip-pill button{color:var(--brand);position:static;transform:none;width:auto;height:auto;min-width:44px;min-height:44px}
   .ip-card .data-pill button{background:#fff;color:var(--brand);border-color:#c7ccff}
-  .app-tabs{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:80;width:min(760px,calc(100% - 28px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 18px 44px rgba(23,32,58,.22);backdrop-filter:blur(14px)}
+  .app-tabs{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:80;width:min(760px,calc(100% - 28px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 18px 44px rgba(23,32,58,.22);backdrop-filter:blur(14px)}
   .app-tab{position:relative;min-height:58px;border-radius:16px;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:800;line-height:1.1;padding:7px 3px;transition:background .15s,color .15s,transform .1s}
   .app-tab .tab-icon{font-size:21px;line-height:1}
   .app-tab:hover{background:#f1f4fb;color:var(--brand-dark)}
@@ -504,6 +504,42 @@
   .preview-wrap.mobile-size{max-width:390px;margin-left:auto;margin-right:auto}
   @media(max-width:760px){.behavior-fields{grid-template-columns:minmax(0,1fr)}}
   @media(prefers-reduced-motion:reduce){.app-screen{animation:none}.app-tab{transition:none}}
+
+  /* ---------- Signup Agent ---------- */
+  .agent-limit{font-size:12.5px;color:var(--warn);font-weight:700;line-height:1.55;margin-top:11px;overflow-wrap:anywhere}
+  .agent-pass-row{display:flex;gap:8px;min-width:0}
+  .agent-pass-row input{flex:1;min-width:0}
+  .agent-pass-row .btn-soft{flex:none;min-height:44px;padding:8px 14px}
+  .agent-note{font-family:inherit;font-size:14px;min-height:64px}
+  .agent-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+  .agent-actions .btn,.agent-actions .btn-soft{min-height:54px;justify-content:center;font-size:15px;font-weight:800;border-radius:12px}
+  .agent-actions #btnAgentStart{background:var(--brand);color:#fff}
+  .agent-actions #btnAgentStart:hover{background:var(--brand-dark)}
+  .agent-progress{height:10px;background:#e8ecf6;border-radius:20px;overflow:hidden;margin:16px 0 6px}
+  .agent-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),#10b981);border-radius:20px;transition:width .25s}
+  .agent-progress-label{font-size:13px;font-weight:800;color:var(--brand);margin-bottom:12px}
+  .agent-steps{display:grid;gap:9px}
+  .agent-step{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfcff;min-width:0}
+  .agent-step.done{border-color:#a7e8cd;background:#f0fdf9}
+  .agent-step-head{display:flex;align-items:center;gap:10px;min-width:0}
+  .agent-step-head b{flex:1;min-width:0;font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+  .agent-step .step-num{flex:none}
+  .agent-step.done .step-num{background:var(--ok)}
+  .agent-done-btn{flex:none;min-height:44px;padding:8px 16px;border-radius:10px;background:#f1f4fb;border:1px solid var(--line);font-size:13.5px;font-weight:800;color:var(--ink)}
+  .agent-done-btn:hover{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+  .agent-step.done .agent-done-btn{background:var(--ok);border-color:var(--ok);color:#fff}
+  .agent-copy-list{display:grid;gap:8px;margin-top:11px}
+  .agent-copy-row{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+  .agent-copy-row span{flex:1;min-width:0;font-size:13.5px;overflow-wrap:anywhere}
+  .agent-copy-row span b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .agent-copy-btn{flex:none;min-height:44px;padding:8px 15px;border-radius:9px;background:var(--brand-soft);border:1px solid #c7ccff;color:var(--brand);font-size:13px;font-weight:800}
+  .agent-copy-btn:hover{background:var(--brand);color:#fff}
+  @media(max-width:760px){
+    .app-tab{font-size:11px;padding:7px 1px}
+    .app-tab .tab-icon{font-size:20px}
+    .agent-actions{grid-template-columns:minmax(0,1fr)}
+    .agent-step-head{align-items:flex-start}
+  }
 
 </style>
 </head>
@@ -702,6 +738,52 @@
     </div>
 
   </section>
+
+  <!-- App screen: Signup Agent -->
+  <section class="panel app-screen" id="agentPanel" data-screen="agent" aria-label="Signup Agent" hidden>
+    <h2>🤖 Signup Agent</h2>
+    <div class="source-box">
+      <div class="source-fields">
+        <div class="full">
+          <label for="agentUrl">Website link</label>
+          <input id="agentUrl" placeholder="https://example.com/signup" inputmode="url" autocomplete="off">
+        </div>
+        <div>
+          <label for="agentName">Full name</label>
+          <input id="agentName" placeholder="Full name" autocomplete="name">
+        </div>
+        <div>
+          <label for="agentEmail">Email</label>
+          <input id="agentEmail" placeholder="you@example.com" inputmode="email" autocomplete="email">
+        </div>
+        <div>
+          <label for="agentUsername">Username</label>
+          <input id="agentUsername" placeholder="Username" autocomplete="username">
+        </div>
+        <div>
+          <label for="agentPassword">Password</label>
+          <div class="agent-pass-row">
+            <input id="agentPassword" type="password" placeholder="Password" autocomplete="new-password">
+            <button class="btn-soft" id="btnAgentPassToggle" type="button" aria-label="Show password">👁️</button>
+          </div>
+        </div>
+        <div class="full">
+          <label for="agentNote">Extra info</label>
+          <textarea id="agentNote" class="agent-note" placeholder="Phone, city, date of birth…"></textarea>
+        </div>
+      </div>
+      <p class="agent-limit">⚠️ Agent captcha hal nahi karta aur doosri website ka form khud nahi bhar sakta — details Copy karke paste karni hongi, captcha khud hal karna hoga.</p>
+      <div class="agent-actions">
+        <button class="btn" id="btnAgentStart" type="button">🤖 Account banao</button>
+        <button class="btn-soft" id="btnAgentNewTab" type="button">↗️ Nayi tab mein kholo</button>
+      </div>
+    </div>
+    <div id="agentChecklist" hidden>
+      <div class="agent-progress"><i id="agentProgressFill"></i></div>
+      <div class="agent-progress-label" id="agentProgressLabel">0 / 6 steps done</div>
+      <div class="agent-steps" id="agentSteps"></div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -712,6 +794,7 @@
   <button class="app-tab" type="button" data-tab="setups" aria-controls="setupPanel" aria-selected="false"><span class="tab-badge" id="tabSetupsBadge">0</span><span class="tab-icon">🧩</span><span>Setups</span></button>
   <button class="app-tab" type="button" data-tab="run" aria-controls="runPanel" aria-selected="false"><span class="tab-badge" id="tabRunBadge" hidden>▶</span><span class="tab-icon">▶️</span><span>Run</span></button>
   <button class="app-tab" type="button" data-tab="view" aria-controls="viewPanel" aria-selected="false"><span class="tab-badge" id="tabViewBadge" hidden>●</span><span class="tab-icon">👁️</span><span>View Panel</span></button>
+  <button class="app-tab" type="button" data-tab="agent" aria-controls="agentPanel" aria-selected="false"><span class="tab-icon">🤖</span><span>Agent</span></button>
 </nav>
 <div class="run-banner" id="runBanner" aria-live="polite">
   <div class="run-banner-top">
@@ -1158,7 +1241,7 @@ function updatePreviewOwner(){
       : " " + esc(p.name)) +
     "<small>" + (currentBaseURL ? esc(currentBaseURL) : "") + "</small>";
 }
-const APP_SCREENS = ["profiles", "setups", "run", "view"];
+const APP_SCREENS = ["profiles", "setups", "run", "view", "agent"];
 let activeScreen = "profiles";
 function showScreen(name, options = {}){
   if(!APP_SCREENS.includes(name)) name = "profiles";
@@ -3064,6 +3147,141 @@ async function detectIP(){
   el.innerHTML = '<span class="ip-line"><span> Could not detect your IP</span></span><button id="btnIPRefresh" title="Try again" aria-label="Try IP detection again">↻</button>';
   $("#btnIPRefresh").addEventListener("click", detectIP);
 }
+
+/* ============================== Signup Agent ==============================
+   Helps create an account on another website: opens it in the View Panel
+   and walks through a checklist with copy buttons for each detail.
+   The agent never solves captchas and cannot fill another site's form
+   (browser security), so the user pastes the details themselves.
+   The password stays in the page only — it is never saved or logged. */
+const AGENT_KEY = "flowpilot-signup-agent";
+const agentFields = [
+  { id:"agentUrl",      key:"url",      label:"Website link" },
+  { id:"agentName",     key:"name",     label:"Full name" },
+  { id:"agentEmail",    key:"email",    label:"Email" },
+  { id:"agentUsername", key:"username", label:"Username" },
+  { id:"agentNote",     key:"note",     label:"Extra info" }
+];
+let agentDone = [false,false,false,false,false,false];
+function agentSave(){
+  const data = {};
+  agentFields.forEach(f => data[f.key] = $("#" + f.id).value.trim());
+  try{ localStorage.setItem(AGENT_KEY, JSON.stringify(data)); }catch(e){}
+}
+function agentLoad(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(AGENT_KEY));
+    if(!saved) return;
+    agentFields.forEach(f => { if(saved[f.key]) $("#" + f.id).value = saved[f.key]; });
+  }catch(e){}
+}
+function agentURL(){
+  let url = $("#agentUrl").value.trim();
+  if(!url) return "";
+  if(!/^https?:\/\//i.test(url)) url = "https://" + url;
+  try{ return new URL(url).href; }catch(e){ return ""; }
+}
+async function agentCopy(text, label){
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(err){}
+    ta.remove();
+  }
+  toast(label + " copy ho gaya 📋");
+}
+function agentCopyRows(){
+  const rows = [
+    { label:"Full name", value:$("#agentName").value.trim() },
+    { label:"Email",     value:$("#agentEmail").value.trim() },
+    { label:"Username",  value:$("#agentUsername").value.trim() },
+    { label:"Password",  value:$("#agentPassword").value, secret:true },
+    { label:"Extra info",value:$("#agentNote").value.trim() }
+  ].filter(r => r.value);
+  if(!rows.length) return "";
+  return '<div class="agent-copy-list">' + rows.map((r,i) =>
+    '<div class="agent-copy-row"><span><b>' + esc(r.label) + "</b>" +
+    esc(r.secret ? "••••••••" : r.value) + "</span>" +
+    '<button class="agent-copy-btn" type="button" data-agent-copy="' + i + '">📋 Copy</button></div>'
+  ).join("") + "</div>";
+}
+function renderAgentSteps(){
+  const titles = [
+    "🌐 Website khul gayi (View Panel mein dekho)",
+    "👆 Sign up / Register button dabao",
+    "📝 Details bharo — Copy karke paste karo",
+    "🧩 Captcha / verification aaye to khud hal karo (agent captcha hal nahi karta)",
+    "📧 Email verification check karo",
+    "🎉 Account ban gaya"
+  ];
+  $("#agentSteps").innerHTML = titles.map((title,i) =>
+    '<div class="agent-step' + (agentDone[i] ? " done" : "") + '">' +
+      '<div class="agent-step-head"><span class="step-num">' + (agentDone[i] ? "✓" : (i+1)) + "</span>" +
+      "<b>" + esc(title) + "</b>" +
+      '<button class="agent-done-btn" type="button" data-agent-done="' + i + '">' +
+      (agentDone[i] ? "✓ Done" : "Done") + "</button></div>" +
+      (i === 2 ? agentCopyRows() : "") +
+    "</div>"
+  ).join("");
+  const doneCount = agentDone.filter(Boolean).length;
+  $("#agentProgressFill").style.width = Math.round(doneCount / 6 * 100) + "%";
+  $("#agentProgressLabel").textContent = doneCount + " / 6 steps done" +
+    (doneCount === 6 ? " — 🎉 Account tayyar hai!" : "");
+  document.querySelectorAll("[data-agent-done]").forEach(btn =>
+    btn.addEventListener("click", () => {
+      const i = Number(btn.dataset.agentDone);
+      agentDone[i] = !agentDone[i];
+      renderAgentSteps();
+    }));
+  const copyValues = [
+    { label:"Full name", value:$("#agentName").value.trim() },
+    { label:"Email",     value:$("#agentEmail").value.trim() },
+    { label:"Username",  value:$("#agentUsername").value.trim() },
+    { label:"Password",  value:$("#agentPassword").value },
+    { label:"Extra info",value:$("#agentNote").value.trim() }
+  ].filter(r => r.value);
+  document.querySelectorAll("[data-agent-copy]").forEach(btn =>
+    btn.addEventListener("click", () => {
+      const row = copyValues[Number(btn.dataset.agentCopy)];
+      if(row) agentCopy(row.value, row.label);
+    }));
+}
+function agentStart(){
+  const url = agentURL();
+  if(!url){ toast("Pehle sahi website link likho 🌐"); $("#agentUrl").focus(); return; }
+  agentSave();
+  agentDone = [false,false,false,false,false,false];
+  $("#agentChecklist").hidden = false;
+  renderAgentSteps();
+  const frame = $("#preview");
+  const onLoad = () => {
+    frame.removeEventListener("load", onLoad);
+    if(!agentDone[0]){ agentDone[0] = true; renderAgentSteps(); }
+  };
+  frame.addEventListener("load", onLoad);
+  frame.src = url;
+  $("#addrBar").textContent = url;
+  toast("Website View Panel mein khul gayi 🌐 Checklist yahin hai, View Panel tab se website dekho");
+}
+agentLoad();
+agentFields.forEach(f => $("#" + f.id).addEventListener("input", agentSave));
+$("#btnAgentPassToggle").addEventListener("click", () => {
+  const input = $("#agentPassword");
+  const show = input.type === "password";
+  input.type = show ? "text" : "password";
+  $("#btnAgentPassToggle").textContent = show ? "🙈" : "👁️";
+  $("#btnAgentPassToggle").setAttribute("aria-label", show ? "Hide password" : "Show password");
+});
+$("#btnAgentStart").addEventListener("click", agentStart);
+$("#btnAgentNewTab").addEventListener("click", () => {
+  const url = agentURL();
+  if(!url){ toast("Pehle sahi website link likho 🌐"); $("#agentUrl").focus(); return; }
+  agentSave();
+  window.open(url, "_blank", "noopener");
+});
 
 /* ============================== Init ============================== */
 document.querySelectorAll("[data-tab]").forEach(tab =>
