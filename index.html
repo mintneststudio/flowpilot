@@ -513,8 +513,8 @@
   .agent-note{font-family:inherit;font-size:14px;min-height:64px}
   .agent-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
   .agent-actions .btn,.agent-actions .btn-soft{min-height:54px;justify-content:center;font-size:15px;font-weight:800;border-radius:12px}
-  .agent-actions #btnAgentStart{background:var(--brand);color:#fff}
-  .agent-actions #btnAgentStart:hover{background:var(--brand-dark)}
+  .agent-actions #btnAgentStart,.agent-actions #btnAgentOrder{background:var(--brand);color:#fff}
+  .agent-actions #btnAgentStart:hover,.agent-actions #btnAgentOrder:hover{background:var(--brand-dark)}
   .agent-progress{height:10px;background:#e8ecf6;border-radius:20px;overflow:hidden;margin:16px 0 6px}
   .agent-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),#10b981);border-radius:20px;transition:width .25s}
   .agent-progress-label{font-size:13px;font-weight:800;color:var(--brand);margin-bottom:12px}
@@ -534,6 +534,27 @@
   .agent-copy-row span b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
   .agent-copy-btn{flex:none;min-height:44px;padding:8px 15px;border-radius:9px;background:var(--brand-soft);border:1px solid #c7ccff;color:var(--brand);font-size:13px;font-weight:800}
   .agent-copy-btn:hover{background:var(--brand);color:#fff}
+  /* ---------- Command Agent ---------- */
+  .agent-command{font-family:inherit;font-size:16px;min-height:92px;line-height:1.5}
+  .agent-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+  .agent-chip{min-height:44px;padding:8px 14px;border-radius:999px;background:#f1f4fb;border:1px solid var(--line);font-size:13px;font-weight:800;color:var(--ink);text-align:left;overflow-wrap:anywhere}
+  .agent-chip:hover{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+  .agent-report{display:grid;gap:9px;margin-top:14px}
+  .agent-report-item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfcff;min-width:0;display:flex;gap:10px;align-items:flex-start}
+  .agent-report-item b{flex:1;min-width:0;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+  .agent-report-item small{display:block;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:2px;overflow-wrap:anywhere}
+  .agent-report-item.done{border-color:#a7e8cd;background:#f0fdf9}
+  .agent-report-item.running{border-color:#c7ccff;background:#eef0ff}
+  .agent-report-item.needs{border-color:#fcd34d;background:#fffbeb}
+  .agent-report-item.failed{border-color:#fca5a5;background:#fef2f2}
+  .agent-report-item .step-num{flex:none}
+  .agent-report-item.done .step-num{background:var(--ok)}
+  .agent-report-item.needs .step-num{background:#f59e0b}
+  .agent-report-item.failed .step-num{background:#dc2626}
+  .agent-history{display:grid;gap:8px;margin-top:12px}
+  .agent-history h3{font-size:14px;margin:4px 0 0}
+  .agent-history-row{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+  .agent-history-row span{flex:1;min-width:0;font-size:13.5px;overflow-wrap:anywhere}
   @media(max-width:760px){
     .app-tab{font-size:11px;padding:7px 1px}
     .app-tab .tab-icon{font-size:20px}
@@ -739,15 +760,29 @@
 
   </section>
 
-  <!-- App screen: Signup Agent -->
-  <section class="panel app-screen" id="agentPanel" data-screen="agent" aria-label="Signup Agent" hidden>
-    <h2>🤖 Signup Agent</h2>
+  <!-- App screen: Command Agent -->
+  <section class="panel app-screen" id="agentPanel" data-screen="agent" aria-label="Command Agent" hidden>
+    <h2>🤖 Agent</h2>
     <div class="source-box">
+      <div class="full">
+        <label for="agentCommand">Agent ko order do</label>
+        <textarea id="agentCommand" class="agent-command" placeholder="Misal: example.com par jao aur account banao"></textarea>
+      </div>
+      <div class="agent-chips">
+        <button class="agent-chip" type="button" data-agent-chip="example.com par jao aur account banao">example.com par jao aur account banao</button>
+        <button class="agent-chip" type="button" data-agent-chip="is site ko kholo aur neeche tak scroll karo">is site ko kholo aur neeche tak scroll karo</button>
+        <button class="agent-chip" type="button" data-agent-chip="ye link kholo, 10 second ruko, phir reload karo">ye link kholo, 10 second ruko, phir reload karo</button>
+      </div>
+      <div class="agent-actions">
+        <button class="btn" id="btnAgentOrder" type="button">🤖 Agent ko order do</button>
+        <button class="btn-soft" id="btnAgentStop" type="button">■ Roko</button>
+      </div>
+      <p class="agent-limit">⚠️ Jo kaam browser rokta hai — doosri website ke andar click, form bharna, captcha hal karna — wahan agent ruk kar saaf kahega: yahan tumhari zaroorat hai.</p>
+    </div>
+    <div id="agentReport" class="agent-report" aria-live="polite"></div>
+    <div class="source-box" id="agentDetails" hidden>
+      <h3 style="margin:0 0 10px;font-size:15px">📝 Account ki details — ek dafa do</h3>
       <div class="source-fields">
-        <div class="full">
-          <label for="agentUrl">Website link</label>
-          <input id="agentUrl" placeholder="https://example.com/signup" inputmode="url" autocomplete="off">
-        </div>
         <div>
           <label for="agentName">Full name</label>
           <input id="agentName" placeholder="Full name" autocomplete="name">
@@ -767,22 +802,10 @@
             <button class="btn-soft" id="btnAgentPassToggle" type="button" aria-label="Show password">👁️</button>
           </div>
         </div>
-        <div class="full">
-          <label for="agentNote">Extra info</label>
-          <textarea id="agentNote" class="agent-note" placeholder="Phone, city, date of birth…"></textarea>
-        </div>
       </div>
-      <p class="agent-limit">⚠️ Agent captcha hal nahi karta aur doosri website ka form khud nahi bhar sakta — details Copy karke paste karni hongi, captcha khud hal karna hoga.</p>
-      <div class="agent-actions">
-        <button class="btn" id="btnAgentStart" type="button">🤖 Account banao</button>
-        <button class="btn-soft" id="btnAgentNewTab" type="button">↗️ Nayi tab mein kholo</button>
-      </div>
+      <div id="agentCopyBox"></div>
     </div>
-    <div id="agentChecklist" hidden>
-      <div class="agent-progress"><i id="agentProgressFill"></i></div>
-      <div class="agent-progress-label" id="agentProgressLabel">0 / 6 steps done</div>
-      <div class="agent-steps" id="agentSteps"></div>
-    </div>
+    <div class="agent-history" id="agentHistory"></div>
   </section>
 </main>
 
@@ -3148,43 +3171,167 @@ async function detectIP(){
   $("#btnIPRefresh").addEventListener("click", detectIP);
 }
 
-/* ============================== Signup Agent ==============================
-   Helps create an account on another website: opens it in the View Panel
-   and walks through a checklist with copy buttons for each detail.
-   The agent never solves captchas and cannot fill another site's form
-   (browser security), so the user pastes the details themselves.
-   The password stays in the page only — it is never saved or logged. */
-const AGENT_KEY = "flowpilot-signup-agent";
-const agentFields = [
-  { id:"agentUrl",      key:"url",      label:"Website link" },
-  { id:"agentName",     key:"name",     label:"Full name" },
-  { id:"agentEmail",    key:"email",    label:"Email" },
-  { id:"agentUsername", key:"username", label:"Username" },
-  { id:"agentNote",     key:"note",     label:"Extra info" }
-];
-let agentDone = [false,false,false,false,false,false];
-function agentSave(){
-  const data = {};
-  agentFields.forEach(f => data[f.key] = $("#" + f.id).value.trim());
-  try{ localStorage.setItem(AGENT_KEY, JSON.stringify(data)); }catch(e){}
+/* ============================== Command Agent ==============================
+   Ek hi box mein order do: "is website par jao, ye kaam karo".
+   Local parser (koi API key nahi) command se website aur kaam nikalta hai,
+   profile + setup steps khud banata hai aur runFlow se chalata hai.
+   Jo kaam browser rokta hai (doosri site ke andar click/form, captcha)
+   wahan agent jhoot nahi bolta — ruk kar kehta hai tumhari zaroorat hai.
+   Password kahin save/log nahi hota. */
+const AGENT_DETAILS_KEY = "flowpilot-signup-agent";
+const AGENT_HISTORY_KEY = "flowpilot-agent-history";
+let agentReportItems = [];
+let agentReportTimer = null;
+let agentSignupPending = false;
+
+function agentParseCommand(raw){
+  const text = String(raw || "").trim();
+  const lower = text.toLowerCase();
+  /* Website link ya domain nikalo */
+  let url = "";
+  const urlMatch = text.match(/https?:\/\/[^\s"'<>]+/i) ||
+    text.match(/\b(?:[a-z0-9-]+\.)+(?:com|net|org|io|co|pk|app|site|online|info|me|dev|ai|gg|tv|xyz|blog|store|shop)(?:\/[^\s"'<>]*)?/i);
+  if(urlMatch){
+    url = urlMatch[0].replace(/[.,;)]+$/, "");
+    if(!/^https?:\/\//i.test(url)) url = "https://" + url;
+    try{ url = new URL(url).href; }catch(e){ url = ""; }
+  }
+  const has = re => re.test(lower);
+  const signup = has(/account\s*banao|sign\s*up|signup|register|join\s*karo|account\s*banana/);
+  const scrollM = lower.match(/(\d{1,3})\s*%?\s*(?:percent\s*)?scroll|scroll[^.]*?(\d{1,3})\s*%/);
+  const scroll = has(/scroll|neeche|niche|bottom/);
+  const scrollPercent = scrollM ? Math.min(100, parseInt(scrollM[1] || scrollM[2], 10) || 100)
+    : (has(/neeche tak|niche tak|bottom|aakhir tak|end tak/) ? 100 : 50);
+  const waitM = lower.match(/(\d+)\s*(?:second|sec|s)\b[^.]*?(?:ruko|wait|rukna)|(?:ruko|wait)[^.]*?(\d+)\s*(?:second|sec|s)\b/);
+  const waitSecs = waitM ? Math.min(300, parseInt(waitM[1] || waitM[2], 10) || 5)
+    : (has(/\bruko\b|\bwait\b/) ? 5 : 0);
+  const reload = has(/reload|refresh|dobara load/);
+  const clickM = text.match(/["“]([^"”]{2,60})["”]\s*(?:par\s*)?(?:click|dabao)|(?:click|dabao)\s*(?:karo\s*)?["“]([^"”]{2,60})["”]/i) ||
+    text.match(/\b([A-Za-z][\w ]{1,40}?)\s+(?:button\s+)?(?:par\s+)?click\s*karo/i);
+  const clickText = clickM ? String(clickM[1] || clickM[2] || "").trim() : "";
+  const searchM = text.match(/(?:search|talash|dhundo|dhoondo)\s*(?:karo\s*)?[:"]?\s*([^.,;"]{2,80})/i) ||
+    text.match(/["“]([^"”]{2,80})["”]\s*(?:search|talash)/i);
+  const searchQuery = searchM ? String(searchM[1] || "").trim()
+    .replace(/\s+(par|mein|me|karo)$/i, "").trim() : "";
+  return { text, url, signup, scroll, scrollPercent, waitSecs, reload,
+           clickText, searchQuery };
 }
-function agentLoad(){
+
+function agentSignupURL(url){
   try{
-    const saved = JSON.parse(localStorage.getItem(AGENT_KEY));
+    const u = new URL(url);
+    if(/\/(signup|sign-up|register|join)/i.test(u.pathname)) return url;
+    return u.origin + "/signup";
+  }catch(e){ return url; }
+}
+
+function agentBuildSteps(plan){
+  const list = [];
+  let target = plan.url;
+  if(plan.searchQuery && !plan.signup){
+    try{
+      const u = new URL(plan.url);
+      target = u.origin + "/search?q=" + encodeURIComponent(plan.searchQuery);
+    }catch(e){
+      target = "https://www.google.com/search?q=" + encodeURIComponent(plan.searchQuery);
+    }
+  }
+  if(plan.signup) target = agentSignupURL(plan.url);
+  list.push(behaviorStep("open", { url:target, target:"preview", waitLoad:true }));
+  if(plan.clickText)
+    list.push(behaviorStep("click", { mode:"text", selector:"", text:plan.clickText }));
+  if(plan.scroll)
+    list.push(behaviorStep("scroll", { percent:plan.scrollPercent, smooth:true }));
+  if(plan.waitSecs)
+    list.push(behaviorStep("wait", { seconds:plan.waitSecs }));
+  if(plan.reload)
+    list.push(behaviorStep("reload", { url:"", seconds:1, mode:"times", times:1 }));
+  return { steps:list, target };
+}
+
+function agentStepLabel(step){
+  const d = step.data || {};
+  switch(step.type){
+    case "open": return "🌐 Website khol raha hoon: " + d.url;
+    case "scroll": return "📜 " + scrollPercentOf(d) + "% tak scroll kar raha hoon";
+    case "wait": return "⏳ " + d.seconds + " second ruk raha hoon";
+    case "reload": return "🔄 Page reload kar raha hoon";
+    case "click": return "👆 “" + d.text + "” par click kar raha hoon";
+    default: return STEP_DEFS[step.type] ? STEP_DEFS[step.type].title : step.type;
+  }
+}
+
+function renderAgentReport(){
+  const box = $("#agentReport");
+  if(!box) return;
+  box.innerHTML = agentReportItems.map((item, i) =>
+    '<div class="agent-report-item ' + item.state + '">' +
+      '<span class="step-num">' + (item.state === "done" ? "✓" :
+        item.state === "needs" ? "✋" : item.state === "failed" ? "✕" : (i + 1)) + "</span>" +
+      "<b>" + esc(item.label) +
+      (item.note ? "<small>" + esc(item.note) + "</small>" : "") + "</b></div>"
+  ).join("");
+}
+
+function agentSetReport(index, state, note){
+  if(!agentReportItems[index]) return;
+  agentReportItems[index].state = state;
+  if(note !== undefined) agentReportItems[index].note = note;
+  renderAgentReport();
+}
+
+function agentHistoryLoad(){
+  try{
+    const list = JSON.parse(localStorage.getItem(AGENT_HISTORY_KEY));
+    return Array.isArray(list) ? list.filter(x => x && x.cmd) : [];
+  }catch(e){ return []; }
+}
+function agentHistorySave(cmd){
+  const list = agentHistoryLoad().filter(x => x.cmd !== cmd);
+  list.unshift({ cmd, at:Date.now() });
+  try{ localStorage.setItem(AGENT_HISTORY_KEY, JSON.stringify(list.slice(0, 10))); }catch(e){}
+  renderAgentHistory();
+}
+function renderAgentHistory(){
+  const box = $("#agentHistory");
+  if(!box) return;
+  const list = agentHistoryLoad();
+  if(!list.length){ box.innerHTML = ""; return; }
+  box.innerHTML = "<h3>🕘 Pehle wale order</h3>" + list.map((x, i) =>
+    '<div class="agent-history-row"><span>' + esc(x.cmd) + "</span>" +
+    '<button class="agent-copy-btn" type="button" data-agent-again="' + i +
+    '">▶ Dobara chalao</button></div>').join("");
+  box.querySelectorAll("[data-agent-again]").forEach(btn =>
+    btn.addEventListener("click", () => {
+      const item = agentHistoryLoad()[Number(btn.dataset.agentAgain)];
+      if(!item) return;
+      $("#agentCommand").value = item.cmd;
+      agentRunOrder();
+    }));
+}
+
+/* ---- Account details: sirf ek dafa mango, copy buttons do ---- */
+function agentDetailsLoad(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(AGENT_DETAILS_KEY));
     if(!saved) return;
-    agentFields.forEach(f => { if(saved[f.key]) $("#" + f.id).value = saved[f.key]; });
+    if(saved.name) $("#agentName").value = saved.name;
+    if(saved.email) $("#agentEmail").value = saved.email;
+    if(saved.username) $("#agentUsername").value = saved.username;
   }catch(e){}
 }
-function agentURL(){
-  let url = $("#agentUrl").value.trim();
-  if(!url) return "";
-  if(!/^https?:\/\//i.test(url)) url = "https://" + url;
-  try{ return new URL(url).href; }catch(e){ return ""; }
+function agentDetailsSave(){
+  try{
+    localStorage.setItem(AGENT_DETAILS_KEY, JSON.stringify({
+      name:$("#agentName").value.trim(),
+      email:$("#agentEmail").value.trim(),
+      username:$("#agentUsername").value.trim()
+    }));
+  }catch(e){}
 }
 async function agentCopy(text, label){
-  try{
-    await navigator.clipboard.writeText(text);
-  }catch(e){
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){
     const ta = document.createElement("textarea");
     ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select();
@@ -3193,94 +3340,142 @@ async function agentCopy(text, label){
   }
   toast(label + " copy ho gaya 📋");
 }
-function agentCopyRows(){
+function renderAgentCopyRows(){
   const rows = [
     { label:"Full name", value:$("#agentName").value.trim() },
-    { label:"Email",     value:$("#agentEmail").value.trim() },
-    { label:"Username",  value:$("#agentUsername").value.trim() },
-    { label:"Password",  value:$("#agentPassword").value, secret:true },
-    { label:"Extra info",value:$("#agentNote").value.trim() }
+    { label:"Email", value:$("#agentEmail").value.trim() },
+    { label:"Username", value:$("#agentUsername").value.trim() },
+    { label:"Password", value:$("#agentPassword").value, secret:true }
   ].filter(r => r.value);
-  if(!rows.length) return "";
-  return '<div class="agent-copy-list">' + rows.map((r,i) =>
+  const box = $("#agentCopyBox");
+  if(!rows.length){
+    box.innerHTML = '<p class="agent-limit">Details likho, yahan Copy button aa jayenge — form mein paste kar dena.</p>';
+    return;
+  }
+  box.innerHTML = '<div class="agent-copy-list">' + rows.map((r, i) =>
     '<div class="agent-copy-row"><span><b>' + esc(r.label) + "</b>" +
     esc(r.secret ? "••••••••" : r.value) + "</span>" +
-    '<button class="agent-copy-btn" type="button" data-agent-copy="' + i + '">📋 Copy</button></div>'
-  ).join("") + "</div>";
-}
-function renderAgentSteps(){
-  const titles = [
-    "🌐 Website khul gayi (View Panel mein dekho)",
-    "👆 Sign up / Register button dabao",
-    "📝 Details bharo — Copy karke paste karo",
-    "🧩 Captcha / verification aaye to khud hal karo (agent captcha hal nahi karta)",
-    "📧 Email verification check karo",
-    "🎉 Account ban gaya"
-  ];
-  $("#agentSteps").innerHTML = titles.map((title,i) =>
-    '<div class="agent-step' + (agentDone[i] ? " done" : "") + '">' +
-      '<div class="agent-step-head"><span class="step-num">' + (agentDone[i] ? "✓" : (i+1)) + "</span>" +
-      "<b>" + esc(title) + "</b>" +
-      '<button class="agent-done-btn" type="button" data-agent-done="' + i + '">' +
-      (agentDone[i] ? "✓ Done" : "Done") + "</button></div>" +
-      (i === 2 ? agentCopyRows() : "") +
-    "</div>"
-  ).join("");
-  const doneCount = agentDone.filter(Boolean).length;
-  $("#agentProgressFill").style.width = Math.round(doneCount / 6 * 100) + "%";
-  $("#agentProgressLabel").textContent = doneCount + " / 6 steps done" +
-    (doneCount === 6 ? " — 🎉 Account tayyar hai!" : "");
-  document.querySelectorAll("[data-agent-done]").forEach(btn =>
+    '<button class="agent-copy-btn" type="button" data-agent-copy="' + i +
+    '">📋 Copy</button></div>').join("") + "</div>";
+  box.querySelectorAll("[data-agent-copy]").forEach(btn =>
     btn.addEventListener("click", () => {
-      const i = Number(btn.dataset.agentDone);
-      agentDone[i] = !agentDone[i];
-      renderAgentSteps();
-    }));
-  const copyValues = [
-    { label:"Full name", value:$("#agentName").value.trim() },
-    { label:"Email",     value:$("#agentEmail").value.trim() },
-    { label:"Username",  value:$("#agentUsername").value.trim() },
-    { label:"Password",  value:$("#agentPassword").value },
-    { label:"Extra info",value:$("#agentNote").value.trim() }
-  ].filter(r => r.value);
-  document.querySelectorAll("[data-agent-copy]").forEach(btn =>
-    btn.addEventListener("click", () => {
-      const row = copyValues[Number(btn.dataset.agentCopy)];
+      const row = rows[Number(btn.dataset.agentCopy)];
       if(row) agentCopy(row.value, row.label);
     }));
 }
-function agentStart(){
-  const url = agentURL();
-  if(!url){ toast("Pehle sahi website link likho 🌐"); $("#agentUrl").focus(); return; }
-  agentSave();
-  agentDone = [false,false,false,false,false,false];
-  $("#agentChecklist").hidden = false;
-  renderAgentSteps();
-  const frame = $("#preview");
-  const onLoad = () => {
-    frame.removeEventListener("load", onLoad);
-    if(!agentDone[0]){ agentDone[0] = true; renderAgentSteps(); }
-  };
-  frame.addEventListener("load", onLoad);
-  frame.src = url;
-  $("#addrBar").textContent = url;
-  toast("Website View Panel mein khul gayi 🌐 Checklist yahin hai, View Panel tab se website dekho");
+
+async function agentRunOrder(){
+  if(running || sequenceRunning){ toast("Pehla kaam chal raha hai, pehle Roko dabao ■"); return; }
+  const cmd = $("#agentCommand").value.trim();
+  if(!cmd){ toast("Pehle order likho 🤖"); $("#agentCommand").focus(); return; }
+  const plan = agentParseCommand(cmd);
+  if(!plan.url && !plan.searchQuery){
+    agentReportItems = [{ label:"✋ Order samajh nahi aaya — website ka naam ya link bhi likho",
+      state:"needs", note:"Misal: example.com par jao aur account banao" }];
+    renderAgentReport();
+    return;
+  }
+  if(!plan.url) plan.url = "https://www.google.com/";
+  agentHistorySave(cmd);
+  const built = agentBuildSteps(plan);
+  let host = plan.url;
+  try{ host = new URL(plan.url).hostname.replace(/^www\./, ""); }catch(e){}
+
+  /* Profile + setup khud banao */
+  syncActiveProfile(false);
+  const profile = makeProfile(uniqueProfileName("Agent: " + host), {
+    steps:built.steps, behavior:"custom", website:built.target,
+    trafficSource:{ source:"direct", custom:"", campaign:"flowpilot", viaSource:true, viaDelay:2 },
+    settings:{ stepDelay:0.6, stopOnError:true }, nextProfileId:""
+  });
+  profiles.push(profile);
+  autoConnectAllProfiles(false);
+  switchProfile(profile.id, false);
+  renderProfiles();
+
+  agentSignupPending = plan.signup;
+  agentReportItems = [
+    { label:"✅ Profile ban gaya: " + profile.name, state:"done", note:"" },
+    { label:"✅ Setup tayyar: " + built.steps.length + " step(s)", state:"done",
+      note:"Setups tab mein dekh sakte ho" }
+  ].concat(built.steps.map(s => ({ label:agentStepLabel(s), state:"pending", note:"" })));
+  if(plan.signup){
+    agentReportItems.push(
+      { label:"✋ Yahan tumhari zaroorat hai: details form mein paste karo",
+        state:"needs",
+        note:"Neeche details do, Copy karke signup form mein paste karo. Agar /signup page na khula ho to site par Sign up / Register button dabao." },
+      { label:"🧩 Captcha aaye to ye tum hal karo — agent captcha hal nahi karta",
+        state:"needs", note:"Captcha hal karke Account banane wala button khud dabao." },
+      { label:"📧 Phir email verification check karo",
+        state:"pending", note:"Email mein aaya link kholo, account tayyar ho jayega." });
+  }
+  renderAgentReport();
+  toast("🤖 Agent kaam par lag gaya — report yahin milegi");
+
+  /* Steps chalao, live report runStepStates se update karo */
+  const offset = 2;
+  clearInterval(agentReportTimer);
+  agentReportTimer = setInterval(() => {
+    steps.forEach((step, i) => {
+      const st = runStepStates[step.id];
+      if(!st || !agentReportItems[offset + i]) return;
+      if(st.state === "running") agentSetReport(offset + i, "running", "");
+      else if(st.state === "done") agentSetReport(offset + i, "done", "Ho gaya ✓");
+      else if(st.state === "skipped")
+        agentSetReport(offset + i, "needs",
+          "✋ Yahan tumhari zaroorat hai — browser doosri website ke andar ye kaam nahi karne deta. View Panel mein ja kar ye step khud karo.");
+      else if(st.state === "failed")
+        agentSetReport(offset + i, "failed", "Ruk gaya: " + (st.text || "page load nahi hua"));
+    });
+  }, 300);
+  let result;
+  try{ result = await runFlow(); }
+  finally{ clearInterval(agentReportTimer); agentReportTimer = null; }
+  steps.forEach((step, i) => {
+    const st = runStepStates[step.id];
+    if(!st) return;
+    if(st.state === "done") agentSetReport(offset + i, "done", "Ho gaya ✓");
+    else if(st.state === "skipped")
+      agentSetReport(offset + i, "needs",
+        "✋ Yahan tumhari zaroorat hai — browser doosri website ke andar ye kaam nahi karne deta. View Panel mein ja kar ye step khud karo.");
+    else if(st.state === "failed")
+      agentSetReport(offset + i, "failed", "Ruk gaya — page load nahi hua, link check karke dobara order do.");
+  });
+  if(result && result.stopped)
+    agentReportItems.push({ label:"■ Kaam rok diya gaya", state:"failed", note:"" });
+  else if(plan.signup){
+    $("#agentDetails").hidden = false;
+    renderAgentCopyRows();
+    agentReportItems.push({ label:"🤖 Agent ka hissa ho gaya — ab details paste karo, captcha hal karo",
+      state:"needs", note:"Website View Panel tab mein khuli hai." });
+  }else if(result && !result.failed){
+    agentReportItems.push({ label:"🎉 Order pura ho gaya", state:"done",
+      note:"Website View Panel tab mein dekh sakte ho." });
+  }
+  renderAgentReport();
 }
-agentLoad();
-agentFields.forEach(f => $("#" + f.id).addEventListener("input", agentSave));
+
+agentDetailsLoad();
+renderAgentHistory();
+document.querySelectorAll("[data-agent-chip]").forEach(chip =>
+  chip.addEventListener("click", () => {
+    $("#agentCommand").value = chip.dataset.agentChip;
+    $("#agentCommand").focus();
+  }));
+$("#btnAgentOrder").addEventListener("click", agentRunOrder);
+$("#btnAgentStop").addEventListener("click", () => {
+  stopFlag = true; updateRunUI(); log("Stop requested…", "warn");
+});
+["agentName", "agentEmail", "agentUsername", "agentPassword"].forEach(id =>
+  $("#" + id).addEventListener("input", () => {
+    agentDetailsSave(); renderAgentCopyRows();
+  }));
 $("#btnAgentPassToggle").addEventListener("click", () => {
   const input = $("#agentPassword");
   const show = input.type === "password";
   input.type = show ? "text" : "password";
   $("#btnAgentPassToggle").textContent = show ? "🙈" : "👁️";
   $("#btnAgentPassToggle").setAttribute("aria-label", show ? "Hide password" : "Show password");
-});
-$("#btnAgentStart").addEventListener("click", agentStart);
-$("#btnAgentNewTab").addEventListener("click", () => {
-  const url = agentURL();
-  if(!url){ toast("Pehle sahi website link likho 🌐"); $("#agentUrl").focus(); return; }
-  agentSave();
-  window.open(url, "_blank", "noopener");
 });
 
 /* ============================== Init ============================== */
